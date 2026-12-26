@@ -1,0 +1,1033 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Detektif Senja — Jejak Elang</title>
+<meta name="claude:search" content="Game detektif bergaya anime dengan 35 episode kasus dan satu episode spesial. Pemain memilih satu dari empat detektif muda, masing-masing dengan jalur cerita dan musuh sendiri, memecahkan kasus dengan memeriksa lokasi bergambar dan menunjuk pelaku, sambil mengumpulkan potongan pesan dari sahabat yang hilang. Setelah episode 15, episode spesial berisi kilas balik dan kasus terakhir untuk menemukannya.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Nunito:ital,wght@0,500;0,700;0,800;1,500&family=Special+Elite&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#0b1226;--panel:#141d3a;--panel2:#1b2750;--line:#2c3b6e;--ink:#eef1fa;--muted:#9aa6cc;--red:#e0403c;--gold:#f2c14e;--sky:#5fb3ff;--green:#5cc48a;--paper:#f3ead6;--pink:#2a2318;--disp:"Bebas Neue",Impact,sans-serif;--type:"Special Elite",monospace}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;background:radial-gradient(ellipse at 50% -10%,#24366e 0%,var(--bg) 62%) fixed;color:var(--ink);font:17px/1.55 Nunito,system-ui,sans-serif}
+button{font:inherit;color:inherit;cursor:pointer}
+button:disabled{opacity:.4;cursor:not-allowed}
+:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+main{max-width:720px;margin:auto;padding:12px 14px 50px}
+.btn{border:0;border-radius:12px;padding:13px 22px;font-weight:800;letter-spacing:.02em;transition:transform .15s,box-shadow .15s}
+.btn.red{background:var(--red);color:#fff;box-shadow:0 5px 0 #8e1f1c,0 10px 24px #e0403c44}
+.btn.gold{background:var(--gold);color:#241a05;box-shadow:0 5px 0 #a07a1c}
+.btn.ghost{background:var(--panel2);border:1px solid var(--line)}
+.btn:not(:disabled):hover{transform:translateY(-2px)}
+.btn:not(:disabled):active{transform:translateY(3px);box-shadow:none}
+.paper{background:var(--paper);color:var(--pink);border-radius:6px;padding:16px 18px;box-shadow:0 10px 30px #0009,inset 0 0 40px #c0a87a55;position:relative}
+.kick{font:15px var(--disp);letter-spacing:.18em;color:var(--red);margin:0}
+.h{font:400 2.1rem/1 var(--disp);letter-spacing:.03em;margin:4px 0 10px}
+.muted{color:var(--muted)}
+#toast{position:fixed;left:50%;bottom:20px;transform:translate(-50%,30px);opacity:0;z-index:20;background:var(--gold);color:#241a05;font-weight:800;padding:9px 18px;border-radius:30px;box-shadow:0 6px 20px #0008;transition:.3s;pointer-events:none}
+#toast.show{transform:translate(-50%,0);opacity:1}
+</style>
+
+<style>
+.title{text-align:center;padding-top:8px}
+.title svg.hero{width:100%;display:block;border-radius:16px;box-shadow:0 20px 50px #000b}
+.logo{margin:-46px auto 0;position:relative;display:inline-block;padding:6px 24px 10px;background:var(--bg);border-radius:14px}
+.logo b{display:block;font:400 clamp(3rem,15vw,5rem)/.9 var(--disp);letter-spacing:.04em;background:linear-gradient(#fff,#ffd98a 60%,#f2a23c);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 4px 0 #8e1f1c)}
+.logo span{font:400 1.25rem var(--disp);letter-spacing:.3em;color:var(--sky)}
+.title .btn{font:400 1.7rem var(--disp);letter-spacing:.12em;padding:12px 50px;margin-top:18px;animation:glow 1.8s ease-in-out infinite}
+@keyframes glow{50%{box-shadow:0 5px 0 #8e1f1c,0 0 34px #e0403caa}}
+.title small{display:block;margin-top:16px;color:var(--muted)}
+.title small.resume{margin-top:12px;color:var(--gold);font-weight:700}.title small.savehint{margin-top:6px;font-size:.78rem}
+</style>
+
+<style>
+.cards4{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;margin-top:12px}
+.mc{position:relative;background:var(--panel);border:2px solid var(--line);border-radius:16px;padding:0 0 12px;text-align:left;overflow:hidden;transition:transform .2s,border-color .2s}
+.mc:hover{transform:translateY(-4px);border-color:var(--gold)}
+.mc svg{display:block;width:100%;height:150px;background:radial-gradient(circle at 50% 70%,#2f4a94,#141d3a 70%)}
+.mc b{display:block;font:400 1.6rem/1 var(--disp);letter-spacing:.04em;padding:10px 12px 0}
+.mc small{display:block;padding:0 12px;color:var(--gold);font-weight:700;font-size:.85rem}
+.mc p{margin:6px 12px 0;font-size:.88rem;color:var(--muted);line-height:1.4}
+.mc .done{position:absolute;top:8px;right:8px;background:var(--green);color:#062214;font-weight:800;font-size:.75rem;padding:2px 9px;border-radius:20px}
+.ep.arc{background:linear-gradient(160deg,#3a3016,#141d3a);border-color:#f2c14e88}
+.ep em{display:block;font-style:normal;font-size:.72rem;font-weight:800;color:var(--gold)}
+.mc em{display:inline-block;margin:8px 12px 0;font-style:normal;font-size:.78rem;background:#5fb3ff22;color:var(--sky);border-radius:20px;padding:2px 9px}
+.overlay{position:fixed;inset:0;z-index:15;background:#050914e6;display:grid;place-items:center;padding:18px;animation:fade .25s}
+@keyframes fade{from{opacity:0}}
+.dialog{background:var(--panel);border:2px solid var(--line);border-radius:18px;padding:20px;max-width:420px;width:100%;text-align:center}
+.dialog svg{width:130px;display:block;margin:auto}
+.dialog .row{display:flex;gap:10px;justify-content:center;margin-top:16px;flex-wrap:wrap}
+.warn{background:#e0403c22;border:1px solid var(--red);color:#ffd0ce;border-radius:10px;padding:10px;font-size:.92rem;margin-top:10px}
+</style>
+
+<style>
+.bar{display:flex;align-items:center;gap:12px;background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:8px 12px;margin-bottom:14px}
+.bar svg{width:52px;height:52px;border-radius:50%;background:#2f4a94;flex:none}
+.bar b{font:400 1.4rem/1 var(--disp);letter-spacing:.04em;display:block}
+.bar small{color:var(--muted)}
+.bar .st{margin-left:auto;text-align:right;font-weight:800;color:var(--gold)}
+.msg{margin-bottom:16px}
+.msg h3{margin:0 0 8px;font:400 1.3rem var(--disp);letter-spacing:.08em;color:#7a2a20}
+.words{display:flex;flex-wrap:wrap;gap:6px;font:15px var(--type)}
+.words span{padding:2px 7px;border-radius:4px;background:#2a231815}
+.words span.no{color:#2a231855;letter-spacing:.1em}
+.words span.new{background:var(--gold);animation:pop .6s}
+@keyframes pop{from{transform:scale(1.8);opacity:0}}
+.eps{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}
+.ep{position:relative;text-align:left;background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:10px 12px;min-height:92px;transition:transform .2s,border-color .2s}
+.ep:not(:disabled):hover{transform:translateY(-3px);border-color:var(--gold)}
+.ep i{font:400 1rem var(--disp);letter-spacing:.14em;color:var(--red);font-style:normal}
+.ep b{display:block;line-height:1.25;font-size:.95rem;margin-top:2px}
+.ep span{display:block;text-align:right;margin-top:4px;color:var(--gold);font-size:.85rem;letter-spacing:2px}
+.ep.next{border-color:var(--red);box-shadow:0 0 0 1px var(--red),0 0 20px #e0403c44}
+.ep.sp{grid-column:1/-1;background:linear-gradient(120deg,#3a1d5a,#141d3a);border-color:#b48aff;min-height:80px}
+.ep.sp i{color:#d9c2ff}
+.ep.sp.fresh{animation:glow2 1.6s infinite}
+@keyframes glow2{50%{box-shadow:0 0 30px #b48affaa}}
+</style>
+
+<style>
+.top{display:flex;align-items:center;gap:10px;margin-bottom:10px;padding-right:50px}
+.top .tag{flex:1;font:400 1.15rem var(--disp);letter-spacing:.1em;color:var(--gold);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.top button{background:var(--panel2);border:1px solid var(--line);border-radius:20px;padding:4px 12px;font-size:.85rem;font-weight:700}
+.stage{position:relative;border-radius:16px;overflow:hidden;border:2px solid var(--line);box-shadow:0 18px 40px #000a;background:#000}
+.stage>svg{display:block;width:100%}
+.stage.sepia>svg,.stage.sepia .sprites{filter:sepia(.85) contrast(.95) brightness(.95)}
+.fb{position:absolute;top:13%;left:12px;z-index:3;font:400 1rem var(--disp);letter-spacing:.2em;color:#ffe7b8;background:#0006;padding:2px 10px;border-radius:6px}
+.sprites{position:absolute;inset:auto 0 0 0;height:80%;display:flex;justify-content:flex-end;padding-right:5%;pointer-events:none}
+.sprites svg{height:100%;width:auto;filter:drop-shadow(0 6px 12px #000b);animation:up .35s ease-out}
+.sprites.left{justify-content:flex-start;padding-left:5%}
+@keyframes up{from{opacity:0;transform:translateY(12px)}}
+.spot{cursor:pointer}.spot:focus{outline:none}
+.spot:hover .ring,.spot:focus-visible .ring{stroke:#fff;fill:#f2c14e55}
+.ring{fill:#f2c14e2a;stroke:var(--gold);stroke-width:2.5;transform-box:fill-box;transform-origin:center;animation:pulse 1.5s ease-in-out infinite}
+@keyframes pulse{50%{transform:scale(1.25)}}
+.card{position:absolute;inset:0;display:grid;place-content:center;text-align:center;background:linear-gradient(#050914cc,#050914ee);animation:fade .4s}
+.card i{font:400 1.1rem var(--disp);letter-spacing:.3em;color:var(--red);font-style:normal}
+.card b{display:block;font:400 clamp(2rem,8vw,3.2rem)/1 var(--disp);letter-spacing:.04em;margin:6px 16px}
+.card .stamp{margin:10px auto 0;border:3px solid var(--red);color:var(--red);font:400 1rem var(--disp);letter-spacing:.2em;padding:2px 12px;transform:rotate(-6deg)}
+</style>
+
+<style>
+.box{position:relative;margin-top:14px;background:linear-gradient(var(--panel2),var(--panel));border:2px solid var(--line);border-radius:16px;padding:20px 18px 14px;min-height:140px;box-shadow:0 10px 30px #0007}
+.box[data-adv]{cursor:pointer}
+.name{position:absolute;top:-15px;left:16px;font:400 1.1rem var(--disp);letter-spacing:.08em;padding:3px 14px;border-radius:8px;background:var(--sky);color:#06142b}
+.name.mc{background:var(--gold);color:#241a05}.name.el{background:#b48aff;color:#1a0b33}.name.nar{display:none}
+.say{margin:2px 0 0;font-size:1.08rem;min-height:3em}
+.say.nar{font-style:italic;color:#cfd6ee}
+.nx{position:absolute;right:14px;bottom:8px;font-size:.8rem;font-weight:800;color:var(--gold);animation:blink 1.2s infinite}
+@keyframes blink{50%{opacity:.3}}
+.row2{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:10px;flex-wrap:wrap}
+.cnt{font-weight:800;color:var(--gold)}
+.q{font:400 1.6rem/1.1 var(--disp);letter-spacing:.03em;margin:16px 0 10px}
+.opts{display:grid;gap:8px}
+.opt{display:flex;align-items:center;gap:12px;text-align:left;background:var(--panel);border:2px solid var(--line);border-radius:12px;padding:8px 12px;min-height:56px;transition:border-color .2s,transform .15s}
+.opt:not(:disabled):hover{border-color:var(--gold);transform:translateX(3px)}
+.opt svg{width:46px;height:46px;flex:none;border-radius:50%;background:#2f4a94}
+.opt small{display:block;color:var(--muted);font-size:.82rem}
+.opt.x{opacity:.35;text-decoration:line-through}
+.skill{margin-top:12px;width:100%;background:#5fb3ff1a;border:1px dashed var(--sky);color:var(--sky);border-radius:12px;padding:10px;font-weight:800}
+.fail{margin-top:10px;background:#e0403c22;border-left:4px solid var(--red);padding:8px 12px;border-radius:6px}
+.clues{margin:10px 0 0;padding-left:20px;font-size:.95rem;color:var(--muted)}
+</style>
+
+<style>
+.ded{position:relative;text-align:center;padding:26px 0 6px;overflow:hidden;border-radius:18px;background:repeating-conic-gradient(from 0deg at 50% 38%,#1b2750 0 6deg,#0f1838 6deg 12deg);animation:zoom .6s ease-out}
+@keyframes zoom{from{filter:brightness(4)}}
+.ded b{display:block;font:400 clamp(2rem,9vw,3.2rem)/1 var(--disp);letter-spacing:.04em;color:#fff;text-shadow:0 4px 0 var(--red)}
+.ded .paper b{font:inherit;font-weight:800;text-shadow:none;color:#7a2a20;display:inline;letter-spacing:0}
+.ded .who{width:150px;margin:12px auto 0}
+.ded .who svg{width:100%;display:block}
+.ded .paper{margin:14px 14px 16px;text-align:left}
+.frag{text-align:center}
+.frag .big{display:inline-block;font:400 clamp(2.2rem,10vw,3.4rem) var(--type);color:var(--pink);background:var(--paper);padding:10px 26px;border-radius:6px;transform:rotate(-3deg);box-shadow:0 14px 30px #000a;margin:16px 0;animation:pop .7s}
+.end{text-align:center}
+.end .duo{display:flex;justify-content:center;gap:0}
+.end .duo svg{width:150px}
+</style>
+<style>
+.stage>svg{animation:kb 22s ease-in-out infinite alternate;transform-origin:50% 60%}
+@keyframes kb{to{transform:scale(1.07) translate(-1.2%,-1%)}}
+.stage::after{content:"";position:absolute;inset:0;pointer-events:none;box-shadow:inset 0 0 90px 14px #000d;border-radius:inherit;z-index:2}
+.grain,.rain,.bolt,.fog,.dust,.lb,.beam{position:absolute;pointer-events:none}
+.grain{inset:0;opacity:.16;mix-blend-mode:overlay;z-index:2;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");animation:gr .6s steps(3) infinite}
+@keyframes gr{33%{background-position:40px 60px}66%{background-position:-30px 20px}}
+.rain{inset:0;z-index:1;opacity:.75;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cg stroke='%23cfe2ff' stroke-opacity='.55' stroke-width='1.2'%3E%3Cpath d='M10 0l-4 18M48 30l-4 18M90 8l-4 18M70 70l-4 18M24 84l-4 18M108 96l-4 18M60 112l-4 18'/%3E%3C/g%3E%3C/svg%3E"),url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='80' height='80'%3E%3Cg stroke='%23cfe2ff' stroke-opacity='.3'%3E%3Cpath d='M20 10l-3 12M60 44l-3 12M38 66l-3 12'/%3E%3C/g%3E%3C/svg%3E");animation:rn .45s linear infinite}
+@keyframes rn{to{background-position:-26px 120px,-14px 80px}}
+.bolt{inset:0;z-index:2;background:radial-gradient(circle at 70% 10%,#f2f6ff,#c8d6ff80 60%);opacity:0;mix-blend-mode:screen;animation:bolt 11s infinite}
+@keyframes bolt{0%,88%,100%{opacity:0}89%{opacity:.7}90%{opacity:.05}92%{opacity:.45}95%{opacity:0}}
+.fog{inset:auto -40% 0 -40%;height:60%;z-index:1;background:radial-gradient(ellipse at 30% 70%,#d0dcf440,transparent 60%),radial-gradient(ellipse at 75% 85%,#d0dcf433,transparent 55%);animation:fog 16s ease-in-out infinite alternate}
+@keyframes fog{to{transform:translateX(14%)}}
+.dust{inset:0;z-index:1;opacity:.6;mix-blend-mode:screen;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cg fill='%23fff3d6'%3E%3Ccircle cx='20' cy='40' r='1'/%3E%3Ccircle cx='140' cy='20' r='.8'/%3E%3Ccircle cx='90' cy='120' r='1.2'/%3E%3Ccircle cx='170' cy='160' r='.7'/%3E%3Ccircle cx='50' cy='180' r='.9'/%3E%3C/g%3E%3C/svg%3E");animation:du 30s linear infinite}
+@keyframes du{to{background-position:60px -200px}}
+.lb{left:0;right:0;height:10%;background:#000;z-index:3;animation:lb .7s ease-out both}.lb.t{top:0}.lb.b{bottom:0}
+@keyframes lb{from{height:0}}
+.sprites{z-index:1}
+.sprites svg{animation:up .35s ease-out,br 4.5s ease-in-out .4s infinite;transform-origin:50% 100%;filter:drop-shadow(0 0 16px #ffdca040) drop-shadow(0 8px 14px #000c)}
+@keyframes br{50%{transform:scaleY(1.012) translateY(-1px)}}
+.card{z-index:2}
+.card b{animation:slam .55s cubic-bezier(.2,1.4,.4,1) .2s both;text-shadow:0 0 30px #e0403c66}
+.card::before{content:"";position:absolute;top:0;bottom:0;width:40%;left:-50%;background:linear-gradient(100deg,transparent,#ffffff22,transparent);animation:sweep 2.4s ease-in-out .4s infinite}
+@keyframes sweep{to{left:120%}}
+@keyframes slam{from{transform:scale(2.4);opacity:0;filter:blur(6px)}}
+.ded{position:relative;isolation:isolate;animation:shk .45s .1s}
+.ded>*{position:relative;z-index:1}
+.ded .rays{position:absolute;z-index:0;left:50%;top:38%;width:900px;height:900px;margin:-450px 0 0 -450px;background:repeating-conic-gradient(#e0403c22 0 5deg,transparent 5deg 14deg);animation:spin 30s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.ded::after{content:"";position:absolute;inset:0;background:#fff;z-index:3;pointer-events:none;animation:fl .7s ease-out forwards}
+@keyframes fl{from{opacity:.95}to{opacity:0}}
+.ded b{animation:slam .5s cubic-bezier(.2,1.4,.4,1) .15s both}
+.ded .who svg,.ded>svg{animation:reveal 1.8s ease-out .3s both}
+@keyframes reveal{0%{filter:brightness(0);transform:scale(.88)}50%{filter:brightness(0) drop-shadow(0 0 22px #e0403c);transform:scale(1)}100%{filter:brightness(1) drop-shadow(0 0 14px #e0403c88)}}
+.ded .paper{animation:fade .5s 1.5s both}
+.ded .btn{animation:fade .4s 1.9s both}
+.shake{animation:shk .45s}
+@keyframes shk{20%{transform:translateX(-9px)}40%{transform:translateX(8px)}60%{transform:translateX(-5px)}80%{transform:translateX(3px)}}
+#snd{position:fixed;top:10px;right:10px;z-index:25;width:42px;height:42px;border-radius:50%;border:1px solid var(--line);background:#141d3acc;font-size:18px;box-shadow:0 4px 12px #0008;backdrop-filter:blur(4px)}
+#hit{position:fixed;inset:0;pointer-events:none;z-index:30;box-shadow:inset 0 0 120px 30px #e0403c;opacity:0}
+#hit.go{animation:fl .6s ease-out}
+.herowrap{position:relative;border-radius:16px;overflow:hidden;box-shadow:0 20px 50px #000b}
+.herowrap::after{content:"";position:absolute;inset:0;box-shadow:inset 0 0 70px 10px #000c;pointer-events:none}
+.title svg.hero{box-shadow:none;border-radius:0;animation:kb 22s ease-in-out infinite alternate}
+.beam{left:76%;top:27%;width:130%;height:36px;margin-top:-18px;background:linear-gradient(90deg,#fff2c855,transparent 80%);transform-origin:0 50%;animation:beam 8s ease-in-out infinite alternate;mix-blend-mode:screen;z-index:1}
+@keyframes beam{from{transform:rotate(150deg)}to{transform:rotate(200deg)}}
+.mc svg,.opt svg,.bar svg{filter:drop-shadow(0 4px 8px #0008)}
+</style>
+<style>
+.tape{position:absolute;z-index:3;pointer-events:none;right:-60px;bottom:18px;transform:rotate(-12deg);background:repeating-linear-gradient(45deg,#f2c14e 0 14px,#e0b23a 14px 28px);color:#111;font:900 11px Arial,sans-serif;letter-spacing:.12em;padding:4px 0;width:420px;white-space:nowrap;overflow:hidden;box-shadow:0 4px 10px #0008;opacity:.92}
+.lens{position:absolute;z-index:4;width:120px;height:120px;border-radius:50%;overflow:hidden;pointer-events:none;display:none;border:5px solid #c9a23c;box-shadow:0 0 0 3px #3a2a10,0 10px 24px #000c,inset 0 0 20px #0008;background:#000}
+.lens svg{position:absolute;pointer-events:none}
+.lens::before{content:"";position:absolute;left:50%;top:50%;width:10px;height:10px;margin:-5px 0 0 -5px;border:2px solid #f2c14ecc;border-radius:50%;z-index:1}
+.lens::after{content:"";position:absolute;inset:0;border-radius:50%;background:radial-gradient(circle at 30% 30%,#ffffff40,transparent 40%)}
+.bag{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.evb{font-size:.78rem;font-weight:800;padding:3px 9px;border-radius:6px;background:#f3ead6;color:#2a2318;box-shadow:0 2px 0 #b8a07a}
+.evb.no{background:#ffffff10;color:var(--muted);box-shadow:none;border:1px dashed var(--line)}
+.obs{margin:8px 0 0;padding:7px 10px;background:#f3ead6;color:#2a2318;border-radius:6px;font:14px var(--type);transform:rotate(-.6deg)}
+.sus{display:grid;grid-template-columns:repeat(auto-fill,minmax(96px,1fr));gap:8px;margin-top:12px}
+.susb{position:relative;background:var(--panel);border:2px solid var(--line);border-radius:12px;padding:0 4px 8px;text-align:center;overflow:hidden}
+.susb svg{display:block;width:100%;height:76px;background:linear-gradient(#2a2c32,#14161c)}
+.susb b{display:block;font-size:.85rem;line-height:1.2;margin-top:4px}.susb small{display:block;font-size:.72rem;color:var(--muted)}
+.susb.on{border-color:var(--gold)}.susb i{position:absolute;top:4px;right:6px;font-style:normal;background:var(--green);color:#062214;border-radius:50%;width:20px;height:20px;font-size:12px;line-height:20px;font-weight:900}
+.opt.ev2 small{color:#cfd6ee;font-size:.88rem}
+.card .meta{display:block;margin-top:6px;color:#cfd6ee;font-size:.9rem}
+.dialog.note{text-align:left;max-height:85vh;overflow:auto;background:#f3ead6;color:#2a2318;background-image:repeating-linear-gradient(transparent 0 27px,#a9c1d955 27px 28px)}
+.dialog.note h2{color:#7a2a20}.dialog.note .muted{color:#6a5a4a}.dialog.note ul{padding-left:18px;font-size:.92rem}.dialog.note h4{color:#7a2a20}
+.idcard{display:flex;gap:12px;align-items:center;background:linear-gradient(135deg,#e9e2cf,#cfc6ae);color:#1e1a12;border-radius:14px;padding:10px 12px;margin-bottom:14px;box-shadow:0 10px 24px #000a;position:relative;overflow:hidden}
+.idcard::before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(-45deg,transparent 0 8px,#00000006 8px 9px)}
+.idph{width:66px;height:80px;flex:none;border:3px solid #fff;background:#2f4a94;box-shadow:0 3px 8px #0006;overflow:hidden}.idph svg{width:100%;height:100%}
+.idtx{position:relative;line-height:1.25}.idtx small{display:block;font-size:.62rem;letter-spacing:.1em;color:#7a2a20;font-weight:800}.idtx>b{display:block;font:400 1.5rem/1.05 var(--disp);letter-spacing:.04em}.idtx span{display:block;font-size:.78rem}
+.idst{position:relative;margin-left:auto;align-self:flex-start;border:2px solid #b02a2e;color:#b02a2e;font:400 .95rem/1 var(--disp);letter-spacing:.1em;padding:4px 6px;transform:rotate(8deg);text-align:center}
+.eps.cork{padding:14px;border-radius:14px;background:#8a6240 radial-gradient(#00000022 1px,transparent 1.5px) 0 0/7px 7px;box-shadow:inset 0 0 40px #0009,0 0 0 8px #4a3220,0 12px 30px #000a;gap:14px}
+.cork .ep{background:#f1e7cf;color:#2a2318;border:0;border-radius:3px;transform:rotate(var(--rot));box-shadow:0 6px 12px #0007;padding:16px 10px 10px}
+.cork .ep::before{content:"";position:absolute;top:-6px;left:50%;width:13px;height:13px;margin-left:-6px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#ff8a8a,#b02a2e);box-shadow:0 2px 3px #0008}
+.cork .ep i{color:#7a2a20}.cork .ep b{color:#2a2318}.cork .ep small{display:block;font-size:.72rem;color:#6a5a4a;margin-top:2px}.cork .ep span{color:#b8860b}
+.cork .ep.arc{background:#f2d98a}.cork .ep.sto{background:#f0c4bc}.cork .ep em.jp{color:#9a1f1c}.cork .ep em{color:#7a5a00}
+.cork .ep:disabled{background:#3a2a1e;color:#a08a6a;opacity:1}.cork .ep:disabled b,.cork .ep:disabled i{color:#a08a6a}
+.cork .ep.next{box-shadow:0 0 0 3px var(--red),0 6px 16px #000a}
+.cork .ep:not(:disabled):hover{transform:rotate(0) translateY(-3px) scale(1.03)}
+.cork .ep u{position:absolute;left:8px;bottom:6px;text-decoration:none;border:2px solid #2f8a4a;color:#2f8a4a;font:400 .8rem var(--disp);letter-spacing:.1em;padding:0 4px;transform:rotate(-14deg);opacity:.8}
+.cork .ep.sp{grid-column:1/-1;background:#2a1a3a;color:#fff}.cork .ep.sp b{color:#fff}.cork .ep.sp i{color:#d9c2ff}
+</style>
+<style>
+/* ===== ADAPTIF: SEMUA LAYAR & LANDSCAPE ===== */
+@media (pointer:coarse){.top button{min-height:40px}}
+@media (orientation:landscape) and (min-width:560px){
+ main{max-width:min(1500px,100%);padding-bottom:12px}
+ main.two{--sw:min(57vw,calc((100vh - 74px)*1.66),1150px);--sw:min(57vw,calc((100dvh - 74px)*1.66),1150px);display:grid;grid-template-columns:var(--sw) minmax(0,1fr);grid-template-rows:repeat(9,auto) 1fr;column-gap:18px;max-width:min(100%,calc(var(--sw) + 760px))}
+ main.two>*{grid-column:2;min-width:0}
+ main.two>.kiri{grid-column:1;grid-row:2/-1;align-self:start;position:sticky;top:8px}
+ main.two>.penuh{grid-column:1/-1;grid-row:1}
+ main{padding-top:10px}
+ .two .top{margin-bottom:8px;min-height:42px}
+ .two .box{margin-top:15px;min-height:calc(var(--sw)*.6 - 15px);display:flex;flex-direction:column}
+ .two .box .row2{margin-top:auto;padding-top:10px}
+ .two[data-v=interogasi] .box{min-height:0}
+ main[data-v=pilih]{max-width:1300px}.cards4{grid-template-columns:repeat(4,minmax(0,1fr))}
+ main[data-v=tanya],main[data-v=bukti],main[data-v=frag]{max-width:1100px}
+ .opts{grid-template-columns:repeat(2,minmax(0,1fr))}
+ main[data-v=peta]{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,3fr);column-gap:16px;padding-right:62px}
+ [data-v=peta]>*{grid-column:1/-1}[data-v=peta]>.idcard{grid-column:1;align-self:start}[data-v=peta]>.msg{grid-column:2}
+ 
+ .title{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);grid-template-rows:1fr repeat(8,auto) 1fr;column-gap:24px;min-height:calc(100vh - 40px);min-height:calc(100dvh - 40px)}
+ .title>*{grid-column:2;min-width:0}
+
+ .title>:nth-child(2){grid-row:2}
+ .title>:nth-child(3){grid-row:3}
+ .title>:nth-child(4){grid-row:4}
+ .title>:nth-child(5){grid-row:5}
+ .title>:nth-child(6){grid-row:6}
+ .title>:nth-child(7){grid-row:7}
+ .title>:nth-child(8){grid-row:8}
+ .title>:nth-child(9){grid-row:9}
+ .title>.herowrap{grid-column:1;grid-row:1/-1;align-self:center}
+ .title .logo{margin:0 auto;background:none;padding:0}.title>br{display:none}.title>.btn{justify-self:center}
+ .title .logo b{font-size:clamp(2.4rem,7vw,5.6rem)}
+ 
+ .ded{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,3fr);grid-template-rows:1fr repeat(8,auto) 1fr;column-gap:24px;min-height:calc(100vh - 40px);min-height:calc(100dvh - 40px)}
+ .ded>*{grid-column:2;min-width:0}
+
+ .ded>:nth-child(2){grid-row:2}
+ .ded>:nth-child(3){grid-row:3}
+ .ded>:nth-child(4){grid-row:4}
+ .ded>:nth-child(5){grid-row:5}
+ .ded>:nth-child(6){grid-row:6}
+ .ded>:nth-child(7){grid-row:7}
+ .ded>:nth-child(8){grid-row:8}
+ .ded>:nth-child(9){grid-row:9}
+ .ded>.who{grid-column:1;grid-row:1/-1;align-self:center}
+ .ded{padding:14px 0;min-height:calc(100dvh - 80px)}.ded>.rays{grid-area:auto}.ded.ded>svg{grid-column:1;grid-row:1/-1;align-self:center;justify-self:center}.ded>b{align-self:end;grid-row:2}
+ .ded .who{width:min(76%,calc((100dvh - 110px)*.8),340px);margin:0 auto}.ded>.btn{justify-self:center}
+ 
+ .end{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);grid-template-rows:1fr repeat(8,auto) 1fr;column-gap:24px;min-height:calc(100vh - 40px);min-height:calc(100dvh - 40px)}
+ .end>*{grid-column:2;min-width:0}
+
+ .end>:nth-child(2){grid-row:2}
+ .end>:nth-child(3){grid-row:3}
+ .end>:nth-child(4){grid-row:4}
+ .end>:nth-child(5){grid-row:5}
+ .end>:nth-child(6){grid-row:6}
+ .end>:nth-child(7){grid-row:7}
+ .end>:nth-child(8){grid-row:8}
+ .end>:nth-child(9){grid-row:9}
+ .end>.duo{grid-column:1;grid-row:1/-1;align-self:center}
+ .end .duo svg{width:50%;max-width:300px}
+}
+@media (orientation:landscape) and (min-width:560px) and (max-height:560px){
+ body{font-size:15px;line-height:1.4}
+ .btn{padding:10px 16px}.title .btn{font-size:1.4rem;padding:9px 40px;margin-top:10px}.title small{margin-top:8px}
+ .cards4{gap:8px;margin-top:8px}.mc svg{height:26vh}.mc b{font-size:1.25rem;padding:6px 8px 0}.mc small{padding:0 8px;font-size:.76rem}.mc p{margin:4px 8px 0;font-size:.78rem;line-height:1.3}.mc em{margin:5px 8px 0;font-size:.7rem}.mc{padding-bottom:8px}
+ .h{font-size:1.6rem;margin:2px 0 6px}.box{padding:18px 12px 10px}.say{font-size:1rem}.nx{right:10px}
+ .sus{gap:6px;margin-top:8px;grid-template-columns:repeat(4,minmax(0,1fr))}.susb b{font-size:.76rem}.susb small{font-size:.66rem}.susb svg{height:52px}.susb{padding-bottom:4px}
+ .q{font-size:1.3rem;margin:4px 0 8px}.opt{min-height:48px;padding:6px 10px}.opt svg{width:38px;height:38px}.skill{margin-top:8px;padding:8px}
+ .frag .big{margin:6px 0;padding:6px 22px;font-size:2rem}.frag p{margin:4px 0}.words{font-size:13px;gap:4px}
+ .ded b{font-size:clamp(1.5rem,4.6vw,2.4rem)}.ded .paper{margin:8px 14px 10px;padding:10px 14px}.ded>.btn{margin-bottom:4px!important}
+ .paper{padding:12px 14px}.lens{width:120px}.dialog{padding:14px;max-height:94dvh;overflow:auto}.dialog>svg{width:84px}.dialog .row{margin-top:10px}
+}
+@media (orientation:landscape) and (min-width:560px) and (max-width:700px){.cards4{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:360px){.top .tag{font-size:.95rem}.top button{padding:4px 8px}.mc p{font-size:.8rem}}
+.dialog{max-height:94vh;overflow:auto}.dialog.note .btn.ghost{color:var(--ink)}
+@media (min-width:700px) and (orientation:portrait){main{max-width:900px}body{font-size:19px}}
+@media (min-width:1600px) and (min-height:850px){html{font-size:19px}body{font-size:20px}main{max-width:2050px!important}}
+@media (orientation:landscape) and (min-width:560px) and (max-width:760px) and (max-height:560px){.sus{grid-template-columns:repeat(auto-fill,minmax(60px,1fr))}.susb small{font-size:.6rem;overflow-wrap:anywhere}}
+@media (max-width:430px){.top{flex-wrap:wrap;gap:4px 10px}.top .tag{flex:1 0 100%;line-height:1.3}}
+@media (orientation:landscape) and (min-width:560px) and (min-height:700px){body{display:grid;grid-template-columns:minmax(0,1fr);align-content:center}main{width:100%}}
+@media (orientation:landscape) and (min-width:1200px) and (min-height:700px) and (max-width:1599px){body{font-size:19px}}
+</style>
+<style>
+/* ===== kembali ke layar awal ===== */
+#rumah{position:fixed;top:10px;right:58px;z-index:14;width:42px;height:42px;border-radius:50%;border:1px solid var(--line);background:#141d3acc;font-size:18px;box-shadow:0 4px 12px #0008}
+main[data-v=judul]~#rumah,main:not([data-v])~#rumah{display:none}
+.top{padding-right:98px}main[data-v=pro],main[data-v=peta]{padding-top:60px!important}
+.title .btn.baru{font:800 1rem Nunito,system-ui,sans-serif;letter-spacing:.02em;padding:10px 22px;animation:none;margin-top:14px}
+@media (orientation:landscape) and (min-width:560px){main[data-v=peta]{padding-top:10px!important}main[data-v=peta]~#rumah{top:58px;right:10px}main[data-v=pro]{padding-top:56px!important}main.two[data-v=pro]>.kiri{grid-row:1/-1}main.two[data-v=pro]{--sw:min(57vw,calc((100dvh - 90px)*1.66),1150px)}}
+</style>
+<main id="app"></main>
+<button id="rumah" type="button" aria-label="Kembali ke layar awal" title="Layar awal">🏠</button><button id="snd" type="button" aria-label="Matikan suara">🔊</button><div id="pop"></div><div id="hit"></div>
+<div id="toast" role="status"></div>
+
+<script>
+/* ===== alat gambar ===== */
+const R=(x,y,w,h,f,o="")=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="${f}" ${o}/>`;
+const C=(x,y,r,f,o="")=>`<circle cx="${x}" cy="${y}" r="${r}" fill="${f}" ${o}/>`;
+const P=(d,f,o="")=>`<path d="${d}" fill="${f}" ${o}/>`;
+const Lx=(d,c,w=1)=>P(d,"none",`stroke="${c}" stroke-width="${w}" stroke-linecap="round"`);
+const grad=(id,a,b)=>`<defs><linearGradient id="${id}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${a}"/><stop offset="1" stop-color="${b}"/></linearGradient></defs>`;
+const city=(y,c)=>{let s="",x=0,i=0;while(x<400){const w=22+(i*13)%20,h=30+(i*29)%55;s+=R(x,y-h,w,h+60,c);for(let wy=y-h+8;wy<y-6;wy+=12)for(let wx=x+5;wx<x+w-5;wx+=8)if((wx*7+wy*3+i)%5===0)s+=R(wx,wy,3,4,"#ffd98a");x+=w+2;i++}return s};
+const BG={
+ judul:grad("gj","#120a2e","#e2704a")+R(0,0,400,240,"url(#gj)")+C(300,70,34,"#ffcf8a")+C(300,70,48,"#ffcf8a22")+city(205,"#0b1226")+R(0,200,400,40,"#070b18")
+  +`<g transform="translate(70 70) rotate(-20)"><circle r="34" fill="#cfe6ff33" stroke="#eef1fa" stroke-width="8"/><rect x="28" y="-6" width="56" height="13" rx="6" fill="#e0403c"/></g>`,
+ kantor:R(0,0,400,240,"#1f3a46")+R(0,175,400,65,"#2b2220")+Lx("M0 175h400","#0005",3)+grad("gk","#0c1530","#28407a")+R(30,28,100,86,"url(#gk)",'stroke="#9a7a52" stroke-width="5"')+`<clipPath id="ck"><rect x="30" y="28" width="100" height="86"/></clipPath><g clip-path="url(#ck)">${city(118,"#0d1530")}</g>`
+  +Lx("M80 28v86M30 70h100","#9a7a52",3)+R(230,30,150,90,"#ecefea",'stroke="#7a8288" stroke-width="4"')+[[250,45],[300,40],[345,55],[265,85],[330,90]].map(([x,y])=>R(x,y,26,20,"#c9d6e2")+C(x+13,y,3,"#e0403c")).join("")+Lx("M263 45l50-5 45 15-80 30 65 5","#e0403c",1.5)
+  +R(80,162,190,14,"#7a5236")+R(90,176,10,50,"#5a3a24")+R(250,176,10,50,"#5a3a24")+R(120,150,40,12,"#f3ead6",'transform="rotate(-6 140 156)"')+R(225,128,5,34,"#333")+P("M210 128h34l-6-14h-22z","#e0403c")+C(227,150,30,"#ffd98a18"),
+ sekolah:R(0,0,400,240,"#9b8d68")+R(0,180,400,60,"#6a5a44")+Lx("M0 196h400M0 218h400","#0003")+R(110,26,190,92,"#2c4a3a",'stroke="#7a5636" stroke-width="6"')+R(110,118,190,5,"#7a5636")+R(150,120,20,4,"#eee")
+  +grad("gs","#9fd4ff","#e8f4ff")+R(325,26,62,96,"url(#gs)",'stroke="#e8e2d0" stroke-width="5"')+Lx("M356 26v96M325 74h62","#e8e2d0",3)
+  +[[20,150],[150,150],[280,165],[40,195],[190,195]].map(([x,y])=>R(x,y,90,12,"#a8784a")+R(x+8,y+12,6,30,"#6a4a2a")+R(x+76,y+12,6,30,"#6a4a2a")).join(""),
+ museum:R(0,0,400,240,"#8a8274")+R(0,0,400,14,"#6a6256")+R(0,180,400,60,"#5e5a54")+Lx("M0 200h400M0 222h400M100 180l-30 60M200 180v60M300 180l30 60","#0003")
+  +R(36,38,90,66,"#3a4a6a",'stroke="#d4a72c" stroke-width="6"')+P("M42 98l30-34 22 20 14-10 14 24z","#5a7a5a")+C(106,56,8,"#f2c14e")
+  +R(176,150,48,40,"#3a3632")+R(168,98,64,52,"#cfe6ff33",'stroke="#cfe6ff99" stroke-width="2"')+P("M200 110l14 12-14 16-14-16z","#3f8cff")+P("M200 110l14 12h-28z","#9fd0ff")
+  +R(132,165,4,30,"#d4a72c")+R(264,165,4,30,"#d4a72c")+Lx("M136 170q32 14 64 0q32 14 64 0","#a02a2a",3)+R(312,62,64,118,"#2c2622")+C(364,124,3,"#d4a72c"),
+ kafe:R(0,0,400,240,"#6b4630")+R(0,190,400,50,"#3a281e")+Lx("M0 205h400M0 222h400","#0003")+R(20,148,200,50,"#8a5a3a")+R(20,142,200,8,"#c99a6a")+R(30,112,180,32,"#cfe6ff30",'stroke="#cfe6ff80" stroke-width="2"')
+  +[[55,"#f2b8c6"],[95,"#ffe0a0"],[135,"#c8885a"],[175,"#f2b8c6"]].map(([x,c])=>R(x-12,128,24,14,c,'rx="3"')+R(x-12,126,24,4,"#fff")).join("")
+  +R(250,26,112,64,"#22382c",'stroke="#7a5636" stroke-width="4"')+Lx("M262 42h60M262 54h80M262 66h50M262 78h70","#e8e2d0",2)+R(318,108,58,92,"#4a2e20")+C(347,132,11,"#cfe6ff55",'stroke="#2a1a12" stroke-width="3"')
+  +Lx("M70 0v30M160 0v30","#222",2)+P("M58 30h24l-4 10h-16zM148 30h24l-4 10h-16z","#2a2a2a")+C(70,44,14,"#ffd98a22")+C(160,44,14,"#ffd98a22")+R(232,160,14,30,"#7a5236")+C(239,150,16,"#3f7a4a"),
+ kereta:R(0,0,400,240,"#8e9a95")+R(0,190,400,50,"#4a4e52")+R(0,18,400,8,"#5a6064")+grad("gt","#8fd0ff","#cfeaff")+[20,150,280].map(x=>R(x,50,100,70,"url(#gt)",'stroke="#e8ecee" stroke-width="5" rx="8"')+P(`M${x+2} 118q30-26 50-10t46-16v26h-96z`,"#5aa060")).join("")
+  +Lx("M0 32h400","#3a3f44",5)+[[30,"#2f5aa0"],[160,"#2f5aa0"],[290,"#2f5aa0"]].map(([x,c])=>R(x,130,90,60,c,'rx="8"')+R(x,124,90,16,"#3a6ab8",'rx="6"')).join("")+R(180,20,50,14,"#2a2a2a",'rx="3"'),
+ rumah:R(0,0,400,240,"#6e5a48")+R(0,188,400,52,"#3e3026")+P("M120 200h170l20 30H100z","#8a3a3a55")+C(200,48,22,"#f3ead6",'stroke="#5a3a24" stroke-width="4"')+Lx("M200 48v-13M200 48l9 5","#222",2.5)
+  +R(40,140,130,50,"#a0403a",'rx="10"')+R(40,124,130,28,"#8a3430",'rx="10"')+R(270,118,92,54,"#111")+R(274,122,84,46,"#24346a")+R(262,172,110,18,"#5a3a24")
+  +R(6,176,30,34,"#5a3a24")+R(10,182,22,6,"#2a2a2a")+R(10,194,22,6,"#2a2a2a")+R(236,186,20,24,"#4a5a5a")+grad("gr","#24305a","#5a4a7a")+R(300,30,70,60,"url(#gr)",'stroke="#e8e2d0" stroke-width="4"')+Lx("M302 36l-6 18M330 40l-6 18M355 34l-6 18","#9fb8e8",1.5),
+ taman:grad("gn","#0b1430","#2a3a6a")+R(0,0,400,240,"url(#gn)")+C(330,40,16,"#f3f0d8")+[[30,20],[120,30],[200,15],[260,50],[380,80],[160,70]].map(([x,y])=>C(x,y,1.2,"#fff")).join("")+R(0,180,400,60,"#14301e")
+  +R(62,90,18,100,"#2a1e16")+C(70,80,44,"#1e4a2e")+C(40,100,30,"#1a4028")+C(102,98,30,"#1a4028")+`<ellipse cx="260" cy="210" rx="70" ry="12" fill="#2a4a7a"/>`
+  +R(160,170,84,8,"#6a4a2a")+R(166,178,6,16,"#4a3020")+R(232,178,6,16,"#4a3020")+R(160,156,84,6,"#6a4a2a")+R(332,90,6,100,"#2a2a30")+P("M322 90h26l-6-12h-14z","#3a3a40")+C(335,92,8,"#555"),
+ pelabuhan:grad("gp","#2a1a48","#f09060")+R(0,0,400,240,"url(#gp)")+R(0,150,400,90,"#1e3a6a")+Lx("M0 165h400M20 180h80M200 190h120","#ffffff22",2)+P("M360 150V92l6-10 6 10v58z","#1a1426")+C(366,86,5,"#ffd98a")
+  +P("M150 150l10 -24h130l-14 24z","#1a1a2a")+R(190,92,40,34,"#2a2a3a")+R(212,70,6,24,"#2a2a3a")+R(0,170,400,70,"#3a2a22")+Lx("M0 176h400","#0004",3)
+  +R(30,176,50,36,"#8a5a2a",'stroke="#5a3a1a" stroke-width="2"')+R(60,150,40,30,"#a06a32",'stroke="#5a3a1a" stroke-width="2"')+R(322,128,6,70,"#4a3a2a")+R(304,122,44,30,"#e8dcc0",'stroke="#4a3a2a" stroke-width="2"'),
+ mercusuar:grad("gm","#050818","#1e2a5a")+R(0,0,400,240,"url(#gm)")+[[30,30],[90,60],[140,20],[260,40],[330,25],[370,70],[300,90],[50,110]].map(([x,y])=>C(x,y,1.3,"#fff")).join("")+C(330,60,14,"#f3f0d8")
+  +R(0,190,400,50,"#14284a")+P("M0 200q60-30 120-10l20 50H0z","#1a1a22")+P("M168 200l12-130h40l12 130z","#e8e2d8")+P("M174 160h52l2 16h-56zM177 120h46l2 16h-50z","#c0403a")+R(176,48,48,24,"#2a2a3a")+R(182,52,36,16,"#ffd98a")+P("M172 48l28-18 28 18z","#2a2a3a")+P("M218 58l180-30v30z","#ffd98a22")
+  +R(188,170,24,30,"#3a2a22")+C(206,186,2,"#f2c14e")
+};
+BG.lab=R(0,0,400,240,"#9fb0b8")+R(0,178,400,62,"#56646c")+Lx("M0 196h400M0 216h400","#0003")+R(30,20,130,64,"#f4f6f4",'stroke="#6a7a82" stroke-width="4"')+Lx("M44 36h60M44 50h90M44 64h40","#3a6a8a",2)+P("M118 60l10-16 10 16z","none",'stroke="#c0403a" stroke-width="2"')
+ +R(20,138,240,12,"#e8eef0")+R(30,150,8,60,"#7a8a92")+R(240,150,8,60,"#7a8a92")+R(84,104,22,34,"#2a3a4a",'rx="3"')+R(92,92,8,16,"#2a3a4a")+R(76,134,38,5,"#2a3a4a")
+ +P("M150 136v-18l-6-10h20l-6 10v18z","#5fd0a0aa",'stroke="#fff8"')+P("M190 136v-24h14v24z","#e86a8aaa",'stroke="#fff8"')+P("M224 136l-10-20h24z","#6a9aff99",'stroke="#fff8"')
+ +R(296,42,86,158,"#eef2f4",'stroke="#8a9aa2" stroke-width="3" rx="6"')+Lx("M296 110h86","#8a9aa2",3)+R(372,70,5,26,"#8a9aa2",'rx="2"')+R(372,124,5,26,"#8a9aa2",'rx="2"')+C(330,60,5,"#5fd0a0");
+const ANCH={lab:[[338,96],[96,118],[96,50]],kantor:[[300,74],[170,160],[80,70]],sekolah:[[205,70],[70,165],[356,74]],museum:[[200,124],[80,70],[344,124]],kafe:[[110,128],[306,58],[347,150]],kereta:[[75,150],[205,26],[330,85]],rumah:[[200,48],[105,160],[316,145]],taman:[[70,70],[200,165],[335,92]],pelabuhan:[[60,175],[215,110],[326,138]],mercusuar:[[200,186],[60,205],[200,60]]};
+
+const shade=(h,t)=>{if(h.length===4)h="#"+h[1]+h[1]+h[2]+h[2]+h[3]+h[3];let n=parseInt(h.slice(1,7),16),r=n>>16,g=n>>8&255,b=n&255;const f=t<0?0:255,p=Math.abs(t);
+ r=Math.round((f-r)*p+r);g=Math.round((f-g)*p+g);b=Math.round((f-b)*p+b);return "#"+((1<<24)+(r<<16)+(g<<8)+b).toString(16).slice(1)};
+let PU=0;
+function person(look,cls=""){const[sk,hr0,st,tp,ac=""]=look.split(","),a=ac.split("+"),id="pp"+(++PU),hr=st==="topi"?"#2f3a5a":hr0;
+ const S=`url(#${id}s)`,H=`url(#${id}h)`,Cl=`url(#${id}c)`,dk=shade(sk,-.35);
+ let s=`<defs><radialGradient id="${id}s" cx=".4" cy=".34" r=".78"><stop offset="0" stop-color="${shade(sk,.2)}"/><stop offset=".55" stop-color="${sk}"/><stop offset="1" stop-color="${shade(sk,-.28)}"/></radialGradient>
+ <linearGradient id="${id}h" x1="0" y1="0" x2=".35" y2="1"><stop offset="0" stop-color="${shade(hr,.3)}"/><stop offset=".45" stop-color="${hr}"/><stop offset="1" stop-color="${shade(hr,-.4)}"/></linearGradient>
+ <linearGradient id="${id}c" x1="0" y1="0" x2=".25" y2="1"><stop offset="0" stop-color="${shade(tp,.18)}"/><stop offset="1" stop-color="${shade(tp,-.4)}"/></linearGradient></defs>`;
+ if(st==="bob")s+=P("M30 88V52q0-36 30-36t30 36v36q-8 4-14 0V62H44v26q-6 4-14 0z",H);
+ if(st==="long")s+=P("M27 118V52q0-36 33-36t33 36v66q-10 6-17 0V64H44v54q-7 6-17 0z",H);
+ if(st==="hijab")s+=P("M24 112q-2-30 8-60q0-36 28-36t28 36q10 30 8 60z",H,'stroke="#0003"');
+ if(st==="pony")s+=P("M84 40q24 10 12 56q-6-26-18-36z",H);
+ if(a.includes("hoodie"))s+=P("M30 112q30-24 60 0q-4 14-30 14t-30-14z",Cl,'stroke="#0003"');
+ s+=P("M10 150q4-42 50-44t50 44z",Cl,'stroke="#0004"')+Lx("M30 130q5 9 3 20M90 130q-5 9-3 20","#0003",2)+Lx("M104 146q-4-30-34-38","#ffffff30",2);
+ if(!a.includes("hoodie")&&st!=="hijab")s+=P("M48 106l12 16 12-16","none",'stroke="#f4f4f0" stroke-width="4"');
+ if(a.includes("jas"))s+=P("M48 106l12 20 12-20h4l-16 44-16-44z","#f4f4f0")+Lx("M44 108l16 40 16-40","#0005",4);
+ if(a.includes("dasi"))s+=P("M57 118h6l3 20-6 7-6-7z","#d0363a")+P("M57 118h6l-1 4h-4z","#8e1f1c");
+ if(a.includes("lab"))s+=P("M10 150q4-40 40-44l10 44zM110 150q-4-40-40-44l-10 44z","#f3f4f2",'stroke="#0003"')+Lx("M18 150q4-24 22-36","#0001",3);
+ if(a.includes("hoodie"))s+=Lx("M53 118v18M67 118v18","#f4f4f0",2);
+ if(a.includes("celemek"))s+=P("M42 122h36v28H42z","#efe8da",'stroke="#0002"');
+ if(a.includes("syal"))s+=P("M38 102q22 12 44 0v10q-22 12-44 0z","#d0363a")+R(70,110,9,24,"#b02a2e",'rx="2"');
+ if(st!=="hijab")s+=R(51,70,18,24,S)+`<ellipse cx="60" cy="82" rx="10" ry="4" fill="#0003"/>`;
+ if(st!=="hijab"&&st!=="long")s+=C(32,57,6,S)+C(88,57,6,S);
+ s+=C(60,52,st==="hijab"?25:28,S);
+ const front={neat:"M32 52q-4-36 28-36t28 32q-20-2-32-14q-6 12-24 18z",messy:"M31 54q-6-40 29-38q35-2 29 38l-5-14-5 9-6-14-6 11-6-13-6 11-6-13-5 12z",bob:"M32 52q0-34 28-34t28 34q-6-10-16-10l-4 7-6-7-6 7-4-7q-14 0-20 10z",long:"M32 54q0-36 28-36t28 36q-4-12-14-16q-8 8-28 10q-8 2-14 6z",pony:"M32 52q0-34 28-34t28 34q-10-14-28-14t-28 14z",bun:"M32 50q0-32 28-32t28 32q-10-12-28-12t-28 12z",topi:"M28 40q2-26 32-26t32 26z",hijab:"M33 54q0-36 27-36t27 36q-6-24-27-24t-27 24z",botak:"M33 58q-2-14 6-20M87 58q2-14-6-20"}[st];
+ if(st==="bun")s+=C(60,18,11,H);
+ s+=st==="botak"?Lx(front,hr0,5)+Lx("M46 28q14-6 28 0","#ffffff40",3):P(front,H,st==="hijab"?'stroke="#0003"':"");
+ if(!["botak","topi","hijab"].includes(st))s+=Lx("M42 28q12-8 26-4","#ffffff55",2.5)+Lx("M71 26q6 2 9 7","#ffffff33",2);
+ if(st==="topi")s+=R(24,36,62,7,"#1a2238",'rx="3"')+Lx("M40 24q14-8 30-4","#ffffff30",3);
+ if(st==="hijab")s+=Lx("M40 30q14-10 34-4","#ffffff44",3)+P("M36 70q-4 34 24 44q28-10 24-44q-6 12-24 13q-18-1-24-13z",H,'stroke="#0003"')+Lx("M44 84q16 14 32 0","#0002",2);
+ for(const k of a)s+=({kacamata:`<g fill="#cfe6ff22" stroke="#1a1a1a" stroke-width="2"><circle cx="48" cy="54" r="9"/><circle cx="72" cy="54" r="9"/><path d="M57 54h6" fill="none"/></g>`+Lx("M42 50l4-3M66 50l4-3","#ffffff88",1.5),
+  kumis:P("M48 64q12-6 24 0q-12 5-24 0z",H),jenggot:P("M40 64q20 26 40 0q-4 18-20 18t-20-18z",H),
+  headphone:Lx("M32 104q28 18 56 0","#1a1a1a",5)+R(26,96,11,15,"#d0363a",'rx="3"')+R(83,96,11,15,"#d0363a",'rx="3"'),
+  plester:R(74,60,12,6,"#f2d6b0",'rx="2" transform="rotate(-20 80 63)"'),pita:P("M34 30l-10-8v16zM34 30l10-8v16z","#d0363a")+C(34,30,3,"#8e1f1c"),
+  kalung:Lx("M48 106q12 12 24 0","#f2c14e",2)}[k]||"");
+ return `<svg viewBox="0 0 120 150" class="${cls}" aria-hidden="true">${s}</svg>`}
+const LIGHT={kantor:[227,140,"#ffcf7a",.75,"M212 132h30l46 46h-122z"],sekolah:[356,60,"#fff0c8",.55,"M325 30h62l-90 160h-150z"],museum:[200,20,"#fff3d6",.7,"M182 0h36l44 155h-124z"],kafe:[110,40,"#ffc77a",.6,"M58 40h24l22 104h-68zM148 40h24l22 104h-68z"],kereta:[200,90,"#e6f4ff",.45,""],rumah:[318,145,"#7aa6ff",.72,""],taman:[335,92,"#ffe39a",.8,"M322 96h26l50 94h-126z"],pelabuhan:[300,70,"#ffb07a",.5,""],mercusuar:[200,60,"#ffd98a",.7,""],lab:[200,0,"#eafff6",.5,"M140 0h120l40 140h-200z"],judul:[300,70,"#ffcf8a",.45,""]};
+const FX={taman:"rain",mercusuar:"rain fog",pelabuhan:"fog",museum:"dust",lab:"dust",kafe:"dust",sekolah:"dust",kantor:"",kereta:"",rumah:""};
+function mood(bg){const L=LIGHT[bg];if(!L)return"";const[x,y,c,d,rays]=L,id="mo"+bg;
+ return `<defs><radialGradient id="${id}" cx="${x/400}" cy="${y/240}" r=".85"><stop offset="0" stop-color="${c}" stop-opacity=".4"/><stop offset=".32" stop-color="${c}" stop-opacity=".05"/><stop offset="1" stop-color="#02040c" stop-opacity="${d}"/></radialGradient><linearGradient id="${id}r" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${c}" stop-opacity=".3"/><stop offset="1" stop-color="${c}" stop-opacity="0"/></linearGradient></defs>${rays?P(rays,`url(#${id}r)`):""}<rect width="400" height="240" fill="url(#${id})"/>`}
+function fxHTML(bg,cine,sepia){const f=FX[bg]||"";return `<div class="grain"></div>${f.includes("rain")?`<div class="rain"></div><div class="bolt"></div>`:""}${f.includes("fog")?`<div class="fog"></div>`:""}${f.includes("dust")?`<div class="dust"></div>`:""}${sepia?`<div class="fb">KILAS BALIK</div>`:""}${cine?`<div class="lb t"></div><div class="lb b"></div>`:""}`}
+
+
+/* ===== karakter & cerita ===== */
+const MCS={
+ arya:{name:"Arya",full:"Arya Pratama",nick:"Ar",role:"Detektif deduksi",desc:"Tenang dan teliti. Selalu berpikir tiga langkah ke depan.",skill:"Deduksi Kilat",look:"#e0ac80,#1d1a24,neat,#1f2f5a,jas+dasi",code:"0708",tgl:"7 Agustus",fbg:"kantor",
+  flash:[["mc","Elang, berkas ini berisi semua nama anggota Jam Pasir. Aku yang menemukannya."],["el","Justru itu, Ar. Kalau mereka tahu berkasnya ada padamu, kamulah yang diburu. Biar aku yang membawanya."]],
+  why:"Aku membawa berkasmu supaya mereka mengejarku, bukan kamu. Maaf membuatmu menunggu selama ini.",last:"Lain kali, kita bawa berkasnya berdua. Janji?"},
+ kirana:{name:"Kirana",full:"Kirana Ayu",nick:"Kir",role:"Ahli forensik muda",desc:"Bisa membaca rahasia dari setitik debu dan tetes tinta.",skill:"Analisis Forensik",look:"#f0c4a0,#5a3220,long,#2a8a8a,lab+kacamata",code:"1412",tgl:"14 Desember",fbg:"lab",
+  flash:[["mc","Hasil lab ini membuktikan kejahatan Jam Pasir. Mereka pasti marah kalau tahu siapa yang memeriksanya."],["el","Makanya, Kir, laporannya aku yang tanda tangani. Biar namaku yang mereka cari."]],
+  why:"Kalau namamu yang tertulis di laporan itu, kamu yang akan diburu. Aku tidak bisa membiarkannya.",last:"Mulai sekarang, setiap laporan kita tanda tangani berdua."},
+ bayu:{name:"Bayu",full:"Bayu Saputra",nick:"Bay",role:"Pengamat lincah",desc:"Mantan atlet parkur. Matanya menangkap hal yang dilewatkan orang.",skill:"Mata Tajam",look:"#b9825a,#2a1e18,messy,#f08a2a,hoodie+plester",code:"2205",tgl:"22 Mei",fbg:"taman",
+  flash:[["mc","Orang berjaket hitam itu melihat wajahku waktu aku mengejarnya, Lang!"],["el","Tukar jaket denganku, Bay. Biar mereka mengira yang mengejar itu aku."]],
+  why:"Mereka mencari anak berjaket oranye. Malam itu, yang memakainya aku. Karena itu aku harus menghilang.",last:"Jaketmu masih kusimpan. Sekarang, kembalikan jaketku."},
+ laila:{name:"Laila",full:"Laila Rahma",nick:"La",role:"Pemecah sandi",desc:"Peretas jenius. Tidak ada kode yang bisa bersembunyi darinya.",skill:"Retas Data",look:"#d9a07a,#7a4ab8,hijab,#2f7a5a,headphone",code:"0311",tgl:"3 November",fbg:"kantor",
+  flash:[["mc","Aku berhasil masuk ke server Jam Pasir. Tapi jejak masukku pasti ketahuan."],["el","Hapus jejakmu, La. Masukkan alamat laptopku sebagai gantinya."]],
+  why:"Mereka melacak laptopku, bukan laptopmu. Karena itu aku harus bersembunyi.",last:"Kali ini kita retas bersama. Tanpa ada yang harus menghilang."}
+};
+const ELANG="#e8b892,#6a3a20,messy,#5a6070,plester+syal";
+const W="Jangan cari aku di kota. Aku bersembunyi di mercusuar lama di Tanjung Senja. Jam Pasir punya mata di mana-mana. Pecahkan semua kasus, kumpulkan bukti, dan saat pasir terakhir jatuh, datanglah sendirian ke sana. Aku menunggumu.".split(" ");
+const M=()=>MCS[G.mc];
+const E=[
+ {t:"Kue yang Lenyap",bg:"kafe",cast:{k:["Bu Rina","Pemilik kafe","#c98f66,#2b2320,bun,#b5543c,celemek"],s0:["Tono","Pelayan","#e0ac80,#1d1a1c,neat,#3a6ab8"],s1:["Mira","Koki","#f0c4a0,#3a2418,pony,#f6f6f2,celemek"],s2:["Pak Joko","Kurir","#a8774f,#555,topi,#e0803a,kumis"]},
+  intro:[["k","Detektif! Kue ulang tahun pesanan pelanggan hilang dari etalase!"],["k","Pagi ini hanya Tono, Mira, dan Pak Joko yang ada di sekitar kafe."],["mc","Tenang, Bu. Biar saya periksa."]],
+  spots:[["Etalase kue","Etalase terkunci rapi. Kuncinya hanya dipegang pelayan dan koki."],["Papan jadwal","Catatan: Pak Joko baru datang pukul 10.30. Kue sudah hilang sejak pukul 10.00."],["Pintu dapur","Mira memanggang roti sejak subuh. Tangannya penuh tepung, tapi etalase bersih tanpa sebutir tepung pun."]],
+  q:"Siapa yang mengambil kue?",opts:["s0","s1","s2"],a:0,why:"Hanya pelayan dan koki yang punya kunci. Pak Joko datang setelah kue hilang, dan Mira pasti meninggalkan bekas tepung. Tersisa Tono. Ternyata ia menyembunyikan kue itu untuk kejutan ulang tahun Bu Rina sendiri!"},
+ {t:"Ancaman di Papan Tulis",bg:"sekolah",cast:{k:["Bu Dina","Wali kelas","#d39a72,#3a6a8a,hijab,#c08a4a,kacamata"],s0:["Dewi","Ketua kelas","#f0c4a0,#2a1a14,bob,#f6f6f2,pita"],s1:["Rio","Anggota teater","#c98f66,#1d1a1c,messy,#f6f6f2"],s2:["Pak Hadi","Guru seni","#e0ac80,#777,botak,#6a5a8a,jenggot"]},
+  intro:[["k","Pagi ini ada tulisan besar di papan: “BATALKAN PENTAS!” pakai kapur merah."],["k","Dewi paling mungil di kelas, Rio paling jangkung di sekolah. Pak Hadi cedera bahu, lengannya digendong sejak minggu lalu."]],
+  spots:[["Papan tulis","Tulisannya sangat tinggi, hampir menyentuh bingkai atas. Garisnya lurus dan mantap."],["Bangku","Tidak ada kursi yang dipindahkan. Debu di lantai depan papan masih utuh."],["Jendela","Kotak kapur merah tergeletak di sini. Kapur merah hanya ada di ruang seni, tempat Pak Hadi mengajar dan klub teater berlatih."]],
+  q:"Siapa yang menulis ancaman itu?",opts:["s0","s1","s2"],a:1,why:"Penulisnya pasti tinggi, karena tidak memakai kursi. Dewi terlalu mungil, dan Pak Hadi tak bisa mengangkat lengan setinggi itu. Rio akhirnya mengaku: ia demam panggung dan berharap pentasnya batal."},
+ {t:"Permata Palsu",bg:"museum",cast:{k:["Pak Surya","Direktur museum","#e0ac80,#444,neat,#2a2a3a,jas+dasi+kacamata"],s0:["Bu Laras","Kurator","#f0c4a0,#5a2a2a,bun,#7a3a5a,kalung"],s1:["Gilang","Petugas kebersihan","#a8774f,#1d1a1c,messy,#4a7a4a"],s2:["Pak Bram","Kolektor","#d9a07a,#bbb,neat,#5a3a24,jas+kumis"]},
+  intro:[["k","Permata Biru di vitrin ternyata palsu! Yang asli sudah ditukar."],["k","Anehnya, kaca vitrin sama sekali tidak pecah."]],
+  spots:[["Vitrin","Vitrin dibuka dengan kode rahasia. Hanya kurator yang mengetahuinya."],["Lukisan & arsip","Foto detail permata pernah dipinjamkan ke satu orang saja: Pak Bram, sebulan lalu."],["Pintu ruang kerja","Di meja ada permata tiruan cadangan. Tiruan serapi ini hanya bisa dibuat dari foto detail."]],
+  q:"Siapa pelakunya?",opts:["s0","s1","s2","Bu Laras dan Pak Bram"],a:3,why:"Tiruan butuh foto detail, yang hanya dimiliki Pak Bram. Tapi vitrin hanya bisa dibuka kurator. Mereka bekerja sama: Pak Bram membuat tiruan, Bu Laras menukarnya."},
+ {t:"Dompet di Gerbong 3",bg:"kereta",cast:{k:["Mas Ferdi","Penumpang","#e0ac80,#1d1a1c,neat,#3a8a6a"],s0:["Andi","Pria berjaket kuning","#c98f66,#2a1a14,messy,#e8c23a"],s1:["Nenek Sumi","Penumpang","#d9a07a,#ddd,bun,#8a4a6a,kacamata"],s2:["Tasya","Mahasiswi seni","#f0c4a0,#1a1a2a,long,#5a5aa8"]},
+  intro:[["k","Aku tidur dari Stasiun Arum sampai Stasiun Bening. Bangun-bangun, dompetku hilang!"],["s0","Aku duduk di ujung gerbong terus. Sama sekali tidak berdiri."]],
+  spots:[["Kursi korban","Resleting tas Mas Ferdi terbuka. Dompet diambil saat ia tidur, antara Stasiun Arum dan Bening."],["Rak bagasi","Catatan kondektur: Nenek Sumi baru naik di Stasiun Bening, setelah Mas Ferdi bangun."],["Jendela","Tasya menggambar pemandangan dan Mas Ferdi yang tertidur. Di sketsanya, pria berjaket kuning berdiri tepat di samping kursi Mas Ferdi."]],
+  q:"Siapa pencurinya?",opts:["s0","s1","s2"],a:0,why:"Nenek Sumi naik setelah kejadian. Sketsa Tasya membuktikan Andi berbohong soal tidak pernah berdiri."},
+ {t:"Surat Wasiat yang Hilang",bg:"rumah",cast:{k:["Tante Wina","Anak sulung Kakek","#d9a07a,#2a1a14,bob,#8a3a5a"],s0:["Om Feri","Paman","#c98f66,#333,neat,#4a5a3a,kumis"],s1:["Doni","Sepupu","#e0ac80,#1d1a1c,messy,#3a4a8a"],s2:["Bik Inah","Asisten rumah","#a8774f,#2a2020,hijab,#6a8a5a"]},
+  intro:[["k","Surat wasiat Kakek hilang dari laci semalam, waktu hujan deras."],["k","Jejak lumpurnya besar sekali. Di rumah ini, kaki Doni yang paling besar."]],
+  spots:[["Lantai","Jejak sepatu bot berlumpur berukuran besar, dari pintu belakang menuju laci.",200,214],["Rak sepatu","Sepatu bot Om Feri kering dan bersih. Bik Inah hanya memakai sandal. Sepatu bot Doni hilang dari rak.",21,190],["Tempat sampah","Ada amplop basah dengan cap jempol berlumpur.",246,196]],
+  q:"Siapa yang mengambil surat wasiat?",opts:["s0","s1","s2"],a:1,why:"Jejak sepatu bot besar, dan sepatu bot Doni hilang. Doni mengambilnya karena takut namanya tidak disebut. Padahal Kakek membagi warisan dengan adil."},
+ {t:"Hantu Taman Kota",bg:"taman",cast:{k:["Pak RT","Ketua RT","#a8774f,#555,topi,#5a5a6a,kumis"]},
+  intro:[["k","Warga ketakutan. Tiap malam ada cahaya melayang di atas pohon beringin."],["k","Ojan, anak tetangga, akhir-akhir ini juga sering pulang larut."]],
+  spots:[["Pohon beringin","Ada benang layang-layang tersangkut di dahan tertinggi."],["Bangku","Bungkus baterai kecil dan potongan lampu LED."],["Lampu taman","Lampu taman ini mati sejak sebulan lalu. Cahayanya bukan pantulan dari sini."]],
+  q:"Apa sebenarnya cahaya “hantu” itu?",opts:["Hantu sungguhan","Senter penjaga taman","Layang-layang ber-LED milik Ojan","Pantulan lampu jalan"],a:2,why:"Benang di pohon, baterai, dan potongan LED. Ojan berlatih menerbangkan layang-layang bercahaya untuk festival layangan malam."},
+ {t:"Nilai yang Berubah",bg:"sekolah",cast:{k:["Pak Kepsek","Kepala sekolah","#c98f66,#888,neat,#3a3a4a,jas+dasi+kacamata"],s0:["Kevin","Murid kelas XI","#f0c4a0,#2a1a14,neat,#f6f6f2"],s1:["Bu Ani","Staf tata usaha","#d39a72,#8a3a4a,hijab,#c09a5a"],s2:["Sasa","Asisten lab","#e0ac80,#1a1a1a,pony,#f6f6f2,lab"]},
+  intro:[["k","Nilai ujian di komputer tata usaha diubah. Lima murid nilainya naik, acak sekali."]],
+  spots:[["Papan pengumuman","Catatan komputer: data diubah pukul 16.05 dari komputer ruang tata usaha."],["Meja guru","Daftar hadir rapat di kantor dinas: Bu Ani hadir pukul 15.30–17.00."],["Jendela lorong","Rekaman kamera: pukul 16.00 Kevin masuk ruang TU membawa flashdisk. Sasa di lab bersama guru sampai 18.00."]],
+  q:"Siapa yang mengubah nilai?",opts:["s0","s1","s2"],a:0,why:"Bu Ani dan Sasa punya alibi kuat. Kevin sengaja menaikkan lima nilai acak supaya nilainya sendiri tidak mencurigakan."},
+ {t:"Garam di Kopi Juri",bg:"kafe",cast:{k:["Pak Wim","Juri lomba barista","#e0ac80,#333,neat,#2a2a3a,jas+kacamata"],s0:["Nino","Barista","#c98f66,#1d1a1c,messy,#2a2a2a,celemek"],s1:["Ica","Barista","#f0c4a0,#6a2a1a,bob,#2a2a2a,celemek"],s2:["Bu Rina","Pemilik kafe","#c98f66,#2b2320,bun,#b5543c,celemek"]},
+  intro:[["k","Kopi lomba untuk juri rasanya asin! Toples gula ditukar dengan garam."],["k","Ica dan Bu Rina menulis dengan tangan kiri. Nino dengan tangan kanan."]],
+  spots:[["Etalase & toples","Label “GULA” ditulis ulang. Tintanya tercoreng ke arah kanan, khas penulis kidal."],["Papan jadwal","Toples diisi pukul 09.00. Ica datang 08.30, Nino datang 09.30."],["Pintu dapur","Struk belanja: Bu Rina di pasar pukul 08.00–10.00."]],
+  q:"Siapa yang menukar gula?",opts:["s0","s1","s2"],a:1,why:"Penulisnya kidal, jadi Ica atau Bu Rina. Bu Rina sedang di pasar. Ica menukarnya karena takut kalah dari Nino."},
+ {t:"Pesan Sandi di Pelabuhan",bg:"pelabuhan",cast:{k:["Pak Teguh","Nakhoda","#a8774f,#eee,topi,#2a3a6a,jenggot"]},
+  intro:[["k","Detektif, saya menemukan kertas aneh di peti muatan. Ada gambar jam pasir kecil di pojoknya."],["mc","Jam pasir...? Kasus terakhir yang diselidiki Elang juga soal jam pasir."]],
+  spots:[["Peti muatan","Kertas bertuliskan: N F S D V T V B S"],["Kapal","Di balik kertas ada catatan: “Mundur satu langkah.”"],["Papan pengumuman","Papan abjad pelabuhan: A B C D E F G ... Coba geser tiap huruf mundur satu."]],
+  q:"Apa isi pesan sandi itu?",opts:["MERCUSUAR","PELABUHAN","MATAHARI","KAPAL MALAM"],a:0,why:"Geser tiap huruf mundur satu: N→M, F→E, S→R, D→C, V→U, T→S, V→U, B→A, S→R. MERCUSUAR. Kelompok Jam Pasir sedang mencari sebuah mercusuar."},
+ {t:"Koper Kembar",bg:"kereta",cast:{k:["Kondektur","Petugas kereta","#c98f66,#333,topi,#2a3a6a"],s0:["Pak Darmo","Pedagang kain","#a8774f,#333,neat,#8a5a2a,kumis"],s1:["Bu Lusi","Guru","#f0c4a0,#2a1a14,hijab,#5a7aa8,kacamata"],s2:["Om Rendy","Turis","#e0ac80,#c9a060,neat,#e85a5a"]},
+  intro:[["k","Ada koper berlogo jam pasir di rak. Tiga penumpang membawa koper hitam yang persis sama."]],
+  spots:[["Kursi","Bu Lusi memeriksa tumpukan ulangan. Tiket bagasinya: 12 kg, isinya buku."],["Rak bagasi","Koper berlogo jam pasir ditimbang: hanya 4 kg."],["Jendela","Tiket bagasi lain: Pak Darmo 20 kg (kain dagangan), Om Rendy 4 kg."]],
+  q:"Koper Jam Pasir milik siapa?",opts:["s0","s1","s2"],a:2,why:"Hanya berat bagasi Om Rendy yang cocok: 4 kg. Ia kurir Jam Pasir. Om Rendy kabur di stasiun berikutnya, tapi kopernya tertinggal."},
+ {t:"Alibi Acara TV",bg:"rumah",cast:{k:["Mbak Citra","Wartawan","#f0c4a0,#1a1a2a,pony,#3a6ab8,kacamata"],s0:["Hendra","Tetangga","#c98f66,#1d1a1c,neat,#6a6a6a"],s1:["Mila","Kurir makanan","#e0ac80,#5a2a1a,bob,#2aa06a"],s2:["Pak Ucok","Satpam kompleks","#a8774f,#333,topi,#2a3a5a,kumis"]},
+  intro:[["k","Laptopku dicuri pukul 20.00! Isinya liputan soal Jam Pasir."],["s0","Jam delapan aku di rumah, nonton Kuis Cerdas di TV seperti biasa."]],
+  spots:[["Jam dinding","Jam berhenti di pukul 20.00, sepertinya tersenggol si pencuri."],["Koran di sofa","Pengumuman: malam ini Kuis Cerdas tidak tayang, diganti siaran sepak bola."],["Meja TV","Struk minimarket atas nama Mila pukul 20.05. Pak Ucok sedang ronda bersama tiga warga."]],
+  q:"Siapa pencuri laptop?",opts:["s0","s1","s2"],a:0,why:"Kuis Cerdas tidak tayang malam itu, jadi alibi Hendra bohong. Ia dibayar Jam Pasir untuk mencuri laptop Mbak Citra."},
+ {t:"Pasar Malam Curang",bg:"taman",cast:{k:["Ojan","Anak SD","#e0ac80,#1d1a1c,messy,#e85a5a"]},
+  intro:[["k","Kak, aku sudah lempar seratus kali, nggak pernah masuk! Penjaga stannya pakai kaus bergambar jam pasir."]],
+  spots:[["Pohon","Di balik pohon ada karung gelang cadangan. Semuanya dari plastik."],["Bangku stan","Kamu mengukur: diameter gelang 1 cm lebih kecil dari leher botol."],["Lampu","Leher botol bersih dan kering, tidak ada minyak. Tidak ada kipas di sekitar stan."]],
+  q:"Bagaimana permainan itu dicurangi?",opts:["Botol dilumuri minyak","Gelangnya lebih kecil dari leher botol","Gelang ditarik magnet","Kipas angin tersembunyi"],a:1,why:"Gelangnya memang mustahil masuk. Uang dari stan curang itu ternyata mengalir ke kelompok Jam Pasir."},
+ {t:"Telepon Tengah Malam",bg:"kantor",cast:{},
+  intro:[["nar","Pukul 00.13, telepon biro berdering. Suara di seberang berkata: “Ini aku, Elang. Datanglah sendirian ke gudang tua.”"],["nar",()=>`Suaranya mirip sekali. Ia memanggilmu “${M().full}”.`]],
+  spots:[["Papan kasus","Catatanmu: kelompok Jam Pasir sering memakai rekaman suara untuk menipu."],["Meja",()=>`Surat-surat lama Elang. Ia selalu memanggilmu “${M().nick}”, tidak pernah dengan nama lengkap.`],["Jendela","Nomor penelepon disembunyikan. Itu saja belum membuktikan apa-apa."]],
+  q:"Mengapa kamu yakin penelepon itu bukan Elang?",opts:["Suaranya terdengar serak","Ia memanggilmu dengan nama lengkap","Ia menelepon tengah malam","Nomornya disembunyikan"],a:1,why:()=>`Elang selalu memanggilmu “${M().nick}”. Penelepon itu hanya tahu nama lengkapmu. Itu jebakan Jam Pasir, dan kamu tidak terjebak.`},
+ {t:"Jam Pasir Emas",bg:"museum",cast:{k:["Pak Surya","Direktur museum","#e0ac80,#444,neat,#2a2a3a,jas+dasi+kacamata"],s0:["Pak Rudi","Satpam","#a8774f,#333,topi,#2a3a5a"],s1:["Nita","Pemandu museum","#f0c4a0,#2a1a14,long,#a83a4a,kalung"],s2:["Pak Gun","Teknisi","#c98f66,#555,neat,#4a6a8a,kumis"]},
+  intro:[["k","Pameran Jam Pasir Emas dibobol semalam. Kamera keamanan mati tepat pukul 22.00."],["s2","Listrik padam, Pak. Saya sudah berusaha memperbaikinya."]],
+  spots:[["Vitrin","Pencurinya tahu persis titik buta kamera. Nita memandu tamu sampai 21.00 lalu pulang, terekam kamera parkir."],["Lukisan","Jadwal patroli: Pak Rudi di sayap timur pukul 22.00, ditandatangani petugas lain."],["Pintu panel listrik","Catatan petugas listrik: tidak ada pemadaman semalam. Kamera dimatikan manual dengan kunci teknisi."]],
+  q:"Siapa orang dalam Jam Pasir?",opts:["s0","s1","s2"],a:2,why:"Tidak ada listrik padam. Kamera dimatikan dengan kunci teknisi. Pak Gun bekerja untuk Jam Pasir."},
+ {t:"Kapal Terakhir",bg:"pelabuhan",cast:{k:["Pak Teguh","Nakhoda","#a8774f,#eee,topi,#2a3a6a,jenggot"]},
+  intro:[["k","Bos Jam Pasir akan kabur malam ini lewat laut. Ada tiga kapal yang berangkat."],["mc","Ini kesempatan terakhir. Kalau dia tertangkap, Elang aman."]],
+  spots:[["Peti muatan","Catatan Pak Gun: “Bos tidak pernah naik kapal yang punya daftar penumpang.”"],["Kapal","Kapal Camar (21.00) dan Rajawali (22.00) punya daftar penumpang lengkap."],["Papan jadwal","Kapal Merpati (21.30) berangkat tanpa daftar penumpang. Muatannya tertulis: “pasir”."]],
+  q:"Kapal mana yang dipakai bos Jam Pasir?",opts:["Kapal Camar (21.00)","Kapal Merpati (21.30)","Kapal Rajawali (22.00)"],a:1,why:"Hanya Kapal Merpati yang tidak punya daftar penumpang. Polisi air menghentikannya tepat waktu. Sambil diborgol, bos Jam Pasir tertawa: “Kalian terlambat. Anak itu sudah lama pergi.”"}
+];
+const SP={t:"Janji di Mercusuar",bg:"mercusuar",cast:{},
+ intro:[["nar","Mercusuar tua di Tanjung Senja. Pintunya terkunci gembok angka empat digit."],["mc","Elang... kamu di sini, kan?"]],
+ spots:[["Pintu","Ukiran kecil di gembok: “Hari kita berjanji.”"],["Batu karang","Coretan kapur berbentuk jam pasir yang dicoret silang. Elang pernah ada di sini."],["Jendela atas","Cahaya lilin berkedip di lantai paling atas."]],
+ q:"Berapa kode gemboknya?",opts:["0708","1412","2205","0311"]};
+
+/* ===== 35 episode ===== */
+const SPN=36;
+const HART="#d9a07a,#cfcfcf,neat,#5a4a3a,jas+kacamata+kumis",SEKAR="#f0c4a0,#1a1a1a,bob,#f6f6f2,lab+kacamata",JAKA="#a8774f,#1d1a1c,neat,#2a2a2a,plester",DIKA="#e0ac80,#1d1a1c,messy,#5a3a8a,hoodie+kacamata";
+const RAHMAT="#c98f66,#222,topi,#2a3a6a,kumis",SURYA="#e0ac80,#444,neat,#2a2a3a,jas+dasi+kacamata",RANI="#e0ac80,#5a2a1a,pony,#b5543c,celemek",TEGUH="#a8774f,#eee,topi,#2a3a6a,jenggot";
+const NEW={
+ sepeda:{t:"Sepeda yang Hilang",bg:"sekolah",cast:{k:["Pak Udin","Satpam sekolah","#a8774f,#333,topi,#2a3a5a,kumis"],s0:["Fajar","Kelas X","#e0ac80,#1d1a1c,messy,#f6f6f2"],s1:["Nadia","Kelas XI","#f0c4a0,#2a1a14,pony,#f6f6f2"],s2:["Pak Bowo","Penjual cilok","#c98f66,#555,topi,#c0603a"]},
+  intro:[["k","Sepeda baru milik Dodi hilang dari parkiran saat jam istirahat."],["k","Gemboknya dibuka dengan kode, bukan dirusak. Kodenya tiga angka."]],
+  spots:[["Papan tulis","Di pojok papan ada tulisan: “Selamat ulang tahun Dodi, 1 Juli!” Kode gembok Dodi ternyata 107."],["Bangku","Fajar duduk sebangku dengan Dodi, dan dialah yang menulis ucapan di papan itu."],["Jendela parkiran","Pak Bowo berjualan di luar pagar selama istirahat. Nadia piket di perpustakaan, tercatat di buku piket."]],
+  q:"Siapa yang membawa sepeda Dodi?",opts:["s0","s1","s2"],a:0,why:"Kodenya tanggal ulang tahun Dodi, dan Fajar tahu itu. Ia meminjamnya diam-diam untuk lomba balap dan berniat mengembalikannya sore itu. Tetap saja, meminjam tanpa izin itu salah."},
+ kucing:{t:"Kucing Juara Hilang",bg:"taman",cast:{k:["Bu Mega","Pemilik kucing","#f0c4a0,#5a2a1a,bun,#c05a8a,kalung"],s0:["Pak Anto","Tetangga","#c98f66,#333,neat,#4a6a4a"],s1:["Rara","Peserta lomba kucing","#e0ac80,#1a1a1a,long,#8a5ac0"],s2:["Bimo","Pengantar susu","#a8774f,#222,messy,#e0e0e0"]},
+  intro:[["k","Kucing persia saya, Mochi, hilang sehari sebelum lomba!"],["k","Mochi cuma mau mendekat ke orang yang membawa camilan tuna."]],
+  spots:[["Pohon","Bulu putih panjang tersangkut di ranting. Mochi lewat sini."],["Bangku","Bungkus camilan tuna merek mahal, yang hanya dijual di toko dekat arena lomba kucing."],["Lampu taman","Pak Anto alergi berat pada kucing. Bimo lewat pukul 05.00, sedangkan Mochi hilang pukul 09.00."]],
+  q:"Siapa yang membawa Mochi?",opts:["s0","s1","s2"],a:1,why:"Rara membawa camilan tuna dari arena lomba dan ingin menyingkirkan saingan terberatnya. Mochi ditemukan aman, tidur di mobil Rara."},
+ lukisan:{t:"Lukisan yang Masih Basah",bg:"museum",cast:{k:["Pak Surya","Direktur museum",SURYA],s0:["Pak Dirga","Pelukis","#c98f66,#333,messy,#5a3a6a,jenggot"],s1:["Bu Ratna","Pedagang barang antik","#e0ac80,#2a1a14,bun,#a8402a,kalung+kacamata"],s2:["Yoga","Pengangkut barang","#a8774f,#1d1a1c,neat,#3a5a8a"]},
+  intro:[["k","Lukisan “Senja di Teluk” katanya berumur seratus tahun. Bu Ratna menjualnya ke museum minggu lalu."]],
+  spots:[["Vitrin","Di pojok lukisan, catnya masih lengket. Cat minyak berumur seratus tahun pasti sudah keras."],["Lukisan","Gaya kuasnya mirip karya Pak Dirga. Tapi Pak Dirga menyimpan surat pesanan dari Bu Ratna: “Lukisan gaya lama, untuk dekorasi hotel.”"],["Pintu ruang kerja","Yoga hanya mengangkat peti dan tidak pernah membukanya."]],
+  q:"Siapa yang menipu museum?",opts:["s0","s1","s2"],a:1,why:"Pak Dirga mengira lukisannya untuk dekorasi hotel. Bu Ratna yang menjualnya sebagai lukisan kuno ke museum."},
+ tiket:{t:"Tiket Konser Palsu",bg:"kafe",cast:{k:["Sari","Penggemar musik","#f0c4a0,#1a1a2a,bob,#e85a8a"],s0:["Gito","Penjual tiket","#c98f66,#222,topi,#2a2a2a"],s1:["Mbak Rani","Kasir kafe",RANI],s2:["Ardi","Teman Sari","#d9a07a,#1d1a1c,neat,#3a7a5a"]},
+  intro:[["k","Aku beli tiket konser di kafe ini, ternyata palsu! Penjualnya bilang tiketnya dari Mbak Rani."]],
+  spots:[["Etalase","Tiket palsu dicetak di kertas foto. Tiket asli punya hologram."],["Papan menu","Mbak Rani hanya menjual voucer kopi. Semua penjualannya tercatat di mesin kasir."],["Pintu dapur","Di tempat sampah ada sisa kertas foto dan struk printer atas nama Gito. Ardi bersama Sari sepanjang hari."]],
+  q:"Siapa pembuat tiket palsu?",opts:["s0","s1","s2"],a:0,why:"Sisa kertas foto dan struk printer milik Gito. Ia memakai nama Mbak Rani supaya pembeli percaya."},
+ resep:{t:"Resep Soto Warisan",bg:"kafe",cast:{k:["Pak Hendro","Pemilik warung soto","#a8774f,#eee,botak,#f6f6f2,celemek+kumis"],s0:["Ujang","Juru masak","#c98f66,#1d1a1c,messy,#f6f6f2,celemek"],s1:["Bu Tari","Pemilik warung saingan","#e0ac80,#2a1a14,hijab,#8a3a5a"],s2:["Dewa","Pelanggan setia","#d9a07a,#333,neat,#4a5a8a"]},
+  intro:[["k","Buku resep soto warisan ibu saya hilang. Besoknya, warung Bu Tari menjual soto yang rasanya persis sama!"]],
+  spots:[["Etalase","Buku resep disimpan di laci kasir. Laci dibuka dengan kunci, tidak dirusak."],["Papan jadwal","Ujang memegang kunci laci karena dia yang menutup warung tiap malam. Bu Tari tidak pernah masuk ke dapur."],["Pintu dapur","Di HP Ujang ada transfer dari Bu Tari dengan keterangan: “untuk catatan”. Dewa hanya datang makan siang."]],
+  q:"Bagaimana resep itu dicuri?",opts:["s0","s1","s2","Ujang, atas suruhan Bu Tari"],a:3,why:"Ujang yang membuka laci, tapi Bu Tari yang membayarnya. Keduanya terlibat."},
+ lampu:{t:"Lampu Panggung Jatuh",bg:"sekolah",cast:{k:["Bu Dina","Wali kelas","#d39a72,#3a6a8a,hijab,#c08a4a,kacamata"],s0:["Tomi","Pemeran pengganti","#c98f66,#1d1a1c,neat,#f6f6f2"],s1:["Gita","Pemeran utama","#f0c4a0,#5a2a1a,long,#c04a6a"],s2:["Pak Sapto","Petugas tata lampu","#a8774f,#555,topi,#3a3a3a"]},
+  intro:[["k","Lampu panggung jatuh saat gladi resik, hampir mengenai Gita! Untung tidak ada yang terluka."]],
+  spots:[["Papan tulis","Tali lampu dipotong rapi dengan gunting, bukan putus sendiri."],["Bangku","Di kursi penonton ada gunting kain dari ruang kostum."],["Jendela","Pak Sapto di ruang kontrol bersama kepala sekolah. Tomi terlihat turun dari tangga lampu 10 menit sebelum gladi resik."]],
+  q:"Siapa yang memotong tali lampu?",opts:["s0","s1","s2"],a:0,why:"Tomi ingin menggantikan Gita sebagai pemeran utama. Untung lampunya meleset."},
+ keretaMalam:{t:"Kalung di Kereta Malam",bg:"kereta",cast:{k:["Kondektur","Petugas kereta","#c98f66,#333,topi,#2a3a6a"],s0:["Pak Hasan","Penumpang gerbong 5","#a8774f,#ccc,neat,#5a5a3a,kumis"],s1:["Lina","Penjual makanan","#e0ac80,#1a1a1a,hijab,#c06a3a"],s2:["Bob","Pemuda bertopi","#d9a07a,#333,topi,#2a5a3a"]},
+  intro:[["k","Kalung emas penumpang di kursi 12 hilang saat ia tidur."],["s2","Aku tidak bergerak dari kursi. Aku main gim di HP semalaman."]],
+  spots:[["Kursi","Kursi Bob tepat di belakang kursi 12."],["Rak bagasi","Pak Hasan di gerbong 5 sepanjang malam; tiketnya dicek dua kali. Lina lewat sekali, ditemani kondektur."],["Jendela","HP Bob diperiksa: baterainya habis total sejak sore. Ia tidak mungkin main gim."]],
+  q:"Siapa pencuri kalung?",opts:["s0","s1","s2"],a:2,why:"HP Bob mati sejak sore, jadi alibinya bohong. Kalung itu ditemukan di kaus kakinya."},
+ gudang:{t:"Gudang yang Selalu Kosong",bg:"pelabuhan",cast:{k:["Inspektur Rahmat","Polisi",RAHMAT],s0:["Pak Ilham","Mandor gudang","#a8774f,#333,neat,#8a6a3a"],s1:["Rosa","Petugas pencatat","#f0c4a0,#2a1a14,pony,#3a6a8a,kacamata"],s2:["Jono","Kuli angkut","#a8774f,#1d1a1c,messy,#6a6a6a"]},
+  intro:[["k","Gudang ini milik Jam Pasir. Tiap kali kami menggerebek, gudangnya sudah kosong. Ada yang membocorkan jadwal."],["k","Selain saya, hanya tiga pekerja ini yang tahu jadwalnya sehari sebelumnya."]],
+  spots:[["Peti muatan","Di peti kosong ada ukiran jam pasir dan tulisan “Kamis, pindah”. Itu jadwal penggerebekan."],["Kapal","Tulisannya miring ke kiri dan angka 7-nya bergaris tengah."],["Papan","Daftar muatan: tulisan Pak Ilham besar dan tegak, Jono tidak bisa menulis, dan Rosa menulis angka 7 bergaris tengah."]],
+  q:"Siapa yang membocorkan jadwal?",opts:["s0","s1","s2"],a:1,why:"Tulisan di peti cocok dengan tulisan Rosa. Ia mengaku, tapi bilang ia hanya meneruskan pesan dari seseorang. Inspektur Rahmat buru-buru membawanya pergi."},
+ jejak:{t:"Jejak di Pasir",bg:"pelabuhan",cast:{k:["Pak Teguh","Nakhoda",TEGUH],s0:["Andre","Nelayan","#a8774f,#222,messy,#3a6a8a"],s1:["Bu Sum","Penjual ikan","#c98f66,#333,hijab,#4a8a6a"],s2:["Kakek Darsa","Penjaga dermaga","#a8774f,#eee,botak,#6a5a3a,jenggot"]},
+  intro:[["k","Seseorang masuk ke kapal saya semalam dan mengambil peta lama mercusuar."]],
+  spots:[["Peti","Jejak kaki di pasir: satu dalam, satu dangkal, bergantian. Orang ini pincang."],["Kapal","Jejak berakhir di tangga kapal. Tidak ada bekas tongkat."],["Papan","Catatan dermaga: Kakek Darsa selalu memakai tongkat. Andre keseleo kemarin dan menolak memakai tongkat. Bu Sum di pasar sejak subuh."]],
+  q:"Siapa yang mengambil peta?",opts:["s0","s1","s2"],a:0,why:"Jejaknya pincang tanpa bekas tongkat: Andre. Ia dibayar Jam Pasir. Ternyata mereka juga sedang mencari mercusuar itu!"},
+ saksi:{t:"Saksi yang Berbohong",bg:"rumah",cast:{k:["Mbak Citra","Wartawan","#f0c4a0,#1a1a2a,pony,#3a6ab8,kacamata"],s0:["Pak Yanto","Saksi","#c98f66,#333,neat,#5a6a3a,kumis"],s1:["Wati","Saksi","#e0ac80,#2a1a14,bob,#c0803a"],s2:["Gugun","Saksi","#d9a07a,#1d1a1c,messy,#3a3a6a"]},
+  intro:[["k","Sebuah mobil menabrak pagar rumahku lalu kabur. Tiga saksi memberi keterangan yang berbeda."]],
+  spots:[["Jam dinding","Kejadiannya pukul 19.00, saat hujan deras dan listrik satu kompleks padam."],["Sofa","Pak Yanto: “Mobilnya gelap, saya lihat sekilas dari jendela.” Wati: “Saya cuma dengar suara rem.”"],["Meja TV","Gugun: “Mobilnya merah! Saya ingat jelas karena lampu jalan terang sekali.”"]],
+  q:"Saksi mana yang berbohong?",opts:["s0","s1","s2"],a:2,why:"Listrik padam, jadi lampu jalan mati. Gugun berbohong untuk melindungi pemilik mobil, seorang kurir Jam Pasir."},
+ daftar:{t:"Sandi Angka",bg:"kantor",cast:{},
+  intro:[["nar","Dari gudang Jam Pasir, polisi menyita secarik kertas: nama mata-mata mereka, ditulis dengan angka."]],
+  spots:[["Papan kasus","Kertas sandi: 18 - 1 - 8 - 13 - 1 - 20"],["Meja","Catatan lama Elang: “Jam Pasir suka sandi angka. A = 1, B = 2, C = 3, dan seterusnya.”"],["Jendela","Kamu menghitung pelan: huruf ke-18 adalah R, huruf ke-1 adalah A..."]],
+  q:"Nama siapa yang tertulis di sandi itu?",opts:["RAHMAT","TEGUH","SURYA","RATNA"],a:0,why:"R-A-H-M-A-T. Inspektur Rahmat, polisi yang “membantu” penggerebekan gudang, ternyata mata-mata Jam Pasir. Pantas jadwalnya selalu bocor."},
+ hotel:{t:"Kamar Terkunci",bg:"rumah",cast:{k:["Manajer hotel","Pengelola hotel","#e0ac80,#333,neat,#2a2a3a,jas+dasi"]},
+  intro:[["k","Inspektur Rahmat masuk kamar 808 dan mengunci pintu dari dalam. Saat kami dobrak, kamarnya kosong!"]],
+  spots:[["Jam dinding","Petugas mendobrak pintu pukul 21.00, lalu semuanya langsung berlari ke tangga darurat."],["Sofa & lemari","Ada jejak sepatu di dalam lemari besar. Pintunya bisa dibuka dari dalam."],["Jendela","Jendela terkunci dari dalam, di lantai 8. Lubang ventilasinya terlalu kecil untuk orang dewasa."]],
+  q:"Bagaimana Rahmat keluar dari kamar?",opts:["Lewat jendela","Memakai kunci cadangan","Bersembunyi di lemari, lalu keluar saat semua lari","Merangkak lewat ventilasi"],a:2,why:"Rahmat bersembunyi di lemari, lalu berjalan santai keluar saat petugas berlarian ke tangga. Kamera lift merekamnya, dan ia ditangkap di lobi."},
+ radio:{t:"Pesan Radio",bg:"pelabuhan",cast:{k:["Pak Teguh","Nakhoda",TEGUH]},
+  intro:[["k","Radio kapal saya menangkap pesan aneh semalam. Sepertinya dari Jam Pasir."]],
+  spots:[["Peti","Rekaman radio: “Bos berangkat saat kapal tanpa nama berlayar.”"],["Kapal","Kapal tanpa daftar penumpang hanya berangkat setiap Kamis malam."],["Papan","Kalender pelabuhan: hari ini Kamis."]],
+  q:"Kapan bos Jam Pasir akan kabur?",opts:["Malam ini","Besok malam","Minggu depan","Bulan depan"],a:0,why:"Kapal tanpa nama berangkat Kamis malam, dan hari ini Kamis. Bos Jam Pasir akan kabur malam ini!"}
+};
+const SH=[E[0],E[1],E[2],E[3],E[4],E[5],E[6],E[7],NEW.sepeda,NEW.kucing,NEW.lukisan,E[8],E[9],NEW.tiket,E[10],E[11],NEW.resep,NEW.lampu,NEW.keretaMalam,E[12],NEW.gudang,NEW.jejak,NEW.saksi,E[13],NEW.daftar,NEW.hotel,NEW.radio,E[14]];
+
+const ARC={
+ arya:{foe:"Pena Hitam",eps:[
+  {t:"Tanda Tangan Kembar",bg:"kantor",cast:{k:["Bu Melati","Pengusaha","#f0c4a0,#2a1a14,bun,#8a3a5a,kalung"],s0:["Riko","Sekretaris","#e0ac80,#1d1a1c,neat,#3a4a6a,dasi"],s1:["Pak Burhan","Notaris","#c98f66,#888,botak,#2a2a2a,jas+kacamata"],s2:["Lani","Akuntan","#e0ac80,#5a2a1a,pony,#4a8a8a"]},
+   intro:[["k","Ada kontrak atas nama saya yang menyerahkan toko ke orang lain. Saya tidak pernah menandatanganinya!"],["mc","Guruku, Pak Hartono, pernah bilang: pemalsu terbaik justru terlalu rapi."]],
+   spots:[["Papan bukti","Tanda tangan di kontrak sama persis, garis demi garis, dengan tanda tangan di surat lama Bu Melati. Tanda tangan asli tidak pernah sama persis. Ini jiplakan."],["Meja","Surat lama itu tersimpan di map pribadi Bu Melati, yang hanya dipegang sekretarisnya."],["Jendela","Pak Burhan dan Lani dinas ke luar kota minggu itu. Tiket pesawat mereka ada."]],
+   q:"Siapa yang memalsukan tanda tangan?",opts:["s0","s1","s2"],a:0,why:"Hanya Riko yang memegang map berisi surat yang dijiplak. Riko mengaku, lalu berbisik: “Aku cuma disuruh. Yang mengajariku menyebut dirinya Pena Hitam.”"},
+  {t:"Sertifikat Palsu",bg:"museum",cast:{k:["Pak Surya","Direktur museum",SURYA],s0:["Wira","Kolektor muda","#e0ac80,#1d1a1c,messy,#8a2a3a,jas"],s1:["Pak Hartono","Gurumu, pensiunan detektif",HART],s2:["Toni","Kurator baru","#c98f66,#222,neat,#3a6a5a,kacamata"]},
+   intro:[["k","Pak Hartono, guru Anda, menyarankan kami memanggil Anda. Sertifikat keaslian guci kuno ini palsu."],["s1","Senang bertemu lagi, Arya. Tunjukkan apa yang sudah kuajarkan."]],
+   spots:[["Vitrin","Guci ini dijual Wira, lengkap dengan sertifikatnya."],["Lukisan & arsip","Cap di sertifikat dibuat dari stempel karet baru. Toni baru bekerja tiga hari dan belum pernah memegang arsip."],["Pintu ruang kerja","Di tas Wira ada stempel karet yang sama dan kartu bergambar pena hitam. Ada noda kopi kecil di pojok sertifikat."]],
+   q:"Siapa yang membawa sertifikat palsu?",opts:["s0","s1","s2"],a:0,why:"Stempelnya ada di tas Wira, anggota kecil Pena Hitam. Pak Hartono menepuk bahumu: “Bagus.” Entah kenapa, noda kopi di sertifikat itu terus teringat."},
+  {t:"Bukti untuk Menjebak",bg:"kantor",cast:{k:["Inspektur Rahmat","Polisi",RAHMAT]},
+   intro:[["k","Arya, ada laporan kamu menerima suap. Ini buktinya: foto, surat, dan rekaman."],["mc","Itu tidak mungkin. Seseorang menjebakku."]],
+   spots:[["Papan bukti","Foto: kamu di kafe bersama seseorang. Itu benar, saat kamu menyelidiki kasus kue."],["Meja","Surat “tanda terima suap” bertanggal Minggu, 3 Maret, dengan cap kantor pos. Kantor pos selalu tutup hari Minggu."],["Jendela","Rekaman suara hanya berisi kamu berkata “terima kasih”. Kalimat biasa."]],
+   q:"Bukti mana yang palsu?",opts:["Foto di kafe","Surat bercap kantor pos","Rekaman suara"],a:1,why:"Kantor pos tutup hari Minggu, jadi capnya palsu. Penutup suratnya aneh: “Kebenaran tidak pernah tergesa-gesa.” Itu kalimat yang sering diucapkan Pak Hartono."},
+  {t:"Pesan di Bawah Gelas",bg:"kafe",cast:{k:["Mbak Rani","Kasir kafe",RANI],s0:["Gito","Penjual tiket","#c98f66,#222,topi,#2a2a2a"],s1:["Pak Hartono","Gurumu",HART],s2:["Ardi","Pengunjung","#d9a07a,#1d1a1c,neat,#3a7a5a"]},
+   intro:[["nar","Kamu minum kopi bersama Pak Hartono. Saat ia pergi, ada pesan di bawah gelasnya: “Berhenti mengejar Pena Hitam.”"]],
+   spots:[["Etalase","Gelas kopi tubruk itu dipesan dan dibawa sendiri oleh Pak Hartono dari kasir."],["Papan menu","Mbak Rani tidak meninggalkan kasir. Gito masih ditahan sejak kasus tiket."],["Pintu","Ardi duduk di luar, jauh dari meja kalian."]],
+   q:"Siapa yang menaruh pesan itu?",opts:["s0","s1","s2"],a:1,why:"Hanya Pak Hartono yang memegang gelas itu. Ia mengaku: “Aku cuma ingin kamu berhenti, Arya. Pena Hitam terlalu berbahaya.” Tapi bagaimana ia tahu sebanyak itu?"},
+  {t:"Pencurian yang Dipentaskan",bg:"rumah",cast:{k:["Pak Hartono","Gurumu",HART]},
+   intro:[["k","Rumahku dibobol. Berkas-berkas lamaku soal Jam Pasir hilang!"]],
+   spots:[["Jam dinding","Jam tetap berdetak dan tidak ada barang lain yang hilang."],["Sofa","Pecahan kaca jendela berserakan di halaman, di luar rumah."],["Meja TV","Kalau jendela dipecahkan dari luar, pecahannya pasti jatuh ke dalam."]],
+   q:"Apa yang janggal dari pencurian ini?",opts:["Pintu depan tidak terkunci","Pecahan kaca jatuh ke luar rumah","Tidak ada sidik jari","Pencurinya datang siang hari"],a:1,why:"Kacanya dipecahkan dari dalam. Pencurian ini dipentaskan. Pak Hartono tertawa kecil: “Mungkin pencurinya sudah ada di dalam.” Kamu tidak ikut tertawa."},
+  {t:"Tinta yang Sama",bg:"museum",cast:{k:["Pak Surya","Direktur museum",SURYA]},
+   intro:[["k","Lab museum sudah selesai memeriksa tinta dari semua dokumen Pena Hitam."]],
+   spots:[["Vitrin","Hasil lab: tinta Pena Hitam dicampur sedikit ampas kopi, jadi warnanya cokelat kehitaman."],["Lukisan","Kartu ulang tahun dari Pak Hartono untukmu: tinta cokelat kehitaman, dengan noda kopi tubruk di pojok."],["Pintu","Surat Riko dan kartu Wira ditulis dengan pulpen biasa. Catatan Elang memakai pensil."]],
+   q:"Tinta Pena Hitam cocok dengan tulisan siapa?",opts:["Surat Riko","Kartu Wira","Kartu Pak Hartono","Catatan Elang"],a:2,why:"Tintanya cocok. Gurumu sendiri adalah Pena Hitam."},
+  {t:"Pena Hitam",bg:"kantor",cast:{k:["Pak Hartono","Pena Hitam",HART]},
+   intro:[["mc","Pak Hartono. Kenapa?"],["k","Duduklah, Arya. Kalau kamu bisa membuktikannya, aku akan bicara."]],
+   spots:[["Papan bukti","Semua kasus Pena Hitam: kontrak, sertifikat, surat suap, dan pencurian palsu."],["Meja","Tinta kopi cocok, dan kalimat “kebenaran tidak pernah tergesa-gesa” ada di surat palsu."],["Jendela","Berkas yang katanya dicuri ternyata tersimpan di tas Pak Hartono sendiri."]],
+   q:"Bukti apa yang paling kuat?",opts:["Ia pensiunan detektif","Tinta kopi, kalimat khasnya, dan berkas yang ia sembunyikan","Ia pernah menaruh pesan di gelas","Ia kenal Riko"],a:1,why:"Pak Hartono meletakkan penanya. “Aku memalsukan dokumen untuk Jam Pasir selama sepuluh tahun. Setahun lalu aku diminta merebut berkas dari muridku sendiri. Tapi Elang membawanya kabur.” Ia menatapmu. “Anak itu melindungimu dariku.”"}]},
+ kirana:{foe:"Dokter Kabut",eps:[
+  {t:"Kopi yang Membuat Kantuk",bg:"kafe",cast:{k:["Bu Hana","Pengunjung kafe","#e0ac80,#2a1a14,hijab,#5a8a9a"],s0:["Nino","Barista","#c98f66,#1d1a1c,messy,#2a2a2a,celemek"],s1:["Doddy","Pria bertopi","#c98f66,#222,topi,#3a3a3a"],s2:["Mbak Rani","Kasir",RANI]},
+   intro:[["k","Aku tiba-tiba mengantuk berat setelah minum kopi, lalu tasku hilang!"],["mc","Ada aroma lavender samar di gelas ini..."]],
+   spots:[["Etalase","Di dasar gelas ada endapan serbuk putih beraroma lavender."],["Papan menu","Nino membuat kopi di depan semua orang. Mbak Rani tidak pernah meninggalkan kasir."],["Pintu","Doddy duduk di sebelah Bu Hana. Di sakunya ada kertas pembungkus serbuk bercap awan kecil."]],
+   q:"Siapa yang memasukkan serbuk?",opts:["s0","s1","s2"],a:1,why:"Bungkus serbuknya ada di saku Doddy. Ia mengaku membeli serbuk itu dari seseorang bernama Dokter Kabut."},
+  {t:"Sampel Tertukar",bg:"lab",cast:{k:["Dr. Sekar","Kepala lab, seniormu",SEKAR],s0:["Bagas","Asisten lab","#e0ac80,#1d1a1c,neat,#f6f6f2,lab"],s1:["Pak Darno","Kurir sampel","#a8774f,#333,topi,#3a5a3a"],s2:["Mila","Mahasiswi magang","#f0c4a0,#5a2a1a,pony,#f6f6f2,lab"]},
+   intro:[["k","Kirana, sampel serbuk lavender dari kasus kafe ditukar dengan gula biasa!"]],
+   spots:[["Lemari pendingin","Kode lemari hanya untuk staf tetap. Lemari dibuka kemarin pukul 19.00."],["Meja mikroskop","Bagas sedang cuti sakit. Pak Darno tidak pernah masuk ruangan ini."],["Papan","Di buku catatan Mila tertulis kode lemari pendingin dan nomor telepon tanpa nama."]],
+   q:"Siapa yang menukar sampel?",opts:["s0","s1","s2"],a:2,why:"Mila mengintip kode lemari dan dibayar lewat telepon oleh Dokter Kabut. Dr. Sekar menghela napas: “Hati-hati, Kirana.”"},
+  {t:"Kebun Lavender",bg:"taman",cast:{k:["Pak Sardi","Penjaga taman","#a8774f,#555,topi,#4a6a3a"],s0:["Bu Lies","Penjual bunga","#c98f66,#2a1a14,bun,#c05a8a"],s1:["Rangga","Fotografer","#e0ac80,#1d1a1c,messy,#3a3a3a"],s2:["Ojan","Anak SD","#e0ac80,#1d1a1c,messy,#e85a5a"]},
+   intro:[["k","Semua tanaman lavender di taman kota dicabut semalam!"]],
+   spots:[["Pohon","Akar lavender dipotong pisau tajam, rapi sekali."],["Bangku","Ada jejak roda gerobak bunga menuju jalan."],["Lampu","Kamera Rangga merekam Bu Lies mendorong gerobak tertutup pukul 23.00. Ojan sudah tidur sejak 20.00."]],
+   q:"Siapa yang mencabut lavender?",opts:["s0","s1","s2"],a:0,why:"Bu Lies menjual lavender itu ke “pembeli dari lab” yang selalu memakai jas putih dan parfum yang wangi."},
+  {t:"Jas Lab Bernoda",bg:"lab",cast:{k:["Dr. Sekar","Kepala lab",SEKAR],s0:["Bagas","Asisten lab","#e0ac80,#1d1a1c,neat,#f6f6f2,lab"],s1:["Pak Darno","Kurir sampel","#a8774f,#333,topi,#3a5a3a"],s2:["Dr. Sekar","Kepala lab",SEKAR]},
+   intro:[["nar","Pagi ini, polisi menemukan serbuk Kabut di saku jas labmu. Seseorang menjebakmu!"]],
+   spots:[["Lemari","Jasmu digantung di gantungan dekat pintu semalaman."],["Meja mikroskop","Kamera: pukul 18.30 Bagas berdiri lama di dekat gantungan jas. Dr. Sekar rapat bersamamu sampai 19.00."],["Papan","Pak Darno tidak masuk lab kemarin."]],
+   q:"Siapa yang menaruh serbuk di jasmu?",opts:["s0","s1","s2"],a:0,why:"Bagas mengaku diancam Dokter Kabut. Serbuk itu dibungkus kertas resep bertulisan tangan sangat rapi. Rasanya kamu pernah melihat tulisan itu."},
+  {t:"Buku Catatan yang Hilang",bg:"lab",cast:{k:["Dr. Sekar","Kepala lab",SEKAR]},
+   intro:[["k","Buku catatan risetku dicuri tadi malam. Waktu itu listrik mati, labnya gelap total."]],
+   spots:[["Lemari","Lampu darurat lab selalu menyala otomatis saat listrik padam."],["Meja","Catatan satpam: lampu darurat lab menyala semalaman."],["Papan","Buku catatan itu berisi resep serbuk penenang yang “belum diizinkan”."]],
+   q:"Apa yang janggal dari laporan Dr. Sekar?",opts:["Ia melapor terlambat","Ia bilang labnya gelap total","Pintu lab tidak rusak","Tidak ada saksi"],a:1,why:"Lampu darurat selalu menyala, jadi lab tidak pernah gelap total. Kenapa Dr. Sekar berbohong? Dan kenapa resep itu ada di bukunya?"},
+  {t:"Aroma yang Sama",bg:"lab",cast:{k:["Bagas","Asisten lab","#e0ac80,#1d1a1c,neat,#f6f6f2,lab"]},
+   intro:[["k","Kak Kirana, hasil analisis aroma serbuk Kabut sudah keluar."]],
+   spots:[["Lemari","Serbuk Kabut: lavender ditambah minyak cendana. Campuran yang langka."],["Meja","Parfum Dr. Sekar racikan sendiri: lavender dan cendana."],["Papan","Pengharum ruangan lab beraroma jeruk. Bunga dari Bu Lies hanya lavender."]],
+   q:"Aroma serbuk Kabut cocok dengan apa?",opts:["Pengharum ruangan lab","Parfum Dr. Sekar","Sabun cuci tangan","Bunga dari Bu Lies"],a:1,why:"Lavender dan cendana: parfum racikan Dr. Sekar. Senior yang kamu kagumi adalah Dokter Kabut."},
+  {t:"Dokter Kabut",bg:"lab",cast:{k:["Dr. Sekar","Dokter Kabut",SEKAR]},
+   intro:[["mc","Dr. Sekar. Aku tidak mau percaya ini."],["k","Kalau begitu buktikan, Kirana. Seperti yang kuajarkan."]],
+   spots:[["Lemari","Resep serbuk Kabut ada di buku catatan yang ia sembunyikan."],["Meja","Aroma serbuk cocok dengan parfumnya, dan tulisan di kertas pembungkus sama dengan tulisannya."],["Papan","Ia berbohong soal lab yang gelap."]],
+   q:"Bukti apa yang paling kuat?",opts:["Ia kepala lab","Resep, aroma, dan tulisan tangannya","Ia mengenal Bagas","Ia suka lavender"],a:1,why:"Dr. Sekar melepas kacamatanya. “Aku membuat serbuk itu untuk Jam Pasir. Setahun lalu, laporan labmu hampir membongkar semuanya. Aku memburu orang yang menandatanganinya: Elang.” Ia tersenyum pahit. “Anak itu mengambil tempatmu.”"}]},
+ bayu:{foe:"Bayangan",eps:[
+  {t:"Kurir di Atap",bg:"taman",cast:{k:["Pak RT","Ketua RT","#a8774f,#555,topi,#5a5a6a,kumis"],s0:["Yudi","Pemuda berjaket hitam","#e0ac80,#1d1a1c,messy,#1a1a1a"],s1:["Bang Jaka","Pelatih parkurmu",JAKA],s2:["Ojan","Anak SD","#e0ac80,#1d1a1c,messy,#e85a5a"]},
+   intro:[["k","Paket warga dirampas, lalu pelakunya kabur lewat atap-atap rumah!"]],
+   spots:[["Pohon","Jejak sepatu bergerigi zigzag, khas sepatu parkur, di batang pohon."],["Bangku","Pukul 19.00, Bang Jaka sedang melatihmu di lapangan. Kamu saksinya sendiri."],["Lampu","Yudi memakai sepatu parkur bergerigi zigzag dan terengah-engah. Ojan sudah di rumah sejak magrib."]],
+   q:"Siapa perampas paket?",opts:["s0","s1","s2"],a:0,why:"Yudi kurir Jam Pasir. Sambil ditangkap ia tertawa: “Aku masih lambat. Yang benar-benar cepat itu Bayangan.”"},
+  {t:"Lompatan Antargerbong",bg:"kereta",cast:{k:["Kondektur","Petugas kereta","#c98f66,#333,topi,#2a3a6a"]},
+   intro:[["k","Pria berjaket hitam itu kabur dari gerbong yang pintunya terkunci!"]],
+   spots:[["Kursi","Tidak ada penumpang yang mirip dengannya. Toilet kosong."],["Rak bagasi","Lubang ventilasi di atap gerbong terbuka. Ada jejak sepatu di tepinya."],["Jendela","Jendela gerbong tidak bisa dibuka. Kereta tidak berhenti di stasiun mana pun."]],
+   q:"Bagaimana Bayangan kabur?",opts:["Lewat jendela","Menyamar jadi kondektur","Lewat atap gerbong","Turun di stasiun"],a:2,why:"Ia keluar lewat ventilasi lalu melompati atap antargerbong. Bang Jaka pernah bilang, di kota ini hanya sedikit orang yang berani melakukannya."},
+  {t:"Peta Atap",bg:"kantor",cast:{},
+   intro:[["nar","Polisi menemukan peta milik Bayangan: garis-garis rute di atas atap-atap kota."]],
+   spots:[["Papan","Rutenya dimulai dari gedung bioskop tua, lalu lompat ke atap pasar."],["Meja","Buku latihanmu: rute pertama yang diajarkan Bang Jaka juga dari bioskop tua ke atap pasar."],["Jendela","Rute itu tidak ada di peta kota mana pun. Hanya tiga orang yang tahu: kamu, Elang, dan Bang Jaka."]],
+   q:"Rute di peta Bayangan sama dengan apa?",opts:["Jalur bus kota","Rute latihan parkurmu","Rute ojek","Jalur pipa air"],a:1,why:"Bayangan memakai rute latihan rahasia kalian. Siapa pun dia, dia mengenalmu dengan sangat baik."},
+  {t:"Sepatu yang Hilang",bg:"sekolah",cast:{k:["Bu Dina","Wali kelas","#d39a72,#3a6a8a,hijab,#c08a4a,kacamata"],s0:["Dani","Anak klub parkur","#c98f66,#1d1a1c,messy,#3a8a5a"],s1:["Bang Jaka","Pelatih parkur",JAKA],s2:["Pak Udin","Satpam sekolah","#a8774f,#333,topi,#2a3a5a,kumis"]},
+   intro:[["nar","Sepatu parkur cadanganmu hilang dari loker. Besoknya, sepatu itu ditemukan di lokasi perampokan. Seseorang menjebakmu!"]],
+   spots:[["Papan","Lokermu dibuka dengan kunci duplikat."],["Bangku","Bang Jaka sedang di luar kota untuk lomba. Pak Udin berjaga di gerbang depan."],["Jendela","Kamera lorong: Dani membuka lokermu pukul 15.00 dengan kunci dari sakunya."]],
+   q:"Siapa yang mengambil sepatumu?",opts:["s0","s1","s2"],a:0,why:"Dani mengaku. “Seseorang yang kupanggil ‘Bang’ memberiku kunci itu. Katanya cuma bercanda.”"},
+  {t:"Pergelangan yang Terkilir",bg:"rumah",cast:{k:["Bang Jaka","Pelatih parkur",JAKA]},
+   intro:[["nar","Semalam Bayangan jatuh saat kabur. Di lokasi ada gulungan perban elastis."]],
+   spots:[["Jam dinding","Bayangan jatuh pukul 22.00. Rekaman memperlihatkan ia memegangi pergelangan kiri."],["Sofa","Tangan kiri Bang Jaka diperban pagi ini. Katanya cedera saat latihan."],["Meja TV","Jadwal klub: kemarin tidak ada latihan sama sekali."]],
+   q:"Apa yang janggal dari cerita Bang Jaka?",opts:["Perbannya berwarna merah","Kemarin tidak ada latihan","Ia kidal","Ia datang terlambat"],a:1,why:"Tidak ada latihan kemarin. Lalu dari mana cedera Bang Jaka? Kamu mulai takut menebak jawabannya."},
+  {t:"Video Lompatan",bg:"kantor",cast:{},
+   intro:[["nar","Ada video amatir Bayangan saat melompat antargedung. Kamu memutarnya pelan-pelan."]],
+   spots:[["Papan","Sebelum mendarat, Bayangan memutar badan setengah lingkaran, gerakan yang sangat jarang."],["Meja","Buku latihanmu: “Putar Setengah, gerakan ciptaan Bang Jaka. Hanya diajarkan ke Bayu dan Elang.”"],["Jendela","Saat video direkam, kamu sedang di rumah. Elang sudah setahun menghilang."]],
+   q:"Siapa yang mungkin melakukan gerakan itu?",opts:["Yudi","Dani","Bang Jaka","Pak Udin"],a:2,why:"Gerakan itu ciptaan Bang Jaka. Kamu di rumah dan Elang sudah lama hilang. Tersisa satu orang."},
+  {t:"Bayangan",bg:"pelabuhan",cast:{k:["Bang Jaka","Bayangan",JAKA]},
+   intro:[["mc","Bang Jaka. Abang yang mengajariku melompat."],["k","Dan kamu murid terbaikku, Bay. Coba buktikan."]],
+   spots:[["Peti","Rute rahasia kalian ada di peta Bayangan."],["Kapal","Gerakan Putar Setengah di video, dan cedera pergelangan kiri tanpa latihan."],["Papan","Dani menyebut “Bang” yang memberinya kunci lokermu."]],
+   q:"Bukti apa yang paling kuat?",opts:["Ia pelatih parkur","Rute rahasia, gerakan khas, dan cedera tanpa latihan","Ia pakai jaket hitam","Ia kenal Yudi"],a:1,why:"Bang Jaka melepas perbannya. “Aku kurir Jam Pasir. Setahun lalu aku mengejar anak berjaket oranye yang melihat wajahku. Kukira itu kamu.” Ia menunduk. “Ternyata yang kukejar Elang.”"}]},
+ laila:{foe:"Nol Satu",eps:[
+  {t:"Wifi Kafe Dibobol",bg:"kafe",cast:{k:["Mbak Rani","Kasir kafe",RANI],s0:["Gilang","Mahasiswa","#a8774f,#1d1a1c,messy,#4a7a4a"],s1:["Ardi","Pengunjung","#d9a07a,#1d1a1c,neat,#3a7a5a"],s2:["Pak Joko","Kurir","#a8774f,#555,topi,#e0803a,kumis"]},
+   intro:[["k","Data kartu member semua pelanggan dicuri lewat wifi kafe!"]],
+   spots:[["Etalase","Catatan router: perangkat bernama “NOL-SATU-07” tersambung pukul 10.00."],["Papan menu","Pukul 10.00 hanya ada tiga pengunjung yang membuka laptop: Gilang, Ardi, dan Pak Joko."],["Pintu","Laptop Ardi dan Pak Joko bernama sesuai nama mereka. Laptop Gilang bernama “NOL-SATU-07”."]],
+   q:"Siapa pembobol wifi?",opts:["s0","s1","s2"],a:0,why:"Gilang hanya “murid nomor 07”. Gurunya di dunia maya bernama Nol Satu."},
+  {t:"Pesan Biner",bg:"kantor",cast:{},
+   intro:[["nar","Sebuah surel misterius masuk ke biro. Isinya cuma angka nol dan satu."]],
+   spots:[["Papan","Pesan: 01001010 01010000"],["Meja","Tabel kode komputer: 01001010 = J, 01010000 = P."],["Jendela","Surel itu ditandatangani: “Nol Satu”. Angkanya dikelompokkan rapi per delapan, cara yang dulu diajarkan sepupumu, Dika."]],
+   q:"Apa arti pesan itu?",opts:["OK","JP: Jam Pasir","NO","EL: Elang"],a:1,why:"JP. Jam Pasir. Nol Satu bekerja untuk mereka, dan ia sedang mengawasimu."},
+  {t:"Kamera yang Berulang",bg:"museum",cast:{k:["Pak Surya","Direktur museum",SURYA]},
+   intro:[["k","Kamera museum merekam ruangan kosong sepanjang malam, tapi pagi ini patung giok hilang!"]],
+   spots:[["Vitrin","Jam di rekaman terus berulang dari 22.00 sampai 22.05, lalu kembali ke 22.00."],["Lukisan","Seekor ngengat terbang di depan kamera dengan gerakan yang sama persis setiap lima menit."],["Pintu","Kamera tidak tertutup, listrik tidak padam, dan lensanya bersih."]],
+   q:"Bagaimana kamera dikelabui?",opts:["Ditutup kain","Rekaman lima menit diputar berulang","Listrik dipadamkan","Lensanya dicat"],a:1,why:"Nol Satu meretas kamera dan memutar rekaman lima menit berulang-ulang. Di kodenya ada komentar kecil: gambar kucing. Rasanya akrab."},
+  {t:"Kata Sandi Keluarga",bg:"rumah",cast:{k:["Dika","Sepupumu",DIKA],s0:["Pak Gun","Teknisi internet","#c98f66,#555,neat,#4a6a8a,kumis"],s1:["Dika","Sepupumu",DIKA],s2:["Bik Inah","Asisten rumah","#a8774f,#2a2020,hijab,#6a8a5a"]},
+   intro:[["k","La, wifi rumahmu dibobol? Padahal kata sandinya nama kucing Nenek, cuma keluarga yang tahu."]],
+   spots:[["Jam dinding","Wifi dibobol pukul 14.00. Dika baru datang pukul 16.00, naik bus dari luar kota."],["Sofa","Bik Inah tidak pernah memakai internet."],["Meja TV","Kata sandi ditempel di kulkas. Pukul 13.30, Pak Gun memasang router baru di rumahmu."]],
+   q:"Siapa yang membobol wifi?",opts:["s0","s1","s2"],a:0,why:"Pak Gun melihat kata sandi di kulkas saat memasang router. Dika tersenyum: “Kata sandi yang bagus itu dari kenangan, La, bukan dari kulkas.”"},
+  {t:"Sinyal dari Kereta",bg:"kereta",cast:{k:["Kondektur","Petugas kereta","#c98f66,#333,topi,#2a3a6a"]},
+   intro:[["nar","Kamu melacak alamat internet Nol Satu. Titiknya bergerak di peta."]],
+   spots:[["Kursi","Titik itu bergerak 60 km per jam, mengikuti rel kereta ke arah timur."],["Rak","Kereta Senja Timur berangkat pukul 18.00 dengan kecepatan yang sama."],["Jendela","Daftar penumpang gerbong 3: ada nama Dika Rahman. Katanya mau pulang kampung."]],
+   q:"Dari mana Nol Satu meretas?",opts:["Dari stasiun","Dari kafe","Dari dalam kereta Senja Timur","Dari rumahnya"],a:2,why:"Nol Satu ada di kereta Senja Timur. Dan Dika juga ada di kereta itu. Kebetulan?"},
+  {t:"Gaya Kode",bg:"kantor",cast:{},
+   intro:[["nar","Kamu membandingkan kode program Nol Satu dengan beberapa kode yang kamu simpan."]],
+   spots:[["Papan","Kode Nol Satu: komentar berbahasa Jawa, dan setiap bagian ditutup gambar kucing."],["Meja","Kode Gilang berantakan tanpa komentar. Kode Elang selalu berbahasa Inggris."],["Jendela","Kode lama Dika, waktu ia mengajarimu dulu: komentar berbahasa Jawa dan gambar kucing."]],
+   q:"Gaya kode Nol Satu sama dengan kode siapa?",opts:["Gilang","Elang","Dika","Kodemu sendiri"],a:2,why:"Sepupumu sendiri, orang yang mengajarimu menulis kode, adalah Nol Satu."},
+  {t:"Nol Satu",bg:"kantor",cast:{k:["Dika","Nol Satu",DIKA]},
+   intro:[["mc","Mas Dika. Kenapa harus kamu?"],["k","Kamu memang murid terbaikku, La. Coba buktikan."]],
+   spots:[["Papan","Gaya kode Nol Satu sama dengan kode lama Dika."],["Meja","Sinyal Nol Satu berasal dari kereta tempat Dika berada."],["Jendela","Pesan biner dikelompokkan per delapan, cara yang diajarkan Dika."]],
+   q:"Bukti apa yang paling kuat?",opts:["Ia pintar komputer","Gaya kode, sinyal kereta, dan cara menulis biner","Ia suka kucing","Ia sepupumu"],a:1,why:"Dika menutup laptopnya. “Aku peretas Jam Pasir. Setahun lalu ada yang masuk ke server kami. Aku melacaknya, dan yang kutemukan laptop Elang.” Ia menatapmu lama. “Sekarang aku tahu. Yang masuk sebenarnya kamu.”"}]}
+};
+/* ===== lokasi baru ===== */
+const brick=(c)=>{let s="";for(let y=0;y<180;y+=12){s+=Lx(`M0 ${y}h400`,c,1);for(let x=(y/12%2)*14;x<400;x+=28)s+=Lx(`M${x} ${y}v12`,c,1)}return s};
+Object.assign(BG,{
+ gang:R(0,0,400,240,"#3a2a2e")+brick("#00000055")+R(0,180,400,60,"#14161e")+`<ellipse cx="100" cy="208" rx="70" ry="9" fill="#ffd98a22"/><ellipse cx="250" cy="222" rx="50" ry="6" fill="#9fb8ff18"/>`
+  +P("M150 80q20-30 40 0t40 0","none",'stroke="#e0403c" stroke-width="6" opacity=".7"')+P("M160 110q30-14 60 4","none",'stroke="#5fb3ff" stroke-width="5" opacity=".6"')+P("M196 70l10 30-14-4z","#f2c14e99")
+  +R(232,136,90,48,"#2f5a3a",'rx="3"')+R(228,128,98,10,"#24482e",'rx="2"')+R(240,184,8,8,"#111")+R(306,184,8,8,"#111")
+  +R(338,68,52,112,"#241a20",'stroke="#120c10" stroke-width="3"')+C(346,126,3,"#c9a23c")+R(36,40,6,20,"#222")+P("M28 58h22l-4 8h-14z","#333")+C(39,64,26,"#ffd98a22")
+  +`<g transform="rotate(-14 120 190)"><rect x="-20" y="180" width="300" height="14" fill="#f2c14e"/><text x="0" y="191" font-family="Arial" font-weight="900" font-size="9" fill="#111" letter-spacing="1">GARIS POLISI · JANGAN MELINTAS · GARIS POLISI · JANGAN</text></g>`,
+ hotel:R(0,0,400,240,"#5a3a2e")+R(0,110,400,70,"#3a2418")+R(0,180,400,60,"#cbbfa8")+[0,40,80,120,160,200,240,280,320,360].map(x=>P(`M${x} 180l20 30-20 30-20-30z`,"#b8aa90")).join("")
+  +R(150,38,100,52,"#2a1810",'stroke="#d4a72c" stroke-width="2"')+[0,1,2,3].map(i=>[0,1].map(j=>C(165+i*24,54+j*20,3,"#d4a72c")).join("")).join("")
+  +R(118,118,164,62,"#5a3420")+R(114,112,172,8,"#d4a72c")+C(250,108,5,"#e8c860")+Lx("M200 0v16","#d4a72c",2)+P("M180 16h40l-8 16h-24z","#d4a72c")+[186,194,206,214].map(x=>Lx(`M${x} 32v8`,"#fff8d8cc",2)).join("")+C(200,26,30,"#fff0c022")
+  +R(320,58,68,122,"#b8a070",'stroke="#7a6a40" stroke-width="3"')+Lx("M354 60v120","#7a6a40",2)+R(338,44,32,10,"#1a1a1a")+R(344,46,20,6,"#e0403c")
+  +R(36,128,60,6,"#c9a23c")+R(40,134,4,44,"#c9a23c")+R(88,134,4,44,"#c9a23c")+R(46,142,40,24,"#3a5a8a",'rx="3"')+R(50,120,30,22,"#8a3a3a",'rx="3"')+C(46,182,5,"#222")+C(86,182,5,"#222")
+  +R(290,196,22,24,"#7a4a2a")+C(301,186,16,"#3f7a4a")+C(292,176,10,"#4a8a5a"),
+ toko:R(0,0,400,240,"#2a1e30")+R(0,180,400,60,"#3a2a26")+Lx("M0 196h400M0 216h400","#0003")+R(40,28,62,84,"#9fb8c8",'stroke="#d4a72c" stroke-width="5"')+Lx("M50 40l20 30M60 36l26 40","#ffffff55",3)
+  +R(170,36,60,92,"#1a1420",'stroke="#5a4a5a" stroke-width="3"')+R(178,44,44,50,"#cfe6ff22")+R(300,36,72,72,"#4a4e58",'stroke="#2a2e36" stroke-width="3" rx="4"')+C(336,72,14,"#6a6e78",'stroke="#222" stroke-width="2"')+Lx("M336 72l8-6","#222",2)
+  +[30,220].map(x=>R(x,130,150,58,"#3a2418")+R(x,118,150,16,"#cfe6ff30",'stroke="#cfe6ff90" stroke-width="2"')+[20,50,80,110,130].map((d,i)=>i%2?C(x+d,128,3.5,"#f2c14e"):R(x+d-5,124,10,7,"#e8e8f0",'rx="2"')).join("")).join("")
+  +R(318,104,42,22,"#1a1a1a",'rx="2"')+R(322,108,20,8,"#5fd0a0"),
+ stasiun:R(0,0,400,240,"#20242c")+R(0,0,400,24,"#2a2e36")+[40,120,200,280,360].map(x=>Lx(`M${x} 0l-30 24M${x} 0l30 24`,"#444a55",2)).join("")+R(0,56,400,96,"#c9ced4")+R(0,118,400,8,"#c0403a")
+  +[20,100,280,350].map(x=>R(x,70,50,36,"#1e2a40",'rx="4"')).join("")+R(222,64,46,88,"#9aa2aa",'stroke="#6a727a" stroke-width="2"')+Lx("M245 64v88","#6a727a",2)
+  +R(0,152,400,88,"#6a6a6e")+R(0,160,400,4,"#f2c14e")+Lx("M200 24v8","#333",2)+C(200,44,13,"#f3f0e8",'stroke="#333" stroke-width="3"')+Lx("M200 44v-8M200 44l6 3","#222",2)
+  +R(40,182,92,8,"#5a3a24")+R(46,190,5,18,"#333")+R(122,190,5,18,"#333")+R(300,168,60,44,"#3a3e46")+C(314,180,3,"#5fd0a0")+C(346,180,3,"#e0403c"),
+ perpus:R(0,0,400,240,"#3e3024")+R(0,190,400,50,"#2c2118")+Lx("M0 210h400M0 228h400","#0003")+[[14,20],[260,20]].map(([x,y])=>{let s=R(x,y,126,166,"#5e4228");const cs=["#8a3b3b","#3b5a8a","#5a8a4a","#a8853a","#6a4a8a","#3a7a7a"];for(let r=0;r<4;r++){let cx=x+4,k=0;while(cx<x+118){const bw=5+((cx*7+r*13)%6),d=((cx+r)%3)*3;s+=R(cx,y+r*40+6+d,bw,30-d,cs[(k++ +r)%6]);cx+=bw+1}s+=R(x,y+r*40+36,126,4,"#3a2814")}return s}).join("")
+  +R(165,30,70,80,"#2a2a5a",'stroke="#7a5a3a" stroke-width="5"')+Lx("M200 30v80M165 70h70","#7a5a3a",3)+R(146,170,118,12,"#7a5636")+R(152,182,8,40,"#5a3e24")+R(250,182,8,40,"#5a3e24")+R(190,160,34,10,"#efe5cf",'transform="rotate(-6 207 165)"')+R(232,148,4,22,"#3a5a3a")+P("M222 150h24l-4-10h-16z","#2e6a4a"),
+ interogasi:R(0,0,400,240,"#26282e")+[0,80,160,240,320].map(x=>R(x+4,8,72,150,"#2c2f36",'rx="2"')).join("")+R(0,160,400,80,"#1a1b20")
+  +R(18,36,132,92,"#0e141c",'stroke="#555a64" stroke-width="5"')+Lx("M30 50l40 60M60 44l50 70","#9fb8ff22",4)+R(322,40,60,122,"#34363e",'stroke="#1a1b20" stroke-width="3"')+R(336,56,32,20,"#9fb8ff22")
+  +Lx("M200 0v28","#111",2)+P("M180 28h40l-8 14h-24z","#1a1a1a")+R(96,176,208,12,"#6a6e76")+R(110,188,8,40,"#4a4e56")+R(282,188,8,40,"#4a4e56")+R(170,168,40,8,"#e8e2d0",'transform="rotate(-5 190 172)"')+C(250,172,5,"#8a8e96")
+});
+Object.assign(LIGHT,{gang:[39,64,"#ffd98a",.82,"M30 66h20l70 124h-150z"],hotel:[200,26,"#fff0c0",.55,"M176 32h48l90 148h-230z"],toko:[200,0,"#fff6e0",.55,"M70 0h60l40 128h-130zM270 0h60l40 128h-130z"],stasiun:[200,44,"#eaf2ff",.5,""],perpus:[234,150,"#ffe6a0",.7,""],interogasi:[200,40,"#ffe6a0",.92,"M188 42h24l80 150h-184z"]});
+Object.assign(FX,{gang:"rain",hotel:"dust",toko:"",stasiun:"fog",perpus:"dust",interogasi:"dust"});
+Object.assign(ANCH,{gang:[[100,205],[276,156],[180,92],[364,130],[39,62]],hotel:[[200,140],[354,118],[200,26],[66,158],[301,190]],toko:[[100,150],[336,72],[70,70],[339,114],[200,86]],stasiun:[[200,44],[86,180],[330,186],[245,108],[150,166]],perpus:[[75,80],[207,166],[325,110],[200,66],[234,150]]});
+const EXTRA={kantor:[[240,140],[40,205]],sekolah:[[150,150],[250,210]],museum:[[120,175],[30,205]],kafe:[[239,150],[160,44]],kereta:[[205,150],[350,208]],rumah:[[335,60],[21,190]],taman:[[260,210],[130,205]],pelabuhan:[[80,152],[380,190]],lab:[[190,124],[300,200]]};
+for(const k in EXTRA)ANCH[k]=ANCH[k].concat(EXTRA[k]);
+
+/* ===== pembuat kasus ===== */
+function rng(seed){let a=seed>>>0;return()=>{a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
+function hsh(s){let h=2166136261;for(const c of s){h^=c.charCodeAt(0);h=Math.imul(h,16777619)}return h>>>0}
+const pick=(r,a)=>a[Math.floor(r()*a.length)];
+function shuf(r,a){a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(r()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
+const cap=s=>s[0].toUpperCase()+s.slice(1);
+const tcase=s=>s.split(" ").map(w=>w.length>2||/^[a-z]{2}$/.test(w)&&w!=="di"?cap(w):w).join(" ");
+const LOCS=[
+ {bg:"kafe",place:"Kafe Senja",owner:"Pemilik kafe",labels:["Etalase","Papan menu","Pintu dapur","Tanaman hias","Lampu gantung"],items:["mesin kopi antik","toples biji kopi langka","kotak uang tips","piala barista"],roles:["Barista","Kasir","Pelanggan tetap","Pemasok kopi","Kurir"]},
+ {bg:"museum",place:"Museum Kota",owner:"Kepala museum",labels:["Vitrin","Lukisan","Pintu staf","Tali pembatas","Lantai marmer"],items:["topeng emas","keris pusaka","koin kuno","jam saku antik"],roles:["Satpam","Pemandu","Kurator","Pengunjung","Teknisi"]},
+ {bg:"sekolah",place:"SMA Purnakala",owner:"Kepala sekolah",labels:["Papan tulis","Meja guru","Jendela","Bangku depan","Lantai kelas"],items:["piala olimpiade","berkas soal ujian","kamera klub foto","laptop OSIS"],roles:["Guru","Murid","Penjaga sekolah","Staf TU","Pelatih"]},
+ {bg:"kereta",place:"Kereta Senja Timur",owner:"Kepala kondektur",labels:["Kursi","Rak bagasi","Jendela","Kursi tengah","Lantai gerbong"],items:["koper berisi kamera","tas laptop","jam tangan mahal","kotak perhiasan"],roles:["Penumpang","Pramugari kereta","Pedagang","Mahasiswa","Turis"]},
+ {bg:"rumah",place:"rumah keluarga Wibowo",owner:"Nyonya rumah",labels:["Jam dinding","Sofa","Meja TV","Jendela","Rak sepatu"],items:["kalung warisan","brankas kecil","lukisan keluarga","koleksi perangko"],roles:["Keponakan","Tetangga","Asisten rumah","Tukang kebun","Tamu"]},
+ {bg:"taman",place:"Taman Kota",owner:"Ketua panitia",labels:["Pohon besar","Bangku","Lampu taman","Kolam","Rumput"],items:["patung perunggu kecil","kotak sumbangan","sepeda listrik","drone panitia"],roles:["Penjaga taman","Pedagang","Pelari","Fotografer","Panitia acara"]},
+ {bg:"pelabuhan",place:"Pelabuhan Senja",owner:"Syahbandar",labels:["Peti muatan","Kapal","Papan pengumuman","Tumpukan peti","Ujung dermaga"],items:["kompas antik","peti rempah","radio kapal","jangkar emas mini"],roles:["Nelayan","Nakhoda","Kuli angkut","Penjual ikan","Petugas pelabuhan"]},
+ {bg:"kantor",place:"Kantor PT Cahaya",owner:"Direktur",labels:["Papan presentasi","Meja kerja","Jendela","Lampu meja","Lantai"],items:["dokumen kontrak","flashdisk rahasia","laptop direktur","stempel perusahaan"],roles:["Sekretaris","Manajer","Office boy","Akuntan","Satpam"]},
+ {bg:"lab",place:"Laboratorium Kota",owner:"Kepala lab",labels:["Lemari pendingin","Meja mikroskop","Papan rumus","Rak tabung","Lantai lab"],items:["sampel penelitian","mikroskop baru","buku catatan riset","cairan percobaan"],roles:["Peneliti","Asisten lab","Mahasiswa magang","Petugas kebersihan","Kurir sampel"]},
+ {bg:"gang",place:"Gang Melati",owner:"Pemilik toko",labels:["Genangan air","Tempat sampah","Dinding grafiti","Pintu belakang","Lampu jalan"],items:["tas hasil dagangan","kotak uang toko","kamera wartawan","gitar antik"],roles:["Tukang parkir","Warga","Pengamen","Pemilik warung","Pengemudi ojek"]},
+ {bg:"hotel",place:"Hotel Gardenia",owner:"Manajer hotel",labels:["Meja resepsionis","Lift","Lampu kristal","Troli koper","Pot tanaman"],items:["kalung tamu VIP","kunci master","koper diplomat","biola konser"],roles:["Resepsionis","Porter","Tamu kamar 7","Petugas kebersihan","Koki hotel"]},
+ {bg:"toko",place:"Toko Emas Cahaya",owner:"Pemilik toko",labels:["Etalase kaca","Brankas","Cermin","Mesin kasir","Pintu masuk"],items:["cincin berlian","kalung mutiara","jam tangan emas","liontin safir"],roles:["Penjaga toko","Pembeli","Pengrajin emas","Satpam","Kurir"]},
+ {bg:"stasiun",place:"Stasiun Kota",owner:"Kepala stasiun",labels:["Jam peron","Bangku peron","Gerbang tiket","Pintu kereta","Garis kuning"],items:["koper biru penumpang","tas kamera","kotak paket","dompet turis"],roles:["Petugas peron","Penumpang","Penjual koran","Porter","Pelajar"]},
+ {bg:"perpus",place:"Perpustakaan Kota",owner:"Kepala perpustakaan",labels:["Rak kiri","Meja baca","Rak kanan","Jendela","Lampu meja"],items:["naskah kuno","buku langka bertanda tangan","peta lama kota","arsip koran tua"],roles:["Pustakawan","Pembaca","Mahasiswa","Petugas arsip","Peneliti"]}
+];
+const NM_M=["Andre","Budi","Cahyo","Dodit","Eko","Fikri","Galih","Hendri","Irfan","Joni","Krisna","Lukman","Made","Nanda","Oki","Panji","Reza","Satria","Teddy","Umar","Vino","Wahyu","Yosef","Zaki","Bagus","Danu","Gilbert","Harun"];
+const NM_F=["Ayu","Bunga","Citra","Dinda","Elsa","Fitri","Gendis","Hani","Indah","Juwita","Kartika","Lestari","Maya","Nia","Okta","Putri","Ratih","Salsa","Tia","Uli","Vera","Widya","Yuni","Zahra","Anjani","Melly","Retno","Sekar"];
+const SKS=["#f0c4a0","#e0ac80","#d9a07a","#c98f66","#b9825a","#a8774f"],HRS=["#1d1a1c","#2a1a14","#3a2418","#5a3220","#6a2a1a"],TOPS=["#3a6ab8","#b5543c","#4a8a6a","#8a3a5a","#5a5aa8","#c08a3a","#2a2a2a","#6a6a6a","#2f7a7a","#a83a4a","#7a5a3a"],HIJ=["#5a6a8a","#8a3a5a","#3a6a5a","#c08a6a","#2a2a3a","#7a4ab8"];
+function randPerson(r,role,used){const f=r()<.5,old=r()<.3;let nm;do{nm=pick(r,f?NM_F:NM_M)}while(used.has(nm));used.add(nm);
+ const st=f?pick(r,["bob","long","pony","bun","hijab"]):pick(r,["neat","messy","neat","messy",old?"botak":"topi"]);
+ const hr=st==="hijab"?pick(r,HIJ):old?pick(r,["#888","#aaa","#555"]):pick(r,HRS);
+ const acc=f?pick(r,["","","kacamata","kalung","pita"]):pick(r,["","","kacamata",old?"kumis":"",old?"jenggot":"kacamata"]);
+ return [(old?(f?"Bu ":"Pak "):"")+nm,role,[pick(r,SKS),hr,st,pick(r,TOPS),acc].join(",")]}
+const TR=[
+ {ev:v=>`jejak sepatu bergerigi ukuran ${v}`,obs:v=>`ukuran sepatunya ${v}`,vals:["38","40","42","44","45"]},
+ {ev:v=>`aroma parfum ${v} yang masih samar tercium`,obs:v=>`tercium aroma ${v} dari tubuhnya`,vals:["melati","mint","kayu cendana","jeruk","vanili"]},
+ {ev:v=>`noda tinta ${v} di pegangan`,obs:v=>`jarinya bernoda tinta ${v}`,vals:["biru","hijau","merah","ungu","hitam"]},
+ {ev:v=>`serat kain ${v} tersangkut di paku`,obs:v=>`ia memakai syal ${v}`,vals:["wol merah","rajut hijau","katun kuning","flanel biru","sutra ungu"]},
+ {ev:v=>`bungkus permen karet rasa ${v}`,obs:v=>`ia sedang mengunyah permen karet ${v}`,vals:["stroberi","mint","anggur","jeruk","semangka"]},
+ {ev:v=>`bekas sidik sarung tangan ${v}`,obs:v=>`di sakunya ada sarung tangan ${v}`,vals:["kulit hitam","karet kuning","wol abu-abu","katun putih","plastik bening"]},
+ {ev:v=>`abu rokok merek ${v}`,obs:v=>`di sakunya ada bungkus rokok ${v}`,vals:["Kretek Merah","Filter Biru","Mentol Hijau","Cerutu Emas","Klasik Putih"]}
+];
+const PLACES=[
+ {p:"minimarket depan",v:(n,t)=>`Struk minimarket depan atas nama ${n}, pukul ${t}.`},
+ {p:"warung bakso",v:(n,t)=>`Pemilik warung bakso ingat ${n} makan di sana pukul ${t}.`},
+ {p:"bioskop",v:(n,t)=>`Kamera bioskop merekam ${n} menonton film pukul ${t}.`},
+ {p:"lapangan futsal",v:(n,t)=>`Daftar sewa lapangan futsal: ${n} bermain pukul ${t} bersama sembilan orang.`},
+ {p:"bengkel motor",v:(n,t)=>`Nota bengkel: ${n} menunggu motornya diservis pukul ${t}.`},
+ {p:"halte bus",v:(n,t)=>`Kamera halte bus merekam ${n} menunggu bus pukul ${t}.`},
+ {p:"salon",v:(n,t)=>`Buku janji salon: ${n} potong rambut pukul ${t}.`},
+ {p:"kantor pos",v:(n,t)=>`Resi kantor pos atas nama ${n}, pukul ${t}.`},
+ {p:"apotek",v:(n,t)=>`Struk apotek atas nama ${n}, pukul ${t}.`},
+ {p:"rapat warga",v:(n,t)=>`Daftar hadir rapat warga: ${n} hadir pukul ${t}.`}
+];
+const STORY={14:E[8],24:E[12],26:NEW.gudang,29:E[13],31:NEW.daftar,32:NEW.hotel,33:NEW.radio,34:E[14]};
+const HAND={arya:{1:E[0],3:E[2],8:E[6],17:NEW.tiket,22:NEW.lampu},kirana:{1:E[7],3:NEW.lukisan,8:E[5],17:NEW.resep,22:E[9]},bayu:{1:E[3],3:NEW.sepeda,8:NEW.kucing,17:NEW.keretaMalam,22:E[11]},laila:{1:E[1],3:E[4],17:NEW.saksi,22:E[10],27:NEW.jejak}};
+const GENC={};
+function genPos(mc){const a=[];for(let n=1;n<=35;n++)if(n%5&&!STORY[n]&&!HAND[mc][n])a.push(n);return a}
+const hm=(h,m)=>String(h).padStart(2,"0")+"."+String(m).padStart(2,"0");
+function genCase(mc,n){const key=mc+n;if(GENC[key])return GENC[key];
+ const r=rng(hsh(mc+":"+n)),order=shuf(rng(hsh("lokasi-senja")),LOCS),gi=genPos(mc).indexOf(n),L=order[(gi+{arya:0,kirana:4,bayu:7,laila:11}[mc])%order.length];
+ const nS=n<=9?3:n<=22?4:5,nSp=nS,decoy=n>=6,evStep=n>=12;
+ const crime=pick(r,["hilang","tukar","rusak"]),item=pick(r,L.items),verb={hilang:"hilang",tukar:"ditukar dengan barang palsu",rusak:"dirusak dengan sengaja"}[crime];
+ const t={hilang:`${tcase(item)} yang Hilang`,tukar:`${tcase(item)} Palsu`,rusak:`Sabotase ${tcase(item)}`}[crime];
+ const used=new Set(),roles=shuf(r,L.roles).slice(0,nS),cast={k:randPerson(r,L.owner,used)};
+ roles.forEach((ro,i)=>cast["s"+i]=randPerson(r,ro,used));
+ const keys=roles.map((_,i)=>"s"+i),ci=Math.floor(r()*nS);let di=-1;if(decoy){do{di=Math.floor(r()*nS)}while(di===ci)}
+ const nm=i=>cast["s"+i][0],T=pick(r,TR),vals=shuf(r,T.vals),V=vals[0],tv=keys.map((_,i)=>i===ci||i===di?V:vals[1+((i+(i>=ci?0:1))%(vals.length-1))]);
+ const hh=8+Math.floor(r()*12),t1=hh+".10",t2=hh+".50",ta=hm(hh,30),tc=hm(hh,20);const tt1=hm(hh,10),tt2=hm(hh,50);
+ const pl=shuf(r,PLACES).slice(0,nS),ct=Math.floor(r()*3),PC=pl[ci].p;
+ const say=[(p,x)=>`Aku di ${p} sekitar pukul ${x}. Silakan cek sendiri.`,(p,x)=>`Waktu itu aku sedang di ${p}, kira-kira pukul ${x}.`,(p,x)=>`Pukul ${x}? Aku di ${p}. Banyak yang melihatku.`,(p,x)=>`Kenapa aku dicurigai? Aku di ${p} sekitar pukul ${x}.`];
+ const talk={};keys.forEach((k,i)=>talk[k]=[pick(r,say)(pl[i].p,ta),cap(T.obs(tv[i]))]);
+ const cTrait=`Kamu menemukan ${T.ev(V)} di dekat tempat ${item} berada.`;
+ const cContra=[`Pengumuman di pintu ${PC}: “Tutup seharian karena perbaikan.”`,`Rekaman kamera ${PC} dari pukul ${tt1} sampai ${tt2}: ${nm(ci)} sama sekali tidak terlihat.`,`Kamera jalan merekam ${nm(ci)} berjalan menuju ${L.place} pukul ${tc}.`][ct];
+ const inno=keys.map((_,i)=>i).filter(i=>i!==ci);const vf=i=>pl[i].v(nm(i),ta);
+ const others=inno.filter(i=>i!==di);let sp=[[cTrait,0],[cContra,1]];
+ if(nSp===3)sp.push([inno.map(vf).join(" "),2]);else{sp.push([vf(di),2]);sp.push([others.map(vf).join(" "),3])}
+ if(nSp===5){const h=others[Math.floor(r()*others.length)];sp[3]=[others.map(vf).join(" "),3];sp.push([`Seorang saksi bilang ${nm(h)} sempat bertengkar dengan ${cast.k[0]} kemarin. Tapi bertengkar bukan bukti kejahatan.`,4])}
+ sp=shuf(r,sp);const spots=sp.map(([tx],i)=>[L.labels[i],tx]),contraIdx=sp.findIndex(x=>x[1]===1);
+ const cs=[`${PC} tutup seharian`,`kamera di sana sama sekali tidak merekamnya`,`kamera jalan merekamnya menuju ${L.place} pukul ${tc}`][ct];
+ const mot=pick(r,[`${nm(ci)} ingin menjualnya ke kolektor gelap.`,`${nm(ci)} iri dan ingin mempermalukan ${cast.k[0]}.`,`${nm(ci)} kesal karena merasa diperlakukan tidak adil.`,`${nm(ci)} butuh uang cepat dan nekat.`].concat(n>=14?[`Belakangan terungkap, ${nm(ci)} dibayar seseorang berlencana jam pasir.`,`Di saku ${nm(ci)} ada kartu kecil bergambar jam pasir.`]:[]));
+ const why=`${cap(T.ev(V))} cocok dengan ${nm(ci)}${di>=0?` dan ${nm(di)}`:""}. ${di>=0?`Tapi ${nm(di)} terbukti berada di ${pl[di].p} saat kejadian. `:""}${nm(ci)} mengaku berada di ${PC}, padahal ${cs}. ${mot}`;
+ const intro=[["k",`Detektif, ${item} di ${L.place} ${verb} antara pukul ${tt1} dan ${tt2}!`],["k",`Saat itu ada ${nS} orang di sekitar sini: ${keys.map((_,i)=>nm(i)).join(", ")}.`],["mc",pick(r,["Jangan sentuh apa pun. Aku periksa TKP dulu, lalu bicara dengan mereka satu per satu.","Tenang. Setiap pelaku pasti meninggalkan jejak.","Baik. Olah TKP dulu, lalu interogasi."])]];
+ const c={t,bg:L.bg,loc:L.place,gen:1,cast,intro,spots,talk,q:"Siapa pelakunya?",opts:keys,a:ci,why,lvl:n};
+ if(evStep){c.evQ=`Bukti mana yang mematahkan alibi ${nm(ci)}?`;c.evA=contraIdx}
+ return GENC[key]=c}
+function epData(n){if(n===SPN)return SP;if(!G.mc)return null;if(n%5===0)return ARC[G.mc].eps[n/5-1];return STORY[n]||HAND[G.mc][n]||genCase(G.mc,n)}
+const BGN={kafe:"Kafe",museum:"Museum",sekolah:"Sekolah",kereta:"Kereta",rumah:"Rumah",taman:"Taman",pelabuhan:"Pelabuhan",kantor:"Kantor",lab:"Laboratorium",gang:"Gang",hotel:"Hotel",toko:"Toko emas",stasiun:"Stasiun",perpus:"Perpustakaan",mercusuar:"Mercusuar"};
+const rank=n=>n<5?"Detektif Magang":n<12?"Detektif Muda":n<20?"Detektif":n<30?"Detektif Senior":"Inspektur";
+
+
+/* ===== keadaan & simpanan ===== */
+const KEY="detektifSenja_v2";
+let G={scr:"judul",mc:null,done:{},tamat:0,tamatBy:[],ep:0,ph:"",li:0,found:[],wrong:0,elim:[],sk:false,msg:"",fail:"",fresh:false,newW:-1};
+function load(){try{let d=JSON.parse(localStorage.getItem(KEY)||"null");
+ if(!d){const o=JSON.parse(localStorage.getItem("detektifSenja_v1")||"null");if(o&&o.mc){const map={1:1,2:2,3:3,4:4,5:6,6:7,7:8,8:9,9:14,10:16,11:18,12:19,13:24,14:29,15:34},done={};
+  for(const k in o.done||{})if(map[k])done[map[k]]=o.done[k];d={mc:o.mc,done,tamat:o.tamat|0,tamatBy:o.done&&o.done["16"]?[o.mc]:[]}}}
+ if(d){G.tamat=d.tamat|0;G.tamatBy=d.tamatBy||[];LOCAL_T=d.t||0;if(d.mc&&MCS[d.mc]){G.mc=d.mc;G.done=d.done||{};G.resume=d.cur||null}}}catch(e){}}
+let LOCAL_T=0,saveT=null;
+const CUR_KEYS=["ep","ph","li","found","wrong","elim","sk","talk","sel","eelim"];
+function curState(){if(G.scr!=="ep"||G.ph==="end")return null;const c={};CUR_KEYS.forEach(k=>c[k]=G[k]??null);return JSON.parse(JSON.stringify(c))}
+function payload(){if(G.scr==="ep")G.resume=curState();return {mc:G.mc,done:G.done,tamat:G.tamat,tamatBy:G.tamatBy,cur:G.mc?G.resume||null:null,t:Date.now()}}
+function save(){const p=payload();LOCAL_T=p.t;try{localStorage.setItem(KEY,JSON.stringify(p))}catch(e){}cloudSave(p)}
+function saveSoon(){clearTimeout(saveT);saveT=setTimeout(save,700)}
+/* simpan ke akun (Claude) supaya bisa lanjut di perangkat lain */
+const CLOUD={ref:null,ready:false,busy:null,next:null};
+function cloudSave(p){if(!CLOUD.ready||!CLOUD.ref)return;CLOUD.next=p;if(CLOUD.busy)return;const run=()=>{const q=CLOUD.next;CLOUD.next=null;CLOUD.busy=CLOUD.ref.set(q).catch(()=>{}).finally(()=>{CLOUD.busy=null;if(CLOUD.next)run()})};run()}
+async function cloudInit(){try{if(!window.claude||!window.claude.use)return;const db=await window.claude.use("db"),u=await window.claude.use("user");if(!db||!u)return;const id=await u.id();if(!id)return;
+ const ref=db.doc("data/users/"+id+"/senja");const snap=await Promise.race([ref.get(),new Promise((_,rj)=>setTimeout(()=>rj("waktu habis"),10000))]);
+ if(!snap.exists&&snap.metadata&&snap.metadata.fromCache)return;
+ CLOUD.ref=ref;CLOUD.ready=true;const d=snap.exists?snap.data():null;
+ if(d&&(d.t||0)>LOCAL_T){if(G.scr==="judul"||G.scr==="pilih"&&!G.mc){G.mc=d.mc&&MCS[d.mc]?d.mc:null;G.done=Object.assign({},d.done||{});G.tamat=d.tamat|0;G.tamatBy=(d.tamatBy||[]).slice();G.resume=d.cur?JSON.parse(JSON.stringify(d.cur)):null;LOCAL_T=d.t;try{localStorage.setItem(KEY,JSON.stringify(d))}catch(e){}render()}
+  else if(d.mc===G.mc){for(const k in d.done||{})G.done[k]=Math.max(G.done[k]||0,d.done[k]);G.tamat=Math.max(G.tamat,d.tamat|0);save()}}
+ else if(G.mc||G.tamat)save();
+ if(G.scr==="judul")render()}catch(e){}}
+load();
+setTimeout(cloudInit,0);
+addEventListener("pagehide",()=>{if(G.mc)save()});document.addEventListener("visibilitychange",()=>{if(document.hidden&&G.mc)save()});
+const app=document.getElementById("app"),popEl=document.getElementById("pop");
+document.getElementById("snd").addEventListener("click",()=>toggleSnd());
+const T=v=>typeof v==="function"?v():v;
+const EP=()=>epData(G.ep);
+const doneN=()=>Object.keys(G.done).filter(k=>+k<=35).length;
+function toast(s){const t=document.getElementById("toast");t.textContent=s;t.classList.add("show");clearTimeout(toast.t);toast.t=setTimeout(()=>t.classList.remove("show"),1800)}
+const stars=n=>"★".repeat(n)+"☆".repeat(3-n);
+
+/* jalur tiap episode */
+function lines(){const e=EP();if(G.ep===SPN){if(G.ph==="pre")return preLines();if(G.ph==="post")return postLines()}return G.ph==="pro"?proLines():e.intro}
+function proLines(){return[["nar","Biro Detektif Senja. Satu tahun lalu, detektif muda Elang Mahesa menghilang tanpa jejak."],["nar","Yang tertinggal hanya secarik pesan di mejanya: “Pecahkan kasusnya satu per satu. Jejakku ada di sana.”"],["mc","Aku akan menemukanmu, Elang. Berapa pun kasus yang harus kupecahkan."]]}
+function preLines(){const m=M();return[["nar",`Kilas balik · ${m.tgl}, satu tahun lalu.`],...m.flash,["el","Kalau aku menghilang, jangan cari aku di kota. Pecahkan saja kasusnya satu per satu. Aku akan meninggalkan jejak."],["el","Dan ingat hari ini, ya. Hari kita berjanji."]]}
+function postLines(){const m=M();return[["nar","Klik. Gembok terbuka. Tangga melingkar menuju cahaya lilin."],["nar","Di puncak mercusuar, seseorang berbalik pelan."],["el",`...${m.nick}? Kamu benar-benar datang.`],["mc","Satu tahun, Elang. Tiga puluh lima kasus. Aku membaca semua jejakmu."],["el",m.why],["el","Jam Pasir sudah tumbang. Aku bisa pulang sekarang."],["mc",m.last],["el","Janji. Kali ini, tidak ada yang menghilang."]]}
+
+function go(scr){G.scr=scr;render();scrollTo(0,0)}
+function startEp(n){Object.assign(G,{scr:"ep",ep:n,ph:"card",li:0,found:[],wrong:0,elim:[],sk:false,msg:"",fail:"",talk:[],sel:null,eelim:[]});render();scrollTo(0,0)}
+function phase(p){G.ph=p;G.li=0;G.msg="";G.fail="";render();scrollTo(0,0)}
+function next(){
+ if(typing){finishType();return}
+ const ph=G.ph;
+ if(ph==="card")return phase(G.ep===SPN?"pre":"intro");
+ if(["pro","pre","intro","post"].includes(ph)){const L=lines();if(G.li<L.length-1){G.li++;render();return}
+  if(ph==="pro")return go("peta");if(ph==="pre")return phase("intro");if(ph==="intro")return phase("cari");if(ph==="post")return finishSpecial()}
+}
+function finishEp(){const s=Math.max(1,3-G.wrong),k=String(G.ep),first=!G.done[k];G.done[k]=Math.max(G.done[k]||0,s);save();G.newW=first?G.ep-1:-1;phase("frag")}
+function finishSpecial(){const s=Math.max(1,3-G.wrong);const first=!G.done[SPN];G.done[SPN]=Math.max(G.done[SPN]||0,s);if(first){G.tamat++;if(!G.tamatBy.includes(G.mc))G.tamatBy.push(G.mc)}save();phase("end")}
+
+/* tampilan */
+const who2=(k,e)=>k==="mc"?[M().name,"mc",person(M().look)]:k==="el"?["Elang","el",person(ELANG)]:k==="nar"?["","nar",""]:[e.cast[k][0],"",person(e.cast[k][2])];
+function stageHTML(e,inner="",sprite="",left=false){const sp=e.bg;let hs="";
+ if(G.ph==="cari")hs=e.spots.map((s,i)=>{const[x,y]=s.length>2?[s[2],s[3]]:ANCH[sp][i],f=G.found.includes(i);
+  return `<g class="spot" data-spot="${i}" tabindex="0" role="button" aria-label="${s[0]}">${f?C(x,y,11,"#5cc48a")+Lx(`M${x-5} ${y}l3.5 4 6-8`,"#fff",2.5):`<circle class="ring" cx="${x}" cy="${y}" r="15"/>`}<circle cx="${x}" cy="${y}" r="26" fill="transparent"/></g>`}).join("");
+ const bg=G.ph==="pre"?(M().fbg):G.ph==="interogasi"?"interogasi":sp;
+ const sep=G.ph==="pre",cine=["card","pre","post"].includes(G.ph);
+ return `<div class="stage ${sep?"sepia":""}"><svg viewBox="0 0 400 240" role="img" aria-label="${e.t}">${BG[bg]}${mood(bg)}${hs}</svg>${sprite?`<div class="sprites ${left?"left":""}">${sprite}</div>`:""}${fxHTML(bg,cine,sep)}${G.ph==="cari"?`<div class="tape"><span>GARIS POLISI · JANGAN MELINTAS · GARIS POLISI · JANGAN MELINTAS · GARIS POLISI</span></div><div class="lens" aria-hidden="true"></div>`:""}${inner}</div>`}
+function topHTML(){return `<div class="top"><span class="tag">${G.ep===SPN?"Episode Spesial":"Episode "+String(G.ep).padStart(2,"0")} · ${EP().t}</span><span><button data-act="buku">📓 Catatan</button> <button data-act="peta">☰ Peta</button></span></div>`}
+
+function render(){let h="";const m=G.mc&&M();
+ if(G.scr==="judul"){
+  h=`<section class="title"><div class="herowrap"><svg class="hero" viewBox="0 0 400 240" aria-hidden="true">${BG.judul}${mood("judul")}</svg><div class="beam"></div><div class="rain"></div><div class="bolt"></div><div class="grain"></div></div>
+  <div class="logo"><b>DETEKTIF SENJA</b><span>JEJAK ELANG</span></div><br>
+  <button class="btn red" data-act="start">${G.mc?"LANJUTKAN":"MULAI"}</button>${G.mc?`<button class="btn ghost baru" data-act="ulang">↻ Mulai baru</button>`:""}${G.mc&&G.resume&&(G.resume.ep||G.resume.ph==="pro")?`<small class="resume">▶ Terakhir: ${G.resume.ep===SPN?"Episode Spesial":G.resume.ep?"Episode "+String(G.resume.ep).padStart(2,"0"):"Prolog"} · ${({card:"Buka berkas",intro:"Laporan kasus",cari:"Olah TKP",interogasi:"Interogasi",tanya:"Deduksi",bukti:"Deduksi",ded:"Pengungkapan",frag:"Jejak Elang",pre:"Kilas balik",post:"Pertemuan",pro:"Prolog"})[G.resume.ph]||""}</small>`:""}<small class="savehint">${CLOUD.ready?"☁ Progres tersimpan otomatis di akun Claude-mu":"💾 Progres tersimpan otomatis di perangkat ini"}</small>
+  <small>35 episode · 1 episode rahasia${G.tamat?` · ✓ Tamat ${G.tamat}×`:""}</small></section>`;
+ }else if(G.scr==="pilih"){
+  h=`<p class="kick">Pilih detektifmu</p><h2 class="h">Siapa kamu?</h2><p class="muted" style="margin:0">Pilih satu. Pilihan ini <b style="color:var(--red)">permanen sampai kamu tamat</b> atau mulai baru. Tiap detektif punya jalur cerita, musuh, dan ending sendiri.</p>
+  <div class="cards4">${Object.entries(MCS).map(([k,v])=>`<button class="mc" data-mc="${k}">${person(v.look)}${G.tamatBy.includes(k)?`<span class="done">✓ Tamat</span>`:""}<b>${v.name}</b><small>${v.role}</small><p>${v.desc}</p><em>✦ ${v.skill}</em><p style="margin-top:6px;font-size:.8rem">Musuh: <span style="color:var(--red);font-weight:800">???</span></p></button>`).join("")}</div>`;
+ }else if(G.scr==="peta"){
+  const dn=doneN(),tot=Object.values(G.done).reduce((a,b)=>a+b,0);
+  h=`<div class="idcard"><div class="idph">${person(m.look)}</div><div class="idtx"><small>KARTU IDENTITAS · BIRO DETEKTIF SENJA</small><b>${m.full}</b><span>${rank(dn)} · ✦ ${m.skill}</span><span>Kasus terpecahkan: <b>${dn}/35</b> · ★ ${tot}</span></div><div class="idst">BDS<br>${String(Object.keys(MCS).indexOf(G.mc)+1).padStart(3,"0")}</div></div>
+  <div class="paper msg"><h3>PESAN ELANG · ${dn}/35</h3><div class="words">${W.map((w,i)=>G.done[i+1]?`<span>${w}</span>`:`<span class="no">▢▢</span>`).join("")}</div></div>
+  <p class="muted" style="margin:-4px 0 10px;font-size:.9rem">Papan investigasi. Berkas emas = <b style="color:var(--gold)">Kisah ${m.name}</b> melawan ${ARC[G.mc].foe}. Berkas merah = jejak Jam Pasir.</p>
+  <div class="eps cork">${Array.from({length:35},(_,i)=>{const n=i+1,e=epData(n),d=G.done[n],open=n===1||!!G.done[n-1],arc=n%5===0,sto=!!STORY[n];
+   return `<button class="ep ${arc?"arc":""} ${sto?"sto":""} ${open&&!d?"next":""} ${d?"solved":""}" style="--rot:${((n*37)%7-3)*.6}deg" data-ep="${n}" ${open?"":"disabled"}><i>BERKAS ${String(n).padStart(2,"0")}</i>${arc?`<em>Kisah ${m.name}</em>`:sto?`<em class="jp">⌛ Jam Pasir</em>`:""}<b>${open?e.t:"RAHASIA"}</b>${open?`<small>📍 ${e.loc||BGN[e.bg]}</small>`:""}${d?`<span>${stars(d)}</span><u>DITUTUP</u>`:""}</button>`}).join("")}
+  ${dn>=35?`<button class="ep sp ${G.done[SPN]?"":"fresh"}" data-ep="${SPN}"><i>EPISODE SPESIAL</i><b>${SP.t}</b>${G.done[SPN]?`<span>${stars(G.done[SPN])}</span>`:""}</button>`:""}</div>${G.done[SPN]?`<button class="btn ghost" style="width:100%;margin-top:14px" data-act="ulang">↻ Main lagi dari awal</button>`:""}`;
+ }else if(G.scr==="unlock"){
+  h=`<section class="frag"><p class="kick">Semua kasus selesai</p><h2 class="h">Pesan Elang lengkap</h2>
+  <div class="paper"><div class="words" style="justify-content:center;font-size:18px">${W.map((w,i)=>`<span class="new" style="animation-delay:${i*.04}s;animation-fill-mode:both;background:none">${w}</span>`).join("")}</div></div>
+  <p style="margin-top:22px;font:400 1.6rem var(--disp);letter-spacing:.1em;color:#d9c2ff;animation:fade .6s .6s both">Tiba-tiba, sebuah berkas baru muncul...</p>
+  <button class="btn red" style="animation:fade .6s 1s both" data-ep="${SPN}">BUKA EPISODE SPESIAL ▸</button></section>`;
+ }else{h=epHTML()}
+ app.innerHTML=h;app.dataset.v=G.scr==="ep"?G.ph:G.scr;const sg=app.querySelector(":scope>.stage");app.className=sg?"two":"";sg?.classList.add("kiri");app.querySelector(":scope>.top")?.classList.add("penuh");const ty=app.querySelector("[data-type]");if(ty)typeIn(ty);lens();ambience();if(G.mc&&(G.scr==="ep"||G.scr==="peta")){if(G.scr==="peta")G.resume=null;saveSoon()}}
+function lens(){const st=app.querySelector(".stage"),ln=st&&st.querySelector(".lens");if(!ln)return;const sv0=st.querySelector("svg"),sv=sv0.cloneNode(true);sv.removeAttribute("role");sv.querySelectorAll(".ring").forEach(x=>x.remove());sv.querySelectorAll(".spot").forEach(x=>{["data-spot","tabindex","role","aria-label","class"].forEach(k=>x.removeAttribute(k))});ln.appendChild(sv);
+ const Z=2.2,RAD=60;let hideT=null;st.style.touchAction="none";
+ const show=(ev,touch)=>{const r=st.getBoundingClientRect(),q=sv0.getBoundingClientRect(),x=ev.clientX,y=ev.clientY;let lx=x-r.left,ly=y-r.top;if(touch){if(ly-95>=RAD-10)ly-=95;else{lx+=lx<r.width/2?105:-105;ly=Math.min(Math.max(ly,RAD),r.height-RAD)}}
+  sv.style.width=q.width*Z+"px";sv.style.height=q.height*Z+"px";sv.style.left=(RAD-(x-q.left)*Z)+"px";sv.style.top=(RAD-(y-q.top)*Z)+"px";
+  ln.style.left=(lx-RAD)+"px";ln.style.top=(ly-RAD)+"px";ln.style.display="block";clearTimeout(hideT)};
+ st.addEventListener("pointerdown",ev=>{if(ev.pointerType!=="mouse")show(ev,true)});
+ st.addEventListener("pointermove",ev=>{if(ev.pointerType==="mouse"||ev.buttons||ev.pressure)show(ev,ev.pointerType!=="mouse")});
+ st.addEventListener("pointerup",ev=>{if(ev.pointerType!=="mouse"){clearTimeout(hideT);hideT=setTimeout(()=>ln.style.display="none",1200)}});
+ st.addEventListener("pointercancel",()=>{ln.style.display="none"});
+ st.addEventListener("pointerleave",ev=>{if(ev.pointerType==="mouse")ln.style.display="none"})}
+
+function epHTML(){const e=EP(),ph=G.ph;let h=G.ep?topHTML():"";
+ if(ph==="card")return h+stageHTML(e,`<div class="card"><i>${G.ep===SPN?"EPISODE SPESIAL":"EPISODE "+String(G.ep).padStart(2,"0")}</i><b>${e.t}</b><small class="meta">📍 ${e.loc||BGN[e.bg]} · ${G.ep===SPN?"Kasus terakhir":G.ep%5===0?"Kisah "+M().name:STORY[G.ep]?"Kasus Jam Pasir":G.ep<=9?"Tingkat: Mudah":G.ep<=22?"Tingkat: Sedang":"Tingkat: Sulit"}</small><div class="stamp">${G.ep===SPN?"RAHASIA":"BERKAS No. "+String(G.ep).padStart(2,"0")}</div></div>`)+`<div class="box" data-adv><p class="say nar">Ketuk untuk membuka berkas.</p><span class="nx">▸</span></div>`;
+ if(["pro","pre","intro","post"].includes(ph)){const[k,t]=lines()[G.li],[nm,cls,spr]=who2(k,e);
+  return (ph==="pro"?"":h)+stageHTML(ph==="pro"?{bg:"kantor",t:"Prolog",spots:[]}:e,"",spr,k==="mc")+`<div class="box" data-adv><span class="name ${cls}">${nm}</span><p class="say ${cls}" data-type>${T(t)}</p><span class="nx">ketuk ▸</span></div>`}
+ if(ph==="cari"){const all=G.found.length===e.spots.length;
+  return h+stageHTML(e)+`<div class="box">${G.msg?`<p class="say" data-type>${G.msg}</p>`:`<p class="say nar">Olah TKP. ${matchMedia("(pointer: coarse)").matches?"Tekan dan geser jari di gambar untuk memakai kaca pembesar":"Arahkan kaca pembesar"}, lalu ketuk tanda yang berdenyut.</p>`}<div class="bag">${e.spots.map((sp,i)=>G.found.includes(i)?`<span class="evb" title="${sp[0]}">🗂 ${sp[0]}</span>`:`<span class="evb no">?</span>`).join("")}</div><div class="row2"><span class="cnt">🔍 Bukti ${G.found.length}/${e.spots.length}</span><button class="btn gold" data-act="lanjutCari" ${all?"":"disabled"}>${e.talk?"Interogasi ▸":"Deduksi ▸"}</button></div></div>`}
+ if(ph==="interogasi"){const ks=Object.keys(e.talk),sel=G.sel,c=sel&&e.cast[sel],all=ks.every(k=>G.talk.includes(k));
+  return h+stageHTML(e,"",c?person(c[2]):"")+`<div class="box">${c?`<span class="name">${c[0]}</span><p class="say" data-type>${e.talk[sel][0]}</p><p class="obs">🔎 Catatanmu: ${e.talk[sel][1]}.</p>`:`<p class="say nar">Ruang interogasi. Panggil tersangka satu per satu dan dengarkan alibinya.</p>`}</div>
+   <div class="sus">${ks.map(k=>`<button class="susb ${k===sel?"on":""}" data-talk="${k}">${person(e.cast[k][2])}<b>${e.cast[k][0]}</b><small>${e.cast[k][1]}</small>${G.talk.includes(k)?"<i>✓</i>":""}</button>`).join("")}</div>
+   <div class="row2"><span class="cnt">🎙 Diinterogasi ${G.talk.length}/${ks.length}</span><button class="btn gold" data-act="tanya" ${all?"":"disabled"}>Deduksi ▸</button></div>`}
+ if(ph==="bukti"){const c=e.cast[e.opts[e.a]];
+  return h+`<p class="kick">Tersangka ditetapkan · ${c[0]}</p><div class="q">${e.evQ}</div><div class="opts">${e.spots.map((sp,i)=>{const x=G.eelim.includes(i);return `<button class="opt ev2 ${x?"x":""}" data-ev="${i}" ${x?"disabled":""}><span><b>🗂 ${sp[0]}</b><small>${sp[1]}</small></span></button>`}).join("")}</div>${G.fail?`<div class="fail">${G.fail}</div>`:""}`}
+ if(ph==="tanya"){const ans=G.ep===SPN?["0708","1412","2205","0311"].indexOf(M().code):e.a;
+  return h+`<p class="kick">Waktunya deduksi</p><div class="q">${e.q}</div><div class="opts">${e.opts.map((o,i)=>{const c=e.cast[o],x=G.elim.includes(i);
+   return `<button class="opt ${x?"x":""}" data-opt="${i}" ${x?"disabled":""}>${c?person(c[2]):""}<span><b>${c?c[0]:o}</b>${c?`<small>${c[1]}</small>`:""}</span></button>`}).join("")}</div>
+   ${G.fail?`<div class="fail">${G.fail}</div>`:""}
+   ${G.sk?"":`<button class="skill" data-act="skill">✦ Gunakan ${M().skill} (1×): singkirkan satu jawaban salah</button>`}
+   <details style="margin-top:12px"><summary class="muted">Lihat bukti dan keterangan</summary><ul class="clues">${e.spots.map(s=>`<li><b>${s[0]}:</b> ${T(s[1])}</li>`).join("")}${e.talk?Object.keys(e.talk).map(k=>`<li><b>${e.cast[k][0]}:</b> “${e.talk[k][0]}” <i>(${e.talk[k][1]})</i></li>`).join(""):""}</ul></details>`}
+ if(ph==="ded"){const ans=G.ep===SPN?null:e.opts[e.a],c=ans&&e.cast[ans];
+  return h+`<section class="ded"><div class="rays"></div><b>${G.ep===SPN?"Pintu terbuka!":"Semua petunjuk terhubung!"}</b>${c?`<div class="who">${person(c[2])}</div>`:G.ep%5===0&&e.cast&&e.cast.k?`<div class="who">${person(e.cast.k[2])}</div>`:person(M().look).replace("<svg",'<svg style="width:120px;margin-top:12px"')}
+   <div class="paper">${G.ep===SPN?`Hari kalian berjanji: ${M().tgl}. Kodenya ${M().code}.`:`<b>Jawaban: ${c?c[0]:ans}</b><br>${T(e.why)}`}</div>
+   <button class="btn red" data-act="${G.ep===SPN?"post":"selesai"}" style="margin-bottom:18px">${G.ep===SPN?"Naik ke atas ▸":"Tutup kasus ▸"}</button></section>`}
+ if(ph==="frag"){const i=G.ep-1;
+  return h+`<section class="frag"><p class="kick">Kasus selesai · ${stars(G.done[G.ep])}</p><h2 class="h">Jejak Elang</h2><p class="muted">Terselip di lokasi kasus, ada kartu kecil dengan tulisan tangan yang sangat kamu kenal.</p>
+   <div class="big">${W[i]}</div><div class="paper msg"><h3>PESAN ELANG · ${doneN()}/35</h3><div class="words">${W.map((w,j)=>G.done[j+1]?`<span class="${j===G.newW?"new":""}">${w}</span>`:`<span class="no">▢▢▢</span>`).join("")}</div></div>
+   <button class="btn red" data-act="${G.ep===35&&!G.done[SPN]?"unlock":"peta"}">${G.ep===35&&!G.done[SPN]?"Lanjut ▸":"Kembali ke peta kasus"}</button></section>`}
+ if(ph==="end"){const tot=Object.values(G.done).reduce((a,b)=>a+b,0);
+  return `<section class="end"><p class="kick">Episode Spesial · Selesai</p><h2 class="h" style="font-size:3rem">TAMAT</h2>
+   <div class="duo">${person(M().look)}${person(ELANG)}</div>
+   <div class="paper" style="text-align:left">Sehari kemudian, papan nama di pintu biro diperbarui: <b>Biro Detektif Senja — ${M().name} &amp; Elang</b>. Di meja, ada berkas baru yang menunggu. Kali ini, mereka mengerjakannya berdua.</div>
+   <p class="muted">Total bintang: ★ ${tot} / 108 · Tamat ${G.tamat}×</p><div style="display:flex;gap:10px;justify-content:center;flex-wrap:wrap"><button class="btn red" data-act="ulang">↻ Main lagi dari awal</button><button class="btn ghost" data-act="peta">Peta kasus</button></div></section>`}
+ return h}
+
+/* ===== efek suara (disintesis, tanpa file) ===== */
+const AU={ctx:null,on:true,rain:null,thT:null,lastPh:"",lastScr:"",tk:0};
+try{AU.on=localStorage.getItem("senjaSuara")!=="0"}catch(e){}
+function ac(){if(!AU.on)return null;try{if(!AU.ctx)AU.ctx=new(window.AudioContext||window.webkitAudioContext)();if(AU.ctx.state==="suspended")AU.ctx.resume()}catch(e){return null}return AU.ctx}
+function tone(f,d,type="sine",v=.1,w=0,f2){const c=ac();if(!c)return;const t=c.currentTime+w,o=c.createOscillator(),g=c.createGain();o.type=type;o.frequency.setValueAtTime(f,t);if(f2)o.frequency.exponentialRampToValueAtTime(f2,t+d);
+ g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(v,t+.01);g.gain.exponentialRampToValueAtTime(.0001,t+d);o.connect(g).connect(c.destination);o.start(t);o.stop(t+d+.05)}
+let NB=null;function nbuf(c){if(!NB){NB=c.createBuffer(1,c.sampleRate*2,c.sampleRate);const a=NB.getChannelData(0);for(let i=0;i<a.length;i++)a[i]=Math.random()*2-1}return NB}
+function noise(d,v=.1,ff=1000,ft="lowpass",w=0,atk=.005){const c=ac();if(!c)return;const t=c.currentTime+w,s=c.createBufferSource(),f=c.createBiquadFilter(),g=c.createGain();s.buffer=nbuf(c);s.loop=true;f.type=ft;f.frequency.value=ff;
+ g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(v,t+atk);g.gain.exponentialRampToValueAtTime(.0001,t+d);s.connect(f).connect(g).connect(c.destination);s.start(t,Math.random());s.stop(t+d+.05)}
+const SFX={
+ click:()=>tone(1200,.05,"square",.03),
+ type:()=>noise(.025,.035,3500,"highpass"),
+ clue:()=>{tone(880,.18,"sine",.09);tone(1320,.3,"sine",.08,.09);tone(1760,.35,"triangle",.04,.18)},
+ wrong:()=>{tone(180,.4,"sawtooth",.08,0,80);noise(.25,.06,600)},
+ stamp:()=>{noise(.18,.25,260);tone(80,.25,"sine",.18,0,45)},
+ talk:()=>{tone(420,.06,"square",.03);tone(340,.08,"square",.03,.07)},
+ ded:()=>{noise(.5,.35,180);tone(65,1.2,"sine",.3,0,32);tone(220,.6,"triangle",.07,.25,880);[523,659,784,1047].forEach((f,i)=>tone(f,1.3,"sawtooth",.025,.75+i*.02));tone(1568,.9,"sine",.05,.8)},
+ frag:()=>[523,659,784,1047].forEach((f,i)=>tone(f,.5,"sine",.07,i*.12)),
+ unlock:()=>{[392,523,659,784,1047,1319].forEach((f,i)=>tone(f,.9,"triangle",.06,i*.14));noise(2,.03,6000,"highpass",.2,.6)},
+ end:()=>[[523,0],[659,.3],[784,.6],[1047,.9],[988,1.3],[784,1.6],[880,1.9],[1047,2.4]].forEach(([f,w])=>tone(f,.8,"triangle",.07,w)),
+ thunder:()=>{noise(3.2,.32,140,"lowpass",0,.08);noise(1.2,.12,900,"lowpass",.05,.02)}
+};
+function sfx(k){if(AU.on)try{SFX[k]()}catch(e){}}
+function rainOn(){const c=ac();if(!c||AU.rain)return;const s=c.createBufferSource(),f=c.createBiquadFilter(),g=c.createGain();s.buffer=nbuf(c);s.loop=true;f.type="bandpass";f.frequency.value=1800;f.Q.value=.6;
+ g.gain.setValueAtTime(0,c.currentTime);g.gain.linearRampToValueAtTime(.05,c.currentTime+1.5);s.connect(f).connect(g).connect(c.destination);s.start();AU.rain={s,g}}
+function rainOff(){if(!AU.rain||!AU.ctx)return;const{s,g}=AU.rain,t=AU.ctx.currentTime;g.gain.cancelScheduledValues(t);g.gain.setValueAtTime(g.gain.value,t);g.gain.linearRampToValueAtTime(0,t+.8);s.stop(t+.9);AU.rain=null}
+function ambience(){clearTimeout(AU.thT);clearInterval(AU.thI);
+ if(AU.on&&app.querySelector(".rain")){rainOn();if(app.querySelector(".bolt")&&!matchMedia("(prefers-reduced-motion: reduce)").matches){AU.thT=setTimeout(()=>{sfx("thunder");AU.thI=setInterval(()=>sfx("thunder"),11000)},9800)}}else rainOff();
+ const ph=G.scr==="ep"?G.ph:"",scr=G.scr;
+ if(scr==="ep"&&ph!==AU.lastPh){({card:"stamp",ded:"ded",frag:"frag",end:"end"})[ph]&&sfx(({card:"stamp",ded:"ded",frag:"frag",end:"end"})[ph])}
+ if(scr==="unlock"&&AU.lastScr!=="unlock")sfx("unlock");
+ AU.lastPh=ph;AU.lastScr=scr;
+ const b=document.getElementById("snd");if(b){b.textContent=AU.on?"🔊":"🔇";b.setAttribute("aria-label",AU.on?"Matikan suara":"Nyalakan suara")}}
+function toggleSnd(){AU.on=!AU.on;try{localStorage.setItem("senjaSuara",AU.on?"1":"0")}catch(e){}if(!AU.on){rainOff();clearTimeout(AU.thT);clearInterval(AU.thI)}else{ac();sfx("click")}AU.lastPh="";ambience();toast(AU.on?"🔊 Suara menyala":"🔇 Suara mati")}
+
+/* efek ketik */
+let typing=null,tyEl=null,tyFull="";
+function typeIn(el){if(matchMedia("(prefers-reduced-motion: reduce)").matches)return;tyEl=el;tyFull=el.textContent;el.textContent="";let i=0;clearInterval(typing);
+ typing=setInterval(()=>{i+=2;el.textContent=tyFull.slice(0,i);if(++AU.tk%3===0)sfx("type");if(i>=tyFull.length)finishType()},16)}
+function finishType(){clearInterval(typing);typing=null;if(tyEl)tyEl.textContent=tyFull}
+
+/* aksi */
+function keep(){const y=scrollY;render();scrollTo(0,y)}
+function confirmMC(k){const v=MCS[k];popEl.innerHTML=`<div class="overlay"><div class="dialog" role="dialog" aria-label="Konfirmasi">${person(v.look)}<h2 class="h" style="margin-top:6px">${v.full}</h2><p class="muted" style="margin:0">${v.role} · ✦ ${v.skill}</p>
+ <div class="warn">⚠ Pilihan ini permanen. Karakter baru bisa diganti setelah kamu menamatkan game atau menekan Mulai baru di layar awal.</div><div class="row"><button class="btn ghost" data-pop="batal">Batal</button><button class="btn red" data-pop="${k}">Ya, aku ${v.name}</button></div></div></div>`;popEl.querySelector("[data-pop]").focus()}
+function confirmUlang(){const v=M();popEl.innerHTML=`<div class="overlay"><div class="dialog" role="dialog" aria-label="Mulai baru">${person(v.look)}<h2 class="h" style="margin-top:6px">Mulai baru dari awal?</h2><p class="muted" style="margin:0">Semua episode dan bintang diulang dari Episode 1, dan kamu boleh memilih detektif baru. Tiap detektif punya jalur cerita, musuh, dan ending sendiri.</p><div class="row"><button class="btn ghost" data-pop="batal">Batal</button><button class="btn red" data-pop="ulang">Ya, ulang</button></div></div></div>`;popEl.querySelector("[data-pop]").focus()}
+popEl.addEventListener("click",e=>{const b=e.target.closest("[data-pop]");if(!b)return;const k=b.dataset.pop;popEl.innerHTML="";
+ if(k==="tutup")return;
+ if(k==="ulang"){G.done={};G.mc=null;G.resume=null;save();go("pilih");return}if(k==="batal"||G.mc)return;G.mc=k;G.done={};save();Object.assign(G,{scr:"ep",ep:0,ph:"pro",li:0});render()});
+app.addEventListener("click",e=>{if(e.target.closest("button"))sfx("click");const t=e.target.closest("[data-act],[data-mc],[data-ep],[data-spot],[data-opt],[data-adv],[data-talk],[data-ev]");if(!t||t.disabled)return;const d=t.dataset;
+ if(d.mc)return confirmMC(d.mc);
+ if(d.ep)return startEp(+d.ep);
+ if(d.spot!==undefined){const i=+d.spot,s=EP().spots[i];if(!G.found.includes(i)){G.found.push(i);toast("🔍 Petunjuk baru!");sfx("clue")}G.msg=T(s[1]);return keep()}
+ if(d.opt!==undefined)return answer(+d.opt);
+ if(d.talk){sfx("talk");G.sel=d.talk;if(!G.talk.includes(d.talk))G.talk.push(d.talk);return keep()}
+ if(d.ev!==undefined)return answerEv(+d.ev);
+ if("adv" in d)return next();
+ const a=d.act;
+ if(a==="start"){if(G.mc&&G.resume&&(G.resume.ep===0&&G.resume.ph==="pro"||G.resume.ep&&epData(G.resume.ep))){Object.assign(G,{scr:"ep",msg:"",fail:""},JSON.parse(JSON.stringify(G.resume)));G.talk=G.talk||[];G.eelim=G.eelim||[];G.elim=G.elim||[];G.found=G.found||[];render();scrollTo(0,0);toast("▶ Melanjutkan dari terakhir kali");return}return go(G.mc?"peta":"pilih")}
+ if(a==="peta")return go("peta");
+ if(a==="tanya")return phase("tanya");
+ if(a==="lanjutCari")return phase(EP().talk?"interogasi":"tanya");
+ if(a==="buku")return buku();
+ if(a==="skill")return skill();
+ if(a==="selesai")return finishEp();
+ if(a==="post")return phase("post");
+ if(a==="unlock")return go("unlock");
+ if(a==="ulang")return confirmUlang();
+});
+addEventListener("keydown",e=>{const s=e.target.closest&&e.target.closest(".spot");if(s&&(e.key==="Enter"||e.key===" ")){e.preventDefault();s.dispatchEvent(new MouseEvent("click",{bubbles:true}));return}
+ if((e.key===" "||e.key==="Enter")&&e.target.tagName!=="BUTTON"&&app.querySelector("[data-adv]")){e.preventDefault();next()}
+ if(e.key==="Escape"&&popEl.innerHTML)popEl.innerHTML=""});
+document.getElementById("rumah").onclick=()=>{sfx("click");clearInterval(typing);popEl.innerHTML="";save();go("judul")};
+function answerIdx(){return G.ep===SPN?["0708","1412","2205","0311"].indexOf(M().code):EP().a}
+function hit(){sfx("wrong");setTimeout(()=>{const o=app.querySelector(".opts");if(o)o.classList.add("shake");const h=document.getElementById("hit");h.classList.remove("go");void h.offsetWidth;h.classList.add("go")},0)}
+function answerEv(i){if(i===EP().evA){phase("ded");return}hit();G.wrong++;G.eelim.push(i);G.fail="Bukti itu tidak mematahkan alibinya. Bukti mana yang membuktikan ia berbohong soal keberadaannya?";keep()}
+function buku(){const e=EP();popEl.innerHTML=`<div class="overlay" data-close><div class="dialog note" role="dialog" aria-label="Catatan detektif"><h2 class="h">📓 Catatan Detektif</h2><p class="muted" style="margin:0 0 8px">${e.t} · 📍 ${e.loc||BGN[e.bg]}</p>
+ <h4>Bukti</h4>${G.found.length?`<ul>${G.found.map(i=>`<li><b>${e.spots[i][0]}:</b> ${T(e.spots[i][1])}</li>`).join("")}</ul>`:"<p>Belum ada bukti.</p>"}
+ ${e.talk?`<h4>Keterangan tersangka</h4>${G.talk.length?`<ul>${G.talk.map(k=>`<li><b>${e.cast[k][0]}</b> (${e.cast[k][1]}): “${e.talk[k][0]}” <i>${e.talk[k][1]}.</i></li>`).join("")}</ul>`:"<p>Belum ada yang diinterogasi.</p>"}`:""}
+ <button class="btn ghost" data-pop="tutup">Tutup</button></div></div>`}
+function answer(i){if(i===answerIdx()){if(G.ph==="tanya"&&EP().evQ&&G.ep!==SPN){G.fail="";phase("bukti");return}G.ph="ded";render();scrollTo(0,0);return}
+ hit();G.wrong++;G.elim.push(i);G.fail=G.ep===SPN?"Gemboknya tidak bergerak. Ingat lagi kilas baliknya: hari apa kalian berjanji?":["Tersangka membantah, dan alibinya masuk akal. Periksa lagi petunjuknya.","Itu belum cocok dengan semua petunjuk. Coba pikirkan lagi.","Deduksimu meleset. Petunjuk mana yang belum kamu pakai?"][G.wrong%3];keep()}
+function skill(){G.sk=true;const a=answerIdx(),c=EP().opts.map((_,i)=>i).filter(i=>i!==a&&!G.elim.includes(i));if(c.length>1)G.elim.push(c[0]);toast(`✦ ${M().skill} aktif!`);keep()}
+
+/* simpan saat halaman dimuat ulang */
+const hot=window.claude?.hot;
+hot?.snapshot?.(()=>({scr:G.scr,ep:G.ep,ph:G.ph,li:G.li,found:G.found,wrong:G.wrong,elim:G.elim,sk:G.sk,talk:G.talk||[],sel:G.sel||null,eelim:G.eelim||[]}));
+function boot(d){if(G.mc&&d&&d.scr&&d.scr!=="pilih"){Object.assign(G,d,{msg:"",fail:""});if(G.scr==="ep"&&G.ep>0&&!(G.mc&&epData(G.ep)))G.scr="peta"}render()}
+hot?.ready?hot.ready(boot):boot(hot?.data??{});
+</script>
+<style>#kembali{align-items:center;gap:4px;width:max-content;min-height:44px;padding:6px 14px 6px 8px;border-radius:12px;background:#ffcb2e;color:#2a1240;font:800 15px/1.2 Nunito,system-ui,sans-serif;text-decoration:none}#kembali:focus-visible{outline:4px solid #1673ff;outline-offset:2px}#kembali{display:none;position:absolute;z-index:40;top:max(8px,env(safe-area-inset-top));left:max(8px,env(safe-area-inset-left))}body:has(#app[data-v=judul]) #kembali{display:flex}</style><a id="kembali" href="../"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M14.5 5 7.5 12l7 7" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>Semua game</a>
+</body>
+</html>

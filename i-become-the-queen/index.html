@@ -1,0 +1,505 @@
+<!DOCTYPE html>
+<html lang="id"><head><meta charset="utf-8"><title>I Become the Queen</title>
+<meta name="claude:search" content="Game cerita interaktif berbahasa Indonesia. Pemain memulai sebagai gadis 7 tahun, memilih satu dari enam karier, memainkan tiga mini game dan tiga quest strategi (membagi pekerja, menyelidiki masalah, menebak langkah saingan), lalu meyakinkan dewan takhta untuk menjadi ratu. Bergaya ilustrasi istana merah delima dan senja tropis. Tersedia level Mudah, Sedang, dan Sulit. Life simulator, princess maker, queen career game.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link href="https://fonts.googleapis.com/css2?family=Nunito+Sans:wght@400;700;800&family=Yeseva+One&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--ruby:#8e1238;--deep:#5a0a26;--gold:#ffb400;--ink:#35101d;--paper:#fff}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:var(--ruby);color:var(--ink);font:16px/1.5 'Nunito Sans',system-ui,sans-serif;display:grid;grid-template:minmax(0,38%) auto minmax(0,1fr)/minmax(0,1fr);overflow:hidden}
+#home{grid-area:1/1/2/2;justify-self:center;align-self:start;z-index:2;margin-top:8px;min-height:44px;padding:6px 12px 6px 10px;display:flex;align-items:center;gap:5px;background:var(--deep);color:#fff;font-size:15px;font-weight:700}#home:hover{background:#7c1636}#home[hidden]{display:none}
+#scene{grid-area:1/1/2/2;position:relative;overflow:hidden;background:#ffd9bd}#scene svg{display:block;width:100%;height:100%}
+#hud{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px;padding:10px 16px;background:var(--deep);color:#fff;font-size:13px;line-height:1.2}
+#hud[hidden]{display:none}#hud[hidden]+#panel{grid-row:2/4}
+#hud div{display:grid;grid-template-columns:1fr auto;gap:4px;align-items:end}#hud strong{font-size:16px}#hud i{grid-column:1/-1;height:6px;border-radius:3px;background:#ffffff30;overflow:hidden}#hud u{display:block;height:100%;background:#ff9d8a}#hud .ok u{background:var(--gold)}#hud .ok strong{color:var(--gold)}
+#panel{overflow-y:auto;padding:20px max(16px,4vw) 28px;background:var(--paper)}
+h1,h2,h3{font-family:'Yeseva One',Georgia,serif;font-weight:400;line-height:1.08;margin:0 0 10px;color:var(--ruby);outline:0;text-wrap:balance}
+h1{font-size:clamp(36px,6vw,52px)}h2{font-size:clamp(26px,4vw,34px)}h3{font-size:20px;margin-top:24px}
+p{margin:0 0 14px;max-width:62ch}.age{font-weight:700;color:#8a4a58;margin-bottom:4px;font-size:15px}
+button{font:inherit;color:inherit;cursor:pointer;min-height:48px;border-radius:12px;border:0;text-align:left}
+button:focus-visible,a:focus-visible{outline:3px solid #0f7f86;outline-offset:2px}
+.main{background:var(--gold);font-weight:800;padding:10px 24px;box-shadow:0 4px 0 #c98500}.main:active{transform:translateY(3px);box-shadow:0 1px 0 #c98500}.alt{background:#ffe3d6;font-weight:700;padding:10px 20px}
+.levels{border:0;margin:0 0 14px;padding:0}.levels legend{font-weight:800;padding:0;margin-bottom:6px}.levels button{background:#ffe3d6;font-weight:700;padding:8px 18px;margin:0 8px 0 0}.levels [aria-pressed=true]{background:var(--ruby);color:#fff}.levels p{margin:8px 0 0}
+.row p{flex-basis:100%;margin:0}
+.row{display:flex;flex-wrap:wrap;gap:12px}
+.opts{display:grid;gap:10px}.opts button{background:#ffe9df;padding:12px 16px}.opts button:hover{background:#ffd9c9}.opts strong{display:block;font-size:18px}.opts em{display:flex;flex-wrap:wrap;gap:4px 14px;font-style:normal;font-size:14px;margin-top:4px;color:#8e1238;font-weight:700}
+.opts .job{background:color-mix(in srgb,var(--c) 14%,#fff)}.job strong{color:var(--c)}.opts button:disabled{opacity:.6;cursor:not-allowed}
+.gain{display:flex;gap:16px;color:#0b666c;font-size:18px}.gain .minus{color:#b3261e}.said{font-weight:800}
+.ladder{list-style:none;display:flex;gap:4px;margin:0 0 16px;padding:0;font-size:13px;line-height:1.2}.ladder li{flex:1;padding-top:12px;border-top:6px solid #f3cfc4;color:#8a4a58;overflow-wrap:break-word}.ladder .past{border-color:var(--ruby)}.ladder .now{border-color:var(--gold);color:var(--ink);font-weight:800}
+.small{font-size:20px;margin-top:26px}.small span{font:14px 'Nunito Sans',sans-serif;color:#8a4a58;margin-left:8px}
+.paths{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px 16px}.paths li{display:grid;grid-template-columns:18px 1fr;column-gap:10px;align-items:center;line-height:1.25}.paths i{width:18px;height:18px;border-radius:50%;opacity:.35}.paths .won i{opacity:1;box-shadow:0 0 0 3px var(--gold)}.paths span{grid-column:2;font-size:14px;color:#8a4a58}
+.seats{list-style:none;margin:0;padding:0}.seats li{display:grid;grid-template-columns:1fr 1fr auto;gap:10px;padding:8px 12px;border-radius:8px}.seats li:nth-child(odd){background:#fff1ea}.seats strong{color:#8a4a58}.seats .yes strong{color:#0b666c}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;max-width:440px}.grid button{background:#ffe3d6;text-align:center;font-size:22px;font-weight:800;padding:10px}.grid button:hover:enabled{background:#ffd0bd}.icons button{height:92px}.icons .lit{background:var(--gold)!important}.icons .bad{background:#e0402f!important}.q{font-size:20px;font-weight:700}
+.bar{position:relative;height:44px;border-radius:12px;background:var(--deep);overflow:hidden;margin:0 0 18px;max-width:560px}.bar i{position:absolute;inset-block:0;background:var(--gold)}.bar u{position:absolute;inset-block:0;width:6px;margin-left:-3px;background:#fff}
+.spots button{position:absolute;width:104px;min-height:88px;padding:4px 6px 7px;background:#fff;text-align:center;font-size:14px;line-height:1.15;box-shadow:0 4px 0 #5a0a2655;display:grid;justify-items:center;align-content:start}#scene .spots svg{width:46px;height:46px}.spots span{font-size:13px;color:#8a4a58}
+.spots button:nth-child(1){left:3%;top:8%}.spots button:nth-child(2){right:3%;top:8%}.spots button:nth-child(3){left:3%;bottom:7%}.spots button:nth-child(4){right:3%;bottom:7%}.spots button:hover:enabled{background:#fff1ea}.spots button:disabled{cursor:default}.spots .full{background:#ffdf94}
+.signs{list-style:none;margin:0 0 14px;padding:0;display:grid;gap:8px}.signs li{background:#e3f2f2;border-radius:10px;padding:10px 14px}.signs b{display:block;color:#0b666c}
+.moves{display:grid;gap:10px}.moves button{display:grid;grid-template-columns:48px 1fr;gap:12px;align-items:center;background:#ffe9df;padding:8px 14px}.moves button:hover{background:#ffd9c9}.moves svg{width:48px;height:48px}.moves strong{display:block;font-size:18px}
+table{border-collapse:collapse;width:100%;max-width:560px;margin:0 0 16px;font-size:15px}th,td{text-align:left;padding:5px 8px 5px 0;border-bottom:1px solid #f3cfc4}th{color:#8a4a58}.Menang{color:#0b666c;font-weight:800}.Kalah{color:#b3261e}
+.src{font-size:13px;overflow-wrap:anywhere;color:#6d3a48}.src a{color:#0b666c}.log{padding-left:20px;margin:0}
+.hero{animation:b 3.2s ease-in-out infinite}@keyframes b{50%{transform:translateY(-4px)}}
+@media(prefers-reduced-motion:reduce){.hero{animation:none}}
+/* Portrait sempit: label nilai memakai lebar isinya */
+@media(max-width:480px) and (orientation:portrait){#hud{grid-template-columns:repeat(5,auto);justify-content:space-between;gap:8px;padding:9px 12px}#hud span{grid-column:1/-1;white-space:nowrap;letter-spacing:-.03em}#hud strong{grid-row:2}#hud i{grid-row:3}#panel{padding-top:16px}}
+@media(max-width:310px){body{grid-template-rows:minmax(0,33%) auto minmax(0,1fr)}#hud{grid-template-columns:repeat(3,auto)}.ladder{flex-wrap:wrap}.ladder li{flex:1 0 40%}.paths{grid-template-columns:minmax(0,1fr)}.moves button{grid-template-columns:36px 1fr}.moves svg{width:36px;height:36px}}
+/* Landscape: gambar di kiri, cerita di kanan */
+@media(orientation:landscape) and (min-width:480px){body{grid-template:minmax(0,1fr) auto/minmax(0,1.1fr) minmax(0,1fr)}#scene{grid-area:1/1/2/2}#hud{grid-area:2/1/3/2;padding:14px 20px}#panel,#hud[hidden]+#panel{grid-area:1/2/3/3;padding:clamp(16px,4vh,40px) clamp(16px,3vw,40px) 40px}}
+@media(orientation:landscape) and (min-width:480px) and (max-width:1100px){#hud{grid-area:2/1/3/3;gap:16px;padding:7px 16px}#panel{grid-area:1/2/2/3}body{grid-template-columns:minmax(0,.85fr) minmax(0,1fr)}}
+/* Landscape pendek (ponsel): semuanya lebih rapat */
+@media(orientation:landscape) and (max-height:500px){body{font-size:15px;line-height:1.4}h1{font-size:32px}h2{font-size:23px;margin-bottom:6px}h3{font-size:18px;margin-top:14px}p{margin-bottom:10px}.small{margin-top:16px}#panel,#hud[hidden]+#panel{padding:12px 16px 20px}#hud strong{font-size:14px}.ladder{margin-bottom:8px}.ladder li{padding-top:6px;border-top-width:5px}.opts,.moves{gap:8px}.opts button{padding:8px 14px}.opts strong,.moves strong{font-size:16px}.grid{gap:8px;max-width:none}.icons{grid-template-columns:repeat(4,minmax(0,1fr))}.icons button{height:76px;padding:4px}.icons svg{width:100%;max-width:52px;height:52px}}
+/* Benda di dalam gambar mengecil saat ruangnya sempit */
+@media(max-height:760px),(max-width:340px){.spots button{min-height:0;width:98px}#scene .spots svg{width:34px;height:34px}.spots button:nth-child(-n+2){top:4%}.spots button:nth-child(n+3){bottom:4%}}
+@media(max-width:340px),(orientation:landscape) and (max-width:600px){.spots button{width:84px;font-size:13px;padding:3px 3px 5px}.spots button:nth-child(odd){left:2%}.spots button:nth-child(even){right:2%}#scene .spots svg{width:28px;height:28px}}
+@media(orientation:landscape) and (max-width:600px){#hud{grid-template-columns:repeat(5,auto);gap:10px;padding:7px 12px}#hud span{letter-spacing:-.03em}}
+@media(max-width:310px),(orientation:landscape) and (max-width:600px){table{font-size:13px}th,td{padding-right:4px;letter-spacing:-.02em}.seats li{grid-template-columns:1fr auto;gap:0 8px}.seats span{grid-row:2}.seats strong{grid-row:1/3;grid-column:2;align-self:center}}
+@media(max-height:700px) and (orientation:portrait){#panel{padding-top:12px}#panel h2{font-size:24px;margin-bottom:6px}.q{font-size:18px;margin-bottom:10px}.grid{gap:8px}.icons button{height:72px;padding:4px}.icons svg{height:52px}}
+@media(orientation:landscape) and (max-width:600px){#home{padding:6px 12px}#home span{display:none}}
+@media(orientation:landscape) and (max-width:520px){.spots button{width:76px}#home{padding:6px 12px}.ladder{flex-wrap:wrap}.ladder li{flex:1 0 40%}}
+/* Tablet dan monitor besar */
+@media(min-width:700px) and (min-height:900px){#panel,#hud{zoom:1.15}.spots button{zoom:1.2}}
+@media(min-width:1800px) and (min-height:950px){#panel,#hud{zoom:1.3}.spots button{zoom:1.4}}
+@media(min-width:2400px) and (min-height:1200px){#panel,#hud{zoom:1.7}.spots button{zoom:1.8}}
+</style></head><body><button id="home" type="button" aria-label="Kembali ke layar awal" hidden><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M3 11.5 12 4l9 7.5M6 10v10h12V10" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/></svg><span>Awal</span></button><div id="scene"></div><div id="hud" aria-label="Nilai pemain" hidden></div><main id="panel"></main>
+<script>
+{
+// Semua isi cerita ada di sini: ubah teks, nilai, atau jalur tanpa menyentuh mesin game.
+// Efek pilihan ditulis {i,d,b,r,h}: ilmu, diplomasi, keberanian, rakyat, harta.
+const STATS={i:'Ilmu',d:'Diplomasi',b:'Keberanian',r:'Hati rakyat',h:'Harta'};
+// Tingkat kesulitan. need: nilai minimal untuk satu suara dewan. hint: 2 = efek pilihan terlihat, 1 = hanya nama nilainya, 0 = tersembunyi.
+// time: detik soal hitung. len/speed: panjang awal dan tempo sandi. wide/slow: lebar bidang emas dan kelambatan penanda.
+// crew: pekerja per musim. free: petunjuk gratis. habits: jumlah kebiasaan Ardana yang mungkin.
+const LEVELS=[
+ {n:'Mudah',t:'Efek pilihan terlihat, petunjuk gratis.',need:8,hint:2,time:90,len:2,speed:560,wide:1.5,slow:1.5,crew:6,free:3,habits:1},
+ {n:'Sedang',t:'Efek pilihan terlihat sebagian.',need:9,hint:1,time:60,len:3,speed:460,wide:1.2,slow:1.2,crew:5,free:2,habits:2},
+ {n:'Sulit',t:'Tanpa bantuan, waktu sempit.',need:10,hint:0,time:45,len:3,speed:380,wide:1,slow:1,crew:4,free:1,habits:3}];
+
+const ORIGINS=[
+ {id:'istana',n:'Putri istana',t:'Anak kedua raja. Berpendidikan, tetapi jarang keluar gerbang.',e:{i:1,d:1}},
+ {id:'kota',n:'Anak pedagang',t:'Besar di pelabuhan, pandai berhitung dan menawar.',e:{h:2}},
+ {id:'desa',n:'Anak desa',t:'Terbiasa kerja keras dan dikenal semua tetangga.',e:{r:1,b:1}}
+];
+
+const CHILD=[
+ {age:7,bg:'pasar',h:'Roti yang hilang',t:'Di pasar pagi, seorang anak lapar tertangkap mengambil roti. Pedagangnya marah dan orang-orang mulai berkerumun. Kamu berdiri paling depan.',o:[
+  {t:'Bayar rotinya dengan uang jajanmu',e:{r:3,h:-1},x:'Uang jajanmu habis, tetapi satu pasar mengingat namamu.'},
+  {t:'Ajak keduanya bicara sampai sepakat',e:{d:3},x:'Anak itu membantu menyapu kios sebagai ganti roti. Pedagang tersenyum lagi.'},
+  {t:'Berdiri di depan anak itu dan minta kerumunan mundur',e:{b:3},x:'Suaramu gemetar, tetapi kerumunan benar-benar mundur.'}]},
+ {age:12,bg:'pustaka',h:'Satu sore yang bebas',t:'Guru memberimu satu sore bebas setiap pekan selama setahun. Kamu hanya bisa memilih satu kegiatan.',o:[
+  {t:'Membaca naskah hukum dan sejarah',e:{i:3},x:'Kamu hafal alasan tiga kerajaan tetangga runtuh.'},
+  {t:'Belajar berkuda dan memanah',e:{b:3},x:'Kamu jatuh sebelas kali dan naik lagi dua belas kali.'},
+  {t:'Menjual kain buatan sendiri',e:{h:2,d:1},x:'Kamu belajar bahwa harga yang baik dimulai dari mendengar pembeli.'}]},
+ {age:16,bg:'desa',h:'Banjir di hilir',t:'Sungai meluap dan tiga desa terendam. Pejabat setempat masih menunggu perintah dari ibu kota.',o:[
+  {t:'Pimpin perahu penyelamat malam ini juga',e:{b:2,r:1},x:'Fajar datang, dan semua warga di atap sudah turun dengan selamat.'},
+  {t:'Hitung persediaan dan atur dapur umum',e:{i:1,r:2},x:'Tidak ada yang makan dua kali sebelum semua makan sekali.'},
+  {t:'Yakinkan para saudagar untuk menyumbang',e:{d:2,h:1},x:'Kamu pulang membawa dua belas gerobak beras dan daftar nama yang berutang budi.'}]}
+];
+
+const CAREERS=[
+ {id:'pewaris',n:'Putri mahkota',k:'i',col:'#c21d4e',only:'istana',goal:'Ratu berdaulat',
+  t:'Mewarisi takhta lewat garis keturunan. Hukum lama mendahulukan adik laki-lakimu.',
+  rungs:['Putri','Pewaris sah','Putri mahkota','Ratu berdaulat'],
+  s:[{bg:'pustaka',h:'Hukum lama',t:'Undang-undang takhta menyebut anak laki-laki didahulukan. Adikmu berusia enam tahun dan lebih suka layang-layang.',o:[
+     {t:'Ajukan perubahan undang-undang ke dewan',e:{i:2,d:1},x:'Setelah tiga sidang, urutan lahir menang atas jenis kelamin.'},
+     {t:'Minta rakyat menandatangani petisi',e:{r:3},x:'Gulungan petisinya lebih panjang dari balairung.'}]},
+    {bg:'istana',h:'Raja jatuh sakit',t:'Ayahmu memintamu memimpin rapat mingguan. Para menteri menguji kamu dengan laporan yang sengaja dibuat rumit.',o:[
+     {t:'Bongkar angka yang janggal di depan semua orang',e:{i:2,b:1},x:'Seorang menteri mendadak ingin pensiun.'},
+     {t:'Panggil mereka satu per satu, secara pribadi',e:{d:3},x:'Kamu pulang dengan laporan yang benar dan empat sekutu baru.'}]},
+    {bg:'pelabuhan',h:'Kunjungan pertama',t:'Kerajaan tetangga mengundangmu, bukan ayahmu. Semua mata melihat apa yang kamu bawa.',o:[
+     {t:'Bawa perjanjian dagang yang adil',e:{h:2,d:1},x:'Bea masuk turun, dan kapal pertama tiba sebelum musim hujan.'},
+     {t:'Bawa rombongan perajin dan petani',e:{r:3},x:'Tenun dari desamu menjadi rebutan di istana mereka.'}]}],
+  fact:'Aturan yang mendahulukan pewaris laki-laki memang pernah diubah. Di Britania Raya, undang-undang tahun 2013 menetapkan bahwa gender tidak lagi menentukan urutan takhta bagi orang yang lahir setelah 28 Oktober 2011.',
+  src:['UK Parliament','2013','Succession to the Crown Act 2013, section 1','https://www.legislation.gov.uk/ukpga/2013/20/section/1/enacted']},
+ {id:'jurutulis',n:'Juru tulis istana',k:'i',col:'#0f7f86',goal:'Maharani',
+  t:'Masuk istana dari bawah, lalu naik karena kamu paling paham isi semua dokumen.',
+  rungs:['Pelayan cuci','Juru tulis','Wali takhta','Maharani'],
+  s:[{bg:'istana',h:'Surat di keranjang cucian',t:'Kamu menemukan surat rahasia di saku jubah menteri. Isinya rencana menaikkan pajak beras diam-diam.',o:[
+     {t:'Laporkan lengkap dengan hitungan dampaknya',e:{i:3},x:'Raja bertanya siapa penulis laporan itu. Besoknya kamu pindah ke ruang arsip.'},
+     {t:'Kembalikan surat itu dan minta pajaknya dibatalkan',e:{d:2,b:1},x:'Menteri itu pucat, pajak batal, dan kamu mendapat jabatan baru.'}]},
+    {bg:'pustaka',h:'Ujian terbuka',t:'Jabatan istana selama ini hanya untuk keluarga bangsawan. Kamu diminta menyusun cara baru memilih pegawai.',o:[
+     {t:'Buka ujian tertulis untuk semua orang',e:{i:1,r:2},x:'Anak tukang perahu meraih nilai tertinggi.'},
+     {t:'Campur ujian dengan rekomendasi bangsawan',e:{d:2,h:1},x:'Tidak ada yang sepenuhnya puas, jadi tidak ada yang melawan.'}]},
+    {bg:'istana',h:'Raja masih terlalu muda',t:'Raja wafat dan putranya baru sembilan tahun. Kamu ditunjuk sebagai wali takhta.',o:[
+     {t:'Umumkan semua keputusan secara terbuka',e:{r:2,i:1},x:'Papan pengumuman di alun-alun menjadi tempat paling ramai.'},
+     {t:'Hadapi panglima yang ingin mengambil alih',e:{b:3},x:'Dia datang dengan pedang dan pulang dengan surat mutasi.'}]}],
+  fact:'Wu Zetian masuk istana Dinasti Tang pada usia 14 tahun sebagai selir, dipindahkan dari bagian cucian ke tugas sekretaris, lalu menjadi permaisuri. Ia menyatakan diri sebagai kaisar pada tahun 690.',
+  src:['Mark, E.','2016','Wu Zetian, World History Encyclopedia','https://worldhistory.org/Wu_Zetian']},
+ {id:'diplomat',n:'Diplomat',k:'d',col:'#d9541e',goal:'Ratu perunding',
+  t:'Menjaga kerajaan kecil tetap merdeka di antara kekuatan besar, dengan kata-kata lebih dulu.',
+  rungs:['Penerjemah','Utusan','Kepala perundingan','Ratu perunding'],
+  s:[{bg:'pelabuhan',h:'Kalimat yang diselipkan',t:'Dalam perjanjian berbahasa asing, kamu melihat satu kalimat yang tidak dibacakan: pelabuhan diserahkan selama 99 tahun.',o:[
+     {t:'Hentikan penandatanganan saat itu juga',e:{b:3},x:'Pena sudah menyentuh kertas ketika kamu berdiri.'},
+     {t:'Terjemahkan dengan tenang, lalu usulkan kalimat baru',e:{d:2,i:1},x:'Pihak asing pura-pura terkejut dan menerima usulmu.'}]},
+    {bg:'istana',h:'Tidak ada kursi untukmu',t:'Gubernur asing duduk di kursi megah dan hanya menyediakan tikar untukmu.',o:[
+     {t:'Tetap berdiri dan bicara setara',e:{b:2,d:1},x:'Lima menit kemudian, dia ikut berdiri.'},
+     {t:'Pindahkan perundingan ke kapalmu',e:{d:2,h:1},x:'Di kapalmu, semua kursi sama tingginya.'}]},
+    {bg:'kemah',h:'Sekutu ingkar janji',t:'Sekutu lama melanggar perjanjian dan mendekati perbatasan. Para pengungsi datang ke wilayahmu.',o:[
+     {t:'Terima pengungsi dan beri mereka tanah',e:{r:3},x:'Dalam setahun, kampung baru itu menjaga perbatasanmu dengan sukarela.'},
+     {t:'Cari sekutu baru lewat jalur dagang',e:{h:2,d:1},x:'Pesaing mereka ternyata sangat suka lada.'}]}],
+  fact:'Nzinga mewarisi kekuasaan atas Ndongo (kini bagian dari Angola) pada tahun 1624. Ia bersekutu dengan Portugal, lalu setelah persekutuan itu dilanggar ia membangun Matamba menjadi kekuatan dagang.',
+  src:['Bortolot, A. I.','2003','Ana Nzinga: Queen of Ndongo, The Metropolitan Museum of Art','https://www.metmuseum.org/essays/ana-nzinga-queen-of-ndongo']},
+ {id:'saudagar',n:'Saudagar laut',k:'h',col:'#1b6fb3',goal:'Ratu bahari',
+  t:'Membangun pelabuhan, lalu armada, sampai kerajaan bergantung pada lautmu.',
+  rungs:['Juru hitung kapal','Pemilik armada','Adipati pelabuhan','Ratu bahari'],
+  s:[{bg:'pelabuhan',h:'Muatan pertama',t:'Kamu punya modal untuk satu pelayaran saja. Apa yang kamu muat?',o:[
+     {t:'Beras dan kayu, untungnya kecil tetapi pasti',e:{h:2,i:1},x:'Untungnya cukup untuk membeli kapal kedua.'},
+     {t:'Barang titipan warga dengan bagi hasil',e:{r:2,h:1},x:'Seluruh kampung menunggu kapalmu pulang seperti menunggu keluarga.'}]},
+    {bg:'pelabuhan',h:'Bajak laut di selat',t:'Tiga kapalmu dicegat. Kaptenmu bertanya apa yang harus dilakukan.',o:[
+     {t:'Pimpin sendiri pelayaran pengawalan',e:{b:3},x:'Selat itu sekarang disebut dengan namamu.'},
+     {t:'Pekerjakan mereka sebagai pengawal resmi',e:{d:2,h:1},x:'Mantan bajak laut ternyata pengawal yang sangat teliti.'}]},
+    {bg:'pasar',h:'Pelabuhan penuh',t:'Kotamu tumbuh terlalu cepat. Gudang penuh, dan para buruh mulai mogok.',o:[
+     {t:'Naikkan upah dan bangun permukiman buruh',e:{r:3,h:-1},x:'Bongkar muat menjadi dua kali lebih cepat.'},
+     {t:'Buka sekolah hitung dan pelayaran',e:{i:2,r:1},x:'Sepuluh tahun lagi, kaptenmu semua lulusan sekolah ini.'}]}],
+  fact:'Ratu Kalinyamat memimpin Jepara sejak tahun 1549 dengan bertumpu pada perdagangan dan pelayaran. Ia mengirim armada ke Malaka untuk melawan Portugis, termasuk sekitar 300 kapal pada tahun 1574.',
+  src:['Hana, M. Y., & Wijaya, D. N.','2024','Ekspansi Jepara Abad XVI, ISTORIA 20(1)','https://journal.uny.ac.id/index.php/istoria/article/download/72384/22028']},
+ {id:'permaisuri',n:'Kepala protokol',k:'r',col:'#b03a86',goal:'Permaisuri',
+  t:'Punya karier sendiri dulu, lalu menikah dengan putra mahkota dan mengubah peran permaisuri.',
+  rungs:['Pemandu tamu','Kepala protokol','Tunangan putra mahkota','Permaisuri'],
+  s:[{bg:'istana',h:'Tamu yang tersesat',t:'Di pesta olahraga antarkerajaan, seorang pemuda tersesat dan salah masuk ruang panitia. Kamu belum tahu bahwa dia putra mahkota.',o:[
+     {t:'Antar dia sambil bercerita tentang kotamu',e:{r:2,d:1},x:'Dia sengaja tersesat lagi keesokan harinya.'},
+     {t:'Beri dia peta dan lanjutkan pekerjaanmu',e:{i:2,b:1},x:'Dia kagum. Belum pernah ada yang menyuruhnya membaca peta.'}]},
+    {bg:'istana',h:'Berita di mana-mana',t:'Kabar kedekatan kalian menyebar. Sebagian orang bilang kamu tidak pantas karena bukan bangsawan.',o:[
+     {t:'Tetap bekerja dan biarkan hasil yang bicara',e:{i:3},x:'Acara berikutnya berjalan tanpa cela, dan nada berita berubah.'},
+     {t:'Temui warga dan jawab semua pertanyaan',e:{r:2,b:1},x:'Pertanyaan tersulit datang dari nenek penjual jamu. Kalian sekarang berteman.'}]},
+    {bg:'desa',h:'Tugas yang kamu pilih',t:'Sebelum menikah, kamu boleh memilih satu urusan untuk dipimpin sendiri.',o:[
+     {t:'Perlindungan anak',e:{r:3},x:'Rumah aman pertama dibuka bahkan sebelum pesta pernikahan.'},
+     {t:'Dana usaha untuk perempuan',e:{h:2,r:1},x:'Seratus usaha kecil lahir pada tahun pertama.'}]}],
+  fact:'Silvia Sommerlath lulus dari institut bahasa dan penerjemahan di Munich, lalu bekerja melatih para pemandu Olimpiade 1972. Di sana ia bertemu putra mahkota Swedia, dan mereka menikah pada 19 Juni 1976.',
+  src:['Swedish Royal Court','t.t.','HM The Queen','https://www.kungahuset.se/english/royal-house/hm-the-queen']},
+ {id:'panglima',n:'Perwira garda',k:'b',col:'#7a2f1d',goal:'Ratu pembaru',
+  t:'Raja yang berkuasa merusak negeri. Kamu membangun dukungan untuk menggantikannya.',
+  rungs:['Kadet','Perwira garda','Pemimpin gerakan','Ratu pembaru'],
+  s:[{bg:'kemah',h:'Perintah yang salah',t:'Atasanmu memerintahkan pembakaran ladang agar warga cepat pindah.',o:[
+     {t:'Tolak perintah itu di depan pasukan',e:{b:2,r:1},x:'Hening sebentar, lalu satu per satu obor dipadamkan.'},
+     {t:'Tunda dengan alasan arah angin, lalu lapor ke ibu kota',e:{i:2,d:1},x:'Surat pembatalan tiba sebelum angin berubah.'}]},
+    {bg:'kemah',h:'Gaji yang tidak dibayar',t:'Raja menghabiskan kas untuk pesta. Pasukanmu tidak digaji selama empat bulan.',o:[
+     {t:'Bagikan tabunganmu kepada mereka',e:{r:3,h:-1},x:'Kini mereka setia kepadamu, bukan kepada raja.'},
+     {t:'Atur pinjaman dari para saudagar',e:{h:2,d:1},x:'Saudagar pun mulai berharap ada pemimpin baru.'}]},
+    {bg:'istana',h:'Malam penentuan',t:'Garda berdiri di pihakmu dan gerbang istana terbuka. Raja masih tidur.',o:[
+     {t:'Masuk tanpa senjata dan minta dia turun takhta',e:{b:2,d:1},x:'Dia menandatangani surat itu dengan piyama terbalik.'},
+     {t:'Bacakan piagam hak rakyat di alun-alun dulu',e:{i:1,r:2},x:'Saat raja bangun, seluruh kota sudah hafal pasal pertama.'}]}],
+  fact:'Katarina II merebut kekuasaan di Rusia pada 28 Juni 1762 dengan dukungan tentara. Suaminya, Peter III, dipaksa turun takhta. Katarina berkuasa sampai wafat pada tahun 1796.',
+  src:['Miate, L.','2023','Catherine the Great, World History Encyclopedia','https://www.worldhistory.org/Catherine_the_Great']}
+];
+
+const COUNCIL=[
+ {k:'i',n:'Guru besar'},{k:'d',n:'Duta senior'},{k:'b',n:'Panglima'},{k:'r',n:'Wakil rakyat'},{k:'h',n:'Bendahara'}];
+const SPEECH={i:'Negeri ini harus dipimpin dengan pengetahuan.',d:'Saya akan menjaga damai dengan semua tetangga.',b:'Saya akan berdiri paling depan saat bahaya datang.',r:'Takhta ini milik mereka yang belum pernah didengar.',h:'Kas negara akan terbuka dan terjaga.'};
+const TITLES={i:'yang Bijak',d:'Sang Pendamai',b:'yang Pemberani',r:'Kesayangan Rakyat',h:'yang Makmur'};
+const COUNCIL_FACT={t:'Sidang ini terinspirasi dari Aceh. Pada tahun 1641 para orang kaya, yaitu kaum elite kerajaan, memilih Safiatuddin sebagai penguasa. Aceh kemudian dipimpin ratu sampai tahun 1699.',
+ src:['Mitrasing, I.','2018','Resensi Sovereign Women in a Muslim Kingdom, KEMANUSIAAN 25(1)','https://ejournal.usm.my/kajh/article/download/kajh_vol25-no-1-2018_8/pdf/3577']};
+
+// Quest strategi: SITES dan THREATS untuk musim sulit, CASES untuk penyelidikan, HABITS untuk duel saingan.
+const SITES=[{n:'Lumbung',ic:'lumbung'},{n:'Tanggul',ic:'tanggul'},{n:'Pos jaga',ic:'jaga'},{n:'Pasar',ic:'pasar'}];
+const SEASONS=['Musim hujan','Musim kering','Musim panen'], LEVEL=[2,4,6];
+const THREATS=[ // urutannya sama dengan SITES
+ {n:'Gagal panen',sign:'daun padi menguning'},
+ {n:'Banjir',sign:'air sungai naik sampai tangga'},
+ {n:'Perampok',sign:'jejak kuda asing di hutan'},
+ {n:'Pedagang pergi',sign:'kios-kios mulai tutup lebih awal'}];
+
+// c: tiga kemungkinan penyebab (n) beserta strategi yang tepat (s). src ke-i menguji penyebab ke-i: y jika benar, x jika bukan.
+const CASES={
+ pewaris:{k:'h',bg:'istana',h:'Kas istana menyusut',t:'Kas istana berkurang separuh dalam tiga bulan. Raja memintamu menemukan penyebabnya sebelum rapat besok pagi.',
+  c:[{n:'Seorang menteri mencuri',s:'Ganti pemegang kunci dan periksa semua menteri'},{n:'Proyek kanal terlalu boros',s:'Hentikan kanal sementara dan hitung ulang biayanya'},{n:'Pajak desa tidak masuk',s:'Beri desa keringanan dan jadwal bayar baru'}],
+  src:[{n:'Peti kas',ic:'peti',y:'Gemboknya utuh, tetapi ada goresan kunci tiruan.',x:'Gembok dan segelnya utuh, tanpa bekas kunci tiruan.'},{n:'Peta kanal',ic:'peta',y:'Kanal di lapangan dua kali lebih panjang daripada di rencana.',x:'Panjang kanal persis sama dengan rencana.'},{n:'Buku pajak',ic:'buku',y:'Halaman dari sebelas desa masih kosong.',x:'Semua desa sudah membayar lunas.'}]},
+ jurutulis:{k:'b',bg:'pustaka',h:'Surat perintah palsu',t:'Sebuah surat bersegel raja memerintahkan pasukan pulang. Raja tidak pernah menulisnya. Kamu harus menutup celahnya malam ini.',
+  c:[{n:'Segel raja ditiru',s:'Batalkan segel lama dan umumkan segel baru'},{n:'Seorang juru tulis disuap',s:'Pisahkan tugas menulis dan menyegel surat'},{n:'Kurir menukar surat di jalan',s:'Kirim dua kurir lewat jalan berbeda'}],
+  src:[{n:'Segel lilin',ic:'mahkota',y:'Lambangnya kurang satu kelopak.',x:'Lambangnya cocok sampai ke goresan terkecil.'},{n:'Meja juru tulis',ic:'buku',y:'Ada kantong emas di laci paling bawah.',x:'Lacinya hanya berisi pena dan kue kering.'},{n:'Tas kurir',ic:'peti',y:'Jahitannya pernah dibuka dan ditutup lagi.',x:'Jahitannya masih asli dan rapat.'}]},
+ diplomat:{k:'r',bg:'pelabuhan',h:'Kapal perang di teluk',t:'Lima kapal asing berlabuh tanpa pesan. Panglima ingin menembak lebih dulu. Kamu diberi waktu sampai air pasang.',
+  c:[{n:'Mereka kehabisan air dan makanan',s:'Kirim perahu berisi air dan beras'},{n:'Mereka menggertak agar pajak laut turun',s:'Undang mereka berunding soal pajak laut'},{n:'Mereka mencari buronan',s:'Tawarkan pencarian bersama di darat'}],
+  src:[{n:'Garis air kapal',ic:'kapal',y:'Kapalnya terapung tinggi. Palkanya pasti kosong.',x:'Kapalnya terbenam dalam. Palkanya masih penuh.'},{n:'Surat dagang lama',ic:'buku',y:'Mereka sudah tiga kali memprotes pajak laut.',x:'Mereka selalu membayar pajak laut tanpa protes.'},{n:'Penjaga pantai',ic:'orang',y:'Semalam seseorang berenang ke darat dan bersembunyi.',x:'Tidak ada orang asing yang mendarat.'}]},
+ saudagar:{k:'i',bg:'pelabuhan',h:'Lada yang tidak laku',t:'Gudangmu penuh lada, tetapi pembeli berhenti datang. Uangmu hanya cukup untuk satu tindakan.',
+  c:[{n:'Pesaing menjual lebih murah',s:'Jual lada dalam paket bersama kain'},{n:'Lada di gudang lembap',s:'Jemur ulang dan perbaiki atap gudang'},{n:'Jalur kapal pembeli terhalang',s:'Antar sendiri lada lewat jalur timur'}],
+  src:[{n:'Kios pesaing',ic:'pasar',y:'Harganya sepertiga lebih murah dari hargamu.',x:'Harganya sama dengan hargamu.'},{n:'Karung lada',ic:'peti',y:'Bagian bawah karung berjamur.',x:'Ladanya kering dan harum.'},{n:'Peta laut',ic:'peta',y:'Ada kapal karam menutup selat barat.',x:'Semua selat terbuka dan aman.'}]},
+ permaisuri:{k:'d',bg:'istana',h:'Tamu agung tersinggung',t:'Di tengah jamuan, tamu agung meletakkan sendok dan diam. Perjanjian damai akan ditandatangani satu jam lagi.',
+  c:[{n:'Tempat duduknya di bawah saingannya',s:'Pindahkan semua tamu ke meja bundar'},{n:'Hidangannya dilarang adatnya',s:'Ganti hidangan dan minta maaf secara pribadi'},{n:'Namanya salah disebut',s:'Umumkan ulang nama dan gelarnya dengan benar'}],
+  src:[{n:'Denah kursi',ic:'peta',y:'Saingan lamanya duduk satu tingkat lebih tinggi.',x:'Semua kepala rombongan duduk sejajar.'},{n:'Juru masak',ic:'orang',y:'Kuahnya memakai bahan yang dipantang tamu itu.',x:'Semua hidangan sudah disetujui rombongan tamu.'},{n:'Naskah pembawa acara',ic:'buku',y:'Gelarnya tertukar dengan gelar sepupunya.',x:'Nama dan gelarnya tertulis benar.'}]},
+ panglima:{k:'i',bg:'kemah',h:'Pos yang selalu kalah',t:'Pos timur diserang tiga kali dan selalu kalah, padahal jumlah pasukannya cukup. Serangan keempat datang besok.',
+  c:[{n:'Ada mata-mata di dalam pos',s:'Sebarkan rencana palsu dan ganti sandi'},{n:'Persediaan air diracuni',s:'Pindahkan sumber air dan obati pasukan'},{n:'Ada jalan rahasia di belakang pos',s:'Tutup celah bukit dan pasang jebakan'}],
+  src:[{n:'Buku sandi',ic:'buku',y:'Satu halamannya disalin orang lain.',x:'Bukunya terkunci dan tidak tersentuh.'},{n:'Sumur',ic:'sumur',y:'Airnya berbau aneh, dan kuda menolak minum.',x:'Airnya jernih, dan kuda minum dengan tenang.'},{n:'Peta bukit',ic:'peta',y:'Ada garis tipis yang memutari bukit.',x:'Bukitnya curam di semua sisi.'}]}
+};
+
+// Duel: Menunggu mengalahkan Menyerang, Menyerang mengalahkan Merayu, Merayu mengalahkan Menunggu.
+const MOVES=[{n:'Menyerang',t:'Bongkar kelemahannya di depan umum. Mengalahkan Merayu.',ic:'pedang'},{n:'Merayu',t:'Ambil hati para pendukung. Mengalahkan Menunggu.',ic:'bunga'},{n:'Menunggu',t:'Biarkan dia lelah sendiri. Mengalahkan Menyerang.',ic:'jam'}];
+const BEATS=[1,2,0]; // BEATS[a] = langkah yang dikalahkan a
+const HABITS=[
+ {n:'meniru langkah terakhirmu',f:(me,her)=>me},
+ {n:'memakai langkah yang mengalahkan langkah terakhirmu',f:(me,her)=>BEATS.indexOf(me)},
+ {n:'berputar tetap: Menyerang, Merayu, Menunggu, lalu kembali ke awal',f:(me,her)=>(her+1)%3}];
+
+// Gambar SVG: latar enam tempat dan tokoh utama yang tumbuh sesuai usia dan karier.
+const P=(d,f,x='')=>`<path d="${d}" fill="${f}" ${x}/>`, R=(x,y,w,h,f,r=0)=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${r}" fill="${f}"/>`, C=(x,y,r,f)=>`<circle cx="${x}" cy="${y}" r="${r}" fill="${f}"/>`;
+const palm=(x,y,s,f)=>`<g transform="translate(${x} ${y}) scale(${s})">${P('M-5 0Q4-70-4-140L6-140Q16-70 9 0Z','#7d3a35')}${[-70,-35,0,35,70,110,-110].map(a=>`<g transform="translate(0 -140) rotate(${a})">${P('M0 0Q-16-40 0-84Q14-40 0 0Z',f)}</g>`).join('')}</g>`;
+const roof=(x,y,w,c,d)=>P(`M${x-w/2-26} ${y}Q${x-w/4} ${y-12} ${x-w/6} ${y-w*.3}L${x+w/6} ${y-w*.3}Q${x+w/4} ${y-12} ${x+w/2+26} ${y}Z`,c)+P(`M${x} ${y}L${x} ${y-w*.3}L${x+w/6} ${y-w*.3}Q${x+w/4} ${y-12} ${x+w/2+26} ${y}Z`,d);
+const palace=(x,y,s,o=1)=>`<g transform="translate(${x} ${y}) scale(${s})" opacity="${o}">${R(-170,-80,340,80,'#f7a28b')}${R(0,-80,170,80,'#e5836f')}${[-140,-84,-28,28,84,132].map(v=>R(v-5,-80,11,80,'#a3264a')).join('')}${roof(0,-78,380,'#8e1238','#6f0b2c')}${R(-80,-232,160,42,'#f7a28b')}${roof(0,-228,170,'#8e1238','#6f0b2c')}${P('M-7-276L0-316L7-276Z','#ffb400')}${P('M-24 0L-24-46Q0-76 24-46L24 0Z','#5a0a26')}</g>`;
+const hills=(a,b)=>P('M0 300Q120 205 260 280T520 260T800 285V450H0Z',a)+P('M0 335Q180 275 380 325T800 310V450H0Z',b);
+const sky=(id,a,b)=>`<defs><linearGradient id="${id}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${a}"/><stop offset="1" stop-color="${b}"/></linearGradient></defs><rect width="800" height="450" fill="url(#${id})"/>`;
+const ship=(x,y,s,c)=>`<g transform="translate(${x} ${y}) scale(${s})">${P('M-80 0Q0 14 86-10Q70 40 40 42H-44Q-70 36-80 0Z','#6f2a22')}${P('M0 6Q50 6 86-10Q70 40 40 42H0Z','#4f1a18')}${R(-3,-130,6,134,'#4f1a18')}${P('M4-126Q66-80 62-14L4-10Z',c)}${P('M-6-116Q-58-70-54-12L-6-12Z','#fff1e6')}</g>`;
+const BG={
+ istana:()=>sky('langit','#f2706b','#ffd9bd')+C(590,130,48,'#fff0c9')+hills('#f39a86','#e27a74')+palace(400,345,1.18)+R(0,343,800,107,'#c94a5c')+P('M300 450L372 343H428L500 450Z','#ffcfa8')+palm(90,372,1.15,'#1f7a5c')+palm(715,372,1.3,'#1f7a5c'),
+ pasar:()=>sky('langit','#ffb199','#ffe6cf')+palace(610,300,.5,.55)+hills('#f7a98f','#ee8f7d')+[[110,'#c21d4e'],[285,'#0f7f86'],[520,'#0f7f86'],[690,'#c21d4e']].map(([x,c])=>R(x-72,250,8,110,'#7d3a35')+R(x+64,250,8,110,'#7d3a35')+[0,1,2,3,4,5].map(i=>P(`M${x-90+i*30} 222H${x-60+i*30}V254Q${x-75+i*30} 270 ${x-90+i*30} 254Z`,i%2?'#fff4ea':c)).join('')+R(x-80,322,160,46,'#a8503f')+[-55,-25,5,35,58].map((v,i)=>C(x+v,316,13,['#ffb400','#e0402f','#4f9a4a'][i%3])).join('')).join('')+R(0,366,800,84,'#d9775f'),
+ pustaka:()=>R(0,0,800,450,'#7c1636')+[0,1,2,3].map(r=>R(0,24+r*86,800,76,'#5a0a26')+Array.from({length:40},(_,i)=>{const h=42+(i*37+r*13)%26;return R(6+i*20,100+r*86-h,15,h,['#f2706b','#ffcfa8','#0f7f86','#ffb400','#c94a5c','#fff1e6'][(i*7+r*3)%6],2)}).join('')+R(0,100+r*86,800,10,'#a8503f')).join('')+P('M310 0V190Q400 110 490 190V0Z','#ffd9bd')+P('M320 0V170Q400 98 480 170V0Z','#fff0c9')+R(396,0,8,132,'#a8503f')+R(0,368,800,82,'#a13a45'),
+ desa:()=>sky('langit','#69b9c4','#ffe3c6')+C(180,110,42,'#fff6da')+hills('#6fae83','#4f9a6b')+[[150,330,.9],[610,325,1.05],[720,345,.8]].map(([x,y,s])=>`<g transform="translate(${x} ${y}) scale(${s})">${R(-58,-54,116,54,'#d98b5c')}${R(0,-54,58,54,'#c1703f')}${R(-14,-38,28,38,'#6f2a22')}${roof(0,-50,120,'#7d3a35','#5f2625')}</g>`).join('')+P('M0 366Q200 350 400 372T800 362V450H0Z','#2f8fa3')+P('M0 400Q220 384 430 406T800 396V450H0Z','#1f7488')+palm(300,366,.9,'#1f7a5c')+palm(500,360,.75,'#2b8a66'),
+ pelabuhan:()=>sky('langit','#f58a72','#ffe0b8')+C(400,205,64,'#fff0c9')+P('M0 250Q160 205 300 250H800V300H0Z','#e98a7b')+R(0,250,800,130,'#1f8a99')+[262,284,308,336].map((y,i)=>R(330-i*22,y,140+i*44,6,'#ffd9a8',3)).join('')+ship(150,268,1,'#c21d4e')+ship(655,262,1.15,'#ffb400')+R(0,366,800,84,'#a8503f')+[0,100,200,300,400,500,600,700].map(x=>R(x,366,3,84,'#7d3a35')).join('')+R(690,322,62,52,'#c98250')+R(640,340,44,34,'#b56a3c'),
+ kemah:()=>sky('langit','#5a1a3c','#f2706b')+[[90,60],[230,95],[520,50],[690,100],[610,150],[330,40]].map(([x,y])=>C(x,y,2.5,'#fff0c9')).join('')+C(660,90,30,'#ffe9c4')+hills('#8a2f4c','#6d2340')+[[140,362,1.1,'#c21d4e'],[655,358,1.25,'#0f7f86']].map(([x,y,s,c])=>`<g transform="translate(${x} ${y}) scale(${s})">${P('M-90 0Q-20-50 0-120Q20-50 90 0Z',c)}${P('M0-120Q20-50 90 0H0Z','#00000033')}${P('M-20 0L0-74L20 0Z','#3d0a20')}${R(-2,-150,4,34,'#3d0a20')}${P('M2-150L34-140L2-130Z','#ffb400')}</g>`).join('')+R(0,358,800,92,'#4d1830')+P('M500 372Q478 340 500 306Q524 340 520 372Z','#ff8a3c')+P('M506 372Q496 352 508 332Q520 352 516 372Z','#ffe08a')+R(480,370,52,8,'#7d3a35',4)
+};
+const PROP={
+ pewaris:P('M62-92L108-104L112-66L66-54Z','#fff1e6')+P('M72-86L100-93M74-76L102-83M75-66L94-71','none','stroke="#c21d4e" stroke-width="3"'),
+ jurutulis:P('M60-96H104V-58H60Z','#0b5c62')+P('M64-92H100V-62H64Z','#fff1e6')+P('M96-64L122-128L112-90Z','#ffb400'),
+ diplomat:R(58,-100,60,20,'#fff1e6',10)+C(88,-90,9,'#c21d4e')+R(84,-84,8,18,'#c21d4e'),
+ saudagar:C(86,-84,26,'#ffb400')+C(86,-84,19,'#fff1e6')+P('M86-102L92-84L86-66L80-84Z','#c21d4e'),
+ permaisuri:[[74,-104],[92,-112],[106,-98],[88,-92]].map(([x,y])=>C(x,y,11,'#ff7f9f')+C(x,y,4,'#ffe08a')).join('')+P('M80-84L98-84L90-50Z','#1f7a5c'),
+ panglima:P('M78-60L84-184L90-60Z','#e9eef0')+P('M84-184L90-60H84Z','#b9c6cb')+R(66,-66,36,8,'#ffb400',4)+R(80,-60,8,24,'#5f2625',3)
+};
+const crown=P('M-40 0L-46-38L-22-18L0-54L22-18L46-38L40 0Q0 10-40 0Z','#ffb400')+P('M0-54L22-18L46-38L40 0Q20 6 0 6Z','#e08e00')+C(0,-56,6,'#fff1e6')+C(-46,-40,5,'#fff1e6')+C(46,-40,5,'#fff1e6')+C(0,-10,7,'#c21d4e');
+function hero(age,col='#e0567a',career='',queen=false){ // berdiri di titik (0,0)
+ const kid=age<11, s=kid?.62:age<15?.76:age<18?.88:1, hs=kid?1.32:age<15?1.18:1.04;
+ return `<g class="hero"><ellipse cx="0" cy="2" rx="${84*s}" ry="10" fill="#0003"/><g transform="scale(${s})">
+ ${queen?P('M-40-176Q-120-60-128 0H128Q120-60 40-176Z','#8e1238')+P('M-128 0H128L122-16H-122Z','#fff1e6'):''}
+ ${P('M-30-110Q-60-50-66 0H66Q60-50 30-110Z','#7d3a35')}${P('M0-110H30Q60-50 66 0H10Z','#5f2625')}
+ ${[-40,-14,14,40].map(x=>P(`M${x}-34l9 11l-9 11l-9-11Z`,'#ffcf7a')).join('')}
+ ${P('M-34-180Q0-194 34-180L38-88Q0-74-38-88Z',col)}${P('M6-188Q22-186 34-180L38-88Q22-80 8-80Z','#0002')}
+ ${P('M-32-176Q-66-140-54-92L-38-94Q-42-134-22-158Z',col)}${P('M32-176Q70-140 66-92L50-90Q48-134 22-158Z',col)}
+ ${C(-46,-88,9,'#c9825a')}${C(60,-84,9,'#c9825a')}
+ ${P('M-34-150L30-88L38-100L-24-170Z','#ffb400')}${career?PROP[career]:''}
+ ${R(-10,-200,20,24,'#b87048')}
+ <g transform="translate(0 -232) scale(${hs})">${kid?C(-40,-6,17,'#2a0d18')+C(40,-6,17,'#2a0d18')+C(-34,-2,6,'#ffb400')+C(34,-2,6,'#ffb400'):C(0,-50,20,'#2a0d18')+P('M-22-42Q0-54 22-42L18-36Q0-46-18-36Z','#ffb400')}
+ ${C(0,-6,41,'#2a0d18')}${P('M-32-6Q-34 34 0 38Q34 34 32-6Q18-30-6-30Q-24-26-32-6Z','#d9956c')}${P('M14-28Q30-18 32-6Q34 34 0 38Q24 20 14-28Z','#c17d56')}
+ ${P('M-34-2Q-26-34 4-38Q30-34 35 0Q22-20 4-24Q-18-22-34-2Z','#2a0d18')}
+ ${C(-34,14,4,'#ffb400')}${C(34,14,4,'#ffb400')}
+ ${queen?`<g transform="translate(0 -36) scale(.8)">${crown}</g>`:''}</g></g></g>`}
+const paint=(bg,h,label)=>`<svg viewBox="0 0 800 450" preserveAspectRatio="xMidYMax slice" role="img" aria-label="${label}">${BG[bg]()}<g transform="translate(400 432)">${h}</g></svg>`;
+const ICON={buku:R(-22,-18,44,36,'#0f7f86',3)+R(-17,-14,34,28,'#fff1e6')+R(-1.5,-14,3,28,'#0f7f86'),mahkota:`<g transform="translate(0 16) scale(.55)">${crown}</g>`,kapal:`<g transform="translate(0 12) scale(.26)">${ship(0,0,1,'#c21d4e')}</g>`,bunga:[0,72,144,216,288].map(a=>`<g transform="rotate(${a})">${C(0,-13,10,'#ff7f9f')}</g>`).join('')+C(0,0,7,'#ffb400')};
+const icon=n=>`<svg viewBox="-28 -28 56 56" width="56" height="56" aria-hidden="true">${ICON[n]}</svg>`;
+
+// Mesin quest strategi. Keadaan quest disimpan di S.q supaya bisa dilanjutkan.
+Object.assign(ICON,{
+ lumbung:P('M-20 20V-4L0-22L20-4V20Z','#c98250')+P('M-25-2L0-25L25-2L20 3L0-16L-20 3Z','#8e1238')+R(-7,4,14,16,'#5f2625'),
+ tanggul:P('M-24 20L-14-10H6L14 20Z','#a8503f')+P('M8-4Q14-10 20-4T30-4V20H14Z','#1f8a99'),
+ jaga:R(-10,-8,20,28,'#a8503f')+P('M-16-8H16V-18H9V-13H4V-18H-4V-13H-9V-18H-16Z','#7d3a35')+R(-4,4,8,16,'#3d0a20'),
+ pasar:R(-20,0,40,20,'#a8503f')+[0,1,2,3].map(i=>P(`M${-24+i*12}-16h12v12q-6 7-12 0Z`,i%2?'#ffd9c9':'#c21d4e')).join(''),
+ peti:R(-22,-6,44,26,'#a8503f',3)+P('M-22-6Q-22-20-10-20H10Q22-20 22-6Z','#7d3a35')+R(-5,-10,10,13,'#ffb400',2),
+ peta:P('M-24-14L-8-20L8-14L24-20V14L8 20L-8 14L-24 20Z','#ffe3b8')+P('M-16 6Q-6-10 4 2T18-8','none','stroke="#c21d4e" stroke-width="3" stroke-dasharray="5 4"')+C(18,-8,4,'#c21d4e'),
+ orang:C(0,-9,11,'#d9956c')+P('M-11-10Q-10-23 0-23Q10-23 11-10Q0-16-11-10Z','#2a0d18')+P('M-20 22Q-20 4 0 4Q20 4 20 22Z','#0f7f86'),
+ sumur:R(-20,2,40,20,'#b9a1a0',3)+R(-17,-16,4,20,'#7d3a35')+R(13,-16,4,20,'#7d3a35')+P('M-24-14L0-26L24-14Z','#8e1238')+R(-6,-8,12,9,'#1f8a99',2),
+ gosip:P('M-24-18H18Q24-18 24-12V4Q24 10 18 10H0L-12 22V10H-18Q-24 10-24 4Z','#ffcfa8')+[-11,0,11].map(x=>C(x,-4,3.5,'#8e1238')).join(''),
+ pedang:`<g transform="rotate(40)">${P('M-4 6L0-26L4 6Z','#8fa3aa')}${R(-11,6,22,5,'#ffb400',2)}${R(-3,11,6,13,'#5f2625',2)}</g>`,
+ jam:P('M-14-22H14Q14-6 3 0Q14 6 14 22H-14Q-14 6-3 0Q-14-6-14-22Z','#ffe3b8')+P('M-10 20Q0 4 10 20Z','#ffb400')+R(-18,-25,36,5,'#8e1238',2)+R(-18,20,36,5,'#8e1238',2)
+});
+const spots=(list,f)=>{ // benda yang bisa ditekan langsung di dalam gambar
+ $('#scene').insertAdjacentHTML('beforeend',`<div class="spots">${list.map((o,i)=>`<button data-spot="${i}" ${o.off?'disabled':''} class="${o.c||''}">${icon(o.ic)}<b>${o.n}</b>${o.sub?`<span>${o.sub}</span>`:''}</button>`).join('')}</div>`);
+ document.querySelectorAll('[data-spot]').forEach(b=>b.onclick=()=>{const i=b.dataset.spot;f(+i);document.querySelector(`[data-spot="${i}"]`)?.focus({preventScroll:true})});
+};
+const head=(tag,h)=>`${ladder()}<p class="age">Usia ${AGE[S.step]} tahun, quest strategi${tag}</p><h2 tabindex="-1">${h}</h2>`;
+const cap=t=>t[0].toUpperCase()+t.slice(1);
+const keep=()=>{save(KEY,S);render()};
+const reward=(pts,k,msg)=>{S.res={pts,k,msg};add({[k]:pts});keep()};
+const ending=()=>`<p>${S.res.msg}</p><p class="gain"><b>${STATS[S.res.k]} +${S.res.pts}</b></p>${btn('nx','Lanjut')}`;
+
+// 1. Musim sulit: bagi pekerja, tebak ancaman yang datang.
+function forecast(){const a=rnd(0,3),b=(a+rnd(1,3))%4;return{a,b,hit:Math.random()<.7?a:b}}
+function seasons(){
+ stage('desa','Desa di tepi sungai dengan empat bangunan');
+ const q=S.q??={kind:'musim',n:0,lv:[0,0,0,0],put:[],ok:0,fc:forecast(),show:false}, T=THREATS, need=LEVEL[q.n], left=L().crew-q.put.length;
+ const tot=i=>q.lv[i]+q.put.filter(x=>x===i).length;
+ if(!S.res)spots(SITES.map((s,i)=>({...s,sub:`Tingkat ${tot(i)}`,off:q.show||!left,c:tot(i)>=need?'full':''})),i=>{q.put.push(i);keep()});
+ let h=head('','Tiga musim sulit');
+ if(S.res)h+=ending();
+ else if(q.show){const safe=tot(q.fc.hit)>=need;h+=`<p class="said">${SEASONS[q.n]}: ${T[q.fc.hit].n.toLowerCase()} datang!</p><p>${safe?`${SITES[q.fc.hit].n} tingkat ${tot(q.fc.hit)} menahannya. Desa selamat.`:`${SITES[q.fc.hit].n} baru tingkat ${tot(q.fc.hit)}, padahal perlu tingkat ${need}. Warga mengungsi dan membangun lagi.`}</p>${btn('nx','Lanjut')}`}
+ else h+=`${q.n?'':`<p>Kamu memimpin desa selama tiga musim. Tiap musim ada satu ancaman dan ${L().crew} pekerja baru. Tekan bangunan di gambar untuk menempatkan pekerja. Hasil bangunan tetap ada di musim berikutnya.</p>`}
+  <p class="said">${SEASONS[q.n]}: bangunan perlu tingkat ${need} untuk bertahan.</p>
+  <ul class="signs"><li><b>Tanda kuat, peluang 7 dari 10</b>${cap(T[q.fc.a].sign)}. ${T[q.fc.a].n} ditahan oleh ${SITES[q.fc.a].n.toLowerCase()}.</li><li><b>Tanda lemah, peluang 3 dari 10</b>${cap(T[q.fc.b].sign)}. ${T[q.fc.b].n} ditahan oleh ${SITES[q.fc.b].n.toLowerCase()}.</li></ul>
+  <p>Sisa pekerja: <b>${left}</b>.${q.n<2?` Musim depan perlu tingkat ${LEVEL[q.n+1]}.`:''}</p><div class="row">${left?'':btn('run','Jalani musim ini')}${q.put.length?btn('undo','Batalkan satu','alt'):''}</div>`;
+ $('#panel').innerHTML=h;
+ if($('#undo'))$('#undo').onclick=()=>{q.put.pop();keep()};
+ if($('#run'))$('#run').onclick=()=>{if(tot(q.fc.hit)>=need)q.ok++;q.show=true;keep();$('#nx').focus()};
+ if($('#nx'))$('#nx').onclick=S.res?next:()=>{
+  q.lv=q.lv.map((_,i)=>tot(i));q.put=[];q.show=false;q.n++;
+  if(q.n===3){q.n=2;q.show=true;return reward(q.ok,'r',`Desa bertahan dalam ${q.ok} dari 3 musim. ${['Warga tetap berterima kasih karena kamu tidak pergi.','Satu musim berhasil. Sekarang kamu tahu risiko membagi tenaga terlalu tipis.','Warga mulai memanggilmu pemimpin.','Tidak ada satu rumah pun yang hilang.'][q.ok]}`)}
+  q.fc=forecast();keep()};
+}
+
+// 2. Penyelidikan: satu petunjuk gratis, sisanya mengurangi poin, lalu tebak strategi.
+function inquiry(){
+ const e=CASES[S.career]; stage(e.bg,e.h);
+ const q=S.q??={kind:'kasus',hit:rnd(0,2),rumor:0,seen:[],order:mix([0,1,2])}; if(!q.seen.length&&!q.set){q.rumor=Math.random()<.5?q.hit:(q.hit+rnd(1,2))%3;q.set=1}
+ const paid=q.seen.filter(i=>i<3).length, worth=Math.max(1,3-Math.max(0,paid-L().free));
+ const all=[...e.src,{n:'Warung kopi',ic:'gosip'}];
+ if(!S.res)spots(all.map((s,i)=>({...s,off:q.seen.includes(i),c:q.seen.includes(i)?'full':''})),i=>{q.seen.push(i);keep()});
+ const clue=i=>i===3?`Kabarnya: ${e.c[q.rumor].n.toLowerCase()}. Hati-hati, separuh kabar di sini keliru.`:e.src[i][i===q.hit?'y':'x'];
+ $('#panel').innerHTML=head('',e.h)+(S.res?ending():`<p>${e.t}</p>
+  <p>Tekan benda di gambar untuk mencari petunjuk. ${['','Petunjuk pertama gratis, dan setiap petunjuk berikutnya mengurangi 1 poin.','Dua petunjuk pertama gratis, dan petunjuk ketiga mengurangi 1 poin.','Semua petunjuk gratis.'][L().free]} Kabar warung selalu gratis.</p>
+  ${q.seen.length?`<ul class="signs">${q.seen.map(i=>`<li><b>${all[i].n}</b>${clue(i)}</li>`).join('')}</ul>`:''}
+  <h3>Kemungkinan penyebab dan strateginya</h3><p>Tebakan yang tepat sekarang bernilai <b>${worth} poin</b>.</p><div class="opts">${q.order.map((c,n)=>`<button data-n="${n}"><strong>${e.c[c].n}</strong>${e.c[c].s}</button>`).join('')}</div>`);
+ if(S.res)$('#nx').onclick=next;
+ else pick(q.order,c=>{const ok=c===q.hit;reward(ok?worth:0,e.k,ok?`Tebakanmu tepat. ${e.c[c].n}, dan strategimu menyelesaikannya.`:`Strategimu meleset. Penyebab sebenarnya: ${e.c[q.hit].n.toLowerCase()}. Strategi yang tepat adalah “${e.c[q.hit].s}”.`);$('#nx').focus()});
+}
+
+// 3. Duel saingan: baca kebiasaannya dari riwayat, lalu tebak langkah berikutnya.
+function rival(){
+ $('#scene').innerHTML=`<svg viewBox="0 0 800 450" preserveAspectRatio="xMidYMax slice" role="img" aria-label="Pemain berhadapan dengan Putri Ardana">${BG.istana()}<g transform="translate(300 432)">${hero(29,car().col,S.career)}</g><g transform="translate(505 432) scale(-1 1)">${hero(29,'#33475b')}</g></svg>`;
+ const q=S.q??={kind:'duel',habit:rnd(0,2),her:rnd(0,2),log:[],alt:rnd(1,2)}, win=q.log.filter(l=>BEATS[l[0]]===l[1]).length, over=q.log.length===6, pts=Math.min(3,win);
+ const word=([a,b])=>BEATS[a]===b?'Menang':a===b?'Seri':'Kalah';
+ const hist=q.log.length?`<table><thead><tr><th>Babak</th><th>Kamu</th><th>Ardana</th><th>Hasil</th></tr></thead><tbody>${q.log.map((l,i)=>`<tr><td>${i+1}</td><td>${MOVES[l[0]].n}</td><td>${MOVES[l[1]].n}</td><td class="${word(l)}">${word(l)}</td></tr>`).join('')}</tbody></table>`:'';
+ let h=head('','Saingan takhta');
+ if(S.res)h+=ending();
+ else if(over)h+=`<p class="said">Kamu menang ${win} dari 6 babak, jadi kamu mendapat ${pts} poin.</p><p>Kebiasaan Ardana: ${HABITS[q.habit].n}.</p>${hist}${pts?`<h3>Siapa yang kamu undang untuk menyaksikan duel ini?</h3><p>${pts} poin masuk ke nilai yang ia hargai.</p><div class="opts two">${COUNCIL.map((c,i)=>`<button data-n="${i}">${c.n}<em>${STATS[c.k]} ${S.st[c.k]} menjadi ${S.st[c.k]+pts}</em></button>`).join('')}</div>`:btn('nx','Lanjut')}`;
+ else h+=`${q.log.length?'':`<p>Putri Ardana juga mengincar takhta. Kalian beradu pengaruh selama 6 babak. Langkahnya mengikuti satu kebiasaan, jadi bacalah riwayatnya lalu tebak langkah berikutnya.</p>`}
+  <p class="said">Babak ${q.log.length+1} dari 6, menang ${win}</p>${hist}<div class="moves">${MOVES.map((m,i)=>`<button data-n="${i}">${icon(m.ic)}<span><strong>${m.n}</strong>${m.t}</span></button>`).join('')}</div>
+  <h3>${L().habits===1?'Mata-matamu sudah tahu kebiasaannya':'Mata-matamu yakin dia punya salah satu kebiasaan ini'}</h3><ul class="log">${HABITS.filter((x,i)=>L().habits===3||i===q.habit||L().habits===2&&i===(q.habit+(q.alt||1))%3).map(x=>`<li>Dia ${x.n}.</li>`).join('')}</ul>`;
+ $('#panel').innerHTML=h;
+ if(S.res||over&&!pts)$('#nx').onclick=next;
+ else if(over)pick(COUNCIL,c=>{reward(pts,c.k,`${c.n} pulang sambil bercerita tentang caramu membaca lawan.`);$('#nx').focus()});
+ else pick([0,1,2],m=>{q.log.push([m,q.her]);q.her=HABITS[q.habit].f(m,q.her);keep();if(q.log.length===6)$('#panel').scrollTop=0;$('#panel h2').focus({preventScroll:true})});
+}
+const QUEST=[seasons,inquiry,rival];
+
+// Mesin game. S adalah seluruh keadaan permainan (JSON biasa), step menentukan layar.
+const $=s=>document.querySelector(s), KEY='ibtq-v1';
+const load=k=>{try{return JSON.parse(localStorage.getItem(k))}catch{return null}}, save=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch{}};
+const FLOW=['title','origin','c0','m0','c1','m1','c2','q0','career','r0','q1','r1','m2','r2','q2','council','end'];
+const fresh=()=>({step:'title',st:{i:1,d:1,b:1,r:1,h:1},origin:'',career:'',log:[],res:null,speech:'',v:2,lv:load(KEY+'-level')??0});
+let S=fresh(), timer=0;
+const L=()=>LEVELS[S.lv??2]; // simpanan lama tanpa level berasal dari versi Sulit
+const car=()=>CAREERS.find(c=>c.id===S.career), done=()=>load(KEY+'-end')||[];
+const add=e=>{for(const k in e)S.st[k]=Math.max(0,S.st[k]+e[k])};
+const eff=e=>Object.entries(e).filter(([,v])=>v).map(([k,v])=>`<b class="${v<0?'minus':''}">${STATS[k]} ${v>0?'+':'−'}${Math.abs(v)}</b>`).join('');
+const next=()=>{S.res=null;S.q=null;S.step=FLOW[FLOW.indexOf(S.step)+1];go()};
+const go=()=>{clearInterval(timer);save(KEY,S);render();$('#panel').scrollTop=0;$('#panel h1,#panel h2')?.focus({preventScroll:true})};
+const hint=e=>L().hint===2?`<em>${eff(e)}</em>`:L().hint===1?`<em>${Object.keys(e).filter(k=>e[k]>0).map(k=>STATS[k]).join(', ')}</em>`:'';
+const levels=()=>`<fieldset class="levels"><legend>Pilih level</legend>${LEVELS.map((l,i)=>`<button type="button" data-lv="${i}" aria-pressed="${(S.lv??2)===i}">${l.n}</button>`).join('')}<p>${L().t} Dewan menuntut nilai ${L().need}.</p></fieldset>`;
+const onLevel=()=>document.querySelectorAll('[data-lv]').forEach(b=>b.onclick=()=>{S.lv=+b.dataset.lv;save(KEY+'-level',S.lv);if(S.step!=='title')save(KEY,S);render();$(`[data-lv="${S.lv}"]`).focus()});
+const cite=([a,y,t,u])=>`<p class="src">[${a}, ${y}, ${t}, <a href="${u}" target="_blank" rel="noopener">${u.replace('https://','')}</a>]</p>`;
+const btn=(id,t,c='main')=>`<button id="${id}" class="${c}">${t}</button>`;
+const pick=(list,f)=>document.querySelectorAll('[data-n]').forEach(b=>b.onclick=()=>f(list[+b.dataset.n]));
+
+function hud(){
+ const on=!['title','origin'].includes(S.step); $('#hud').hidden=!on; if(!on)return;
+ $('#hud').innerHTML=Object.entries(STATS).map(([k,n])=>`<div class="${S.st[k]>=L().need?'ok':''}"><span>${n}</span><strong>${S.st[k]}</strong><i><u style="width:${Math.min(100,S.st[k]/L().need*100)}%"></u></i></div>`).join('');
+}
+function ladder(){
+ const c=car(); if(!c)return '';
+ const at={career:0,r0:0,q1:0,r1:1,m2:2,r2:2,q2:2,council:2,end:S.win?3:2}[S.step];
+ return `<ol class="ladder" aria-label="Tangga karier">${c.rungs.map((r,i)=>`<li class="${i<at?'past':i===at?'now':''}">${r}</li>`).join('')}</ol>`;
+}
+const AGE={c0:7,m0:9,c1:12,m1:14,c2:16,q0:17,career:18,r0:19,q1:21,r1:23,m2:26,r2:28,q2:29,council:31,end:32};
+function stage(bg,label,queen){$('#scene').innerHTML=paint(bg,hero(AGE[S.step]||30,car()?.col||(S.step==='title'?'#c21d4e':undefined),S.career,queen),label)}
+
+function render(){
+ $('#home').hidden=S.step==='title'; hud(); const p=$('#panel'), t=S.step; document.body.dataset.step=t;
+ if(t==='title'){
+  const old=load(KEY), d=done(), best=load(KEY+'-lv')||{}; stage('istana','Seorang ratu berdiri di depan istana saat matahari terbenam',true);
+  p.innerHTML=`<h1 tabindex="-1">I Become the Queen</h1><p>Kamu berusia 7 tahun di Kerajaan Kirana Samudra. Pilih karier, pecahkan masalah, lalu yakinkan dewan takhta untuk jadi Queen.</p>
+  ${levels()}<div class="row" id="start">${btn('new',S.saved?'Mulai baru':'Mulai dari usia 7')}${S.saved?btn('cont',`Lanjutkan (${LEVELS[S.saved.lv??2].n})`,'alt'):''}</div>
+  <h2 class="small">Enam jalan menuju takhta <span>${d.length} dari 6 ditamatkan</span></h2><ul class="paths">${CAREERS.map(c=>`<li class="${d.includes(c.id)?'won':''}"><i style="background:${c.col}"></i><b>${c.goal}</b><span>${d.includes(c.id)?`tamat${best[c.id]>=0?' di '+LEVELS[best[c.id]].n:''}`:'dari '+c.rungs[0].toLowerCase()}</span></li>`).join('')}</ul>`;
+  onLevel();const begin=()=>{S=fresh();S.step='origin';go()};
+  $('#new').onclick=()=>{ if(!S.saved)return begin();
+   $('#start').innerHTML=`<p class="said">Mulai baru akan menghapus permainan yang tersimpan. Lanjut?</p>${btn('yes','Ya, mulai baru')}${btn('no','Batal','alt')}`;
+   $('#yes').onclick=begin; $('#no').onclick=()=>{render();$('#new').focus()}; $('#no').focus()};
+  if(S.saved)$('#cont').onclick=()=>{S=S.saved;go()};
+ }else if(t==='origin'){
+  $('#scene').innerHTML=paint('desa',hero(7),'Seorang gadis kecil di tepi sungai desa');
+  p.innerHTML=`<h2 tabindex="-1">Kamu lahir sebagai siapa?</h2><p>Asalmu memberi modal awal. Hanya putri istana yang bisa mewarisi takhta, tetapi lima jalan lain terbuka untuk semua.</p><div class="opts">${ORIGINS.map((o,n)=>`<button data-n="${n}"><strong>${o.n}</strong>${o.t}<em>${eff(o.e)}</em></button>`).join('')}</div>`;
+  pick(ORIGINS,o=>{S.origin=o.id;add(o.e);next()});
+ }else if(/^[cr]\d$/.test(t)){
+  const e=t[0]==='c'?CHILD[+t[1]]:car().s[+t[1]]; stage(e.bg,e.h);
+  p.innerHTML=`${ladder()}<p class="age">Usia ${AGE[t]} tahun</p><h2 tabindex="-1">${e.h}</h2>`+(S.res?`<p class="said">${S.res.t}</p><p>${S.res.x}</p><p class="gain">${eff(S.res.e)}</p>${btn('nx','Lanjut')}`:`<p>${e.t}</p><div class="opts">${e.o.map((o,n)=>`<button data-n="${n}">${o.t}${hint(o.e)}</button>`).join('')}</div>`);
+  if(S.res)$('#nx').onclick=next; else pick(e.o,o=>{add(o.e);S.res=o;S.log.push(o.t);go()});
+ }else if(t[0]==='m'){ MINI[+t[1]]() }
+ else if(t[0]==='q'){ QUEST[+t[1]]() }
+ else if(t==='career'){
+  stage('istana','Pemain berusia 18 tahun memilih karier');
+  const l=CAREERS.map(c=>({...c,lock:c.only&&c.only!==S.origin})), top=Math.max(...l.filter(c=>!c.lock).map(c=>S.st[c.k]));
+  p.innerHTML=`<p class="age">Usia 18 tahun</p><h2 tabindex="-1">Pilih karier menuju takhta</h2><div class="opts">${l.map((c,n)=>`<button data-n="${n}" ${c.lock?'disabled':''} style="--c:${c.col}" class="job"><strong>${c.n}</strong>${c.lock?'Hanya untuk putri istana.':c.t}<em><span>Tujuan: ${c.goal}</span><span>Andalan: ${STATS[c.k]}${!c.lock&&S.st[c.k]===top?', cocok untukmu':''}</span></em></button>`).join('')}</div>`;
+  pick(l,c=>{S.career=c.id;add({[c.k]:1});next()});
+ }else if(t==='council'){
+  stage('istana','Sidang takhta di istana');
+  const v=COUNCIL.map(c=>S.st[c.k]>=L().need), n=v.filter(Boolean).length;
+  p.innerHTML=`${ladder()}<p class="age">Usia 31 tahun</p><h2 tabindex="-1">Sidang takhta</h2><p>Kamu perlu 3 dari 5 suara. Saat ini ${n} anggota mendukungmu. Setiap anggota menuntut nilai ${L().need}, dan pidatomu menambah 3 pada satu nilai.</p>
+  <ul class="seats">${COUNCIL.map((c,i)=>`<li class="${v[i]?'yes':''}"><b>${c.n}</b><span>${STATS[c.k]} ${S.st[c.k]}</span><strong>${v[i]?'Setuju':'Belum'}</strong></li>`).join('')}</ul><h3>Pilih isi pidatomu</h3><div class="opts">${COUNCIL.map((c,i)=>`<button data-n="${i}">${SPEECH[c.k]}<em><b>${STATS[c.k]} +3</b></em></button>`).join('')}</div>`;
+  pick(COUNCIL,c=>{add({[c.k]:3});S.speech=c.k;S.votes=COUNCIL.filter(c=>S.st[c.k]>=L().need).map(c=>c.n);S.win=S.votes.length>=3;if(S.win){save(KEY+'-end',[...new Set([...done(),S.career])]);const m=load(KEY+'-lv')||{};m[S.career]=Math.max(m[S.career]??-1,S.lv??2);save(KEY+'-lv',m)}next()});
+ }else if(t==='end'){
+  const c=car(), best=Object.keys(STATS).reduce((a,k)=>S.st[k]>S.st[a]?k:a,c.k); stage('istana',S.win?'Pemain dinobatkan menjadi ratu':'Pemain belum menjadi ratu',S.win);
+  p.innerHTML=`${ladder()}<h2 tabindex="-1">${S.win?`${c.goal} ${TITLES[best]}`:'Takhta belum menjadi milikmu'}</h2>
+  <p>${S.win?`Dewan memberimu ${S.votes.length} dari 5 suara: ${S.votes.join(', ')}. Mahkota itu lebih berat dari dugaanmu, dan kamu tetap berdiri tegak.`:`Kamu mendapat ${S.votes.length} dari 5 suara dan butuh 3. Dewan mengangkatmu sebagai penasihat utama. Fokuslah pada tiga nilai agar dewan yakin.`}</p>
+  ${S.win?'':levels()}<div class="row">${btn('re','Ulangi sidang','main')}${btn('job','Ganti karier','alt')}${btn('home','Ke awal','alt')}</div>
+  <h3>Kisah nyata di balik jalur ini</h3><p>${c.fact}</p>${cite(c.src)}<p>${COUNCIL_FACT.t}</p>${cite(COUNCIL_FACT.src)}
+  <h3>Keputusan yang membawamu ke sini</h3><ul class="log">${S.log.map(x=>`<li>${x}</li>`).join('')}</ul>`;
+  onLevel();if(S.win)$('#re').remove(); else $('#re').onclick=()=>{const s=S.snap.council;S={...S,st:{...s},step:'council',res:null,q:null};go()};
+  $('#job').onclick=()=>{const s=S.snap.career;S={...S,st:{...s},career:'',step:'career',res:null,q:null,log:S.log.slice(0,3)};go()};
+  $('#home').onclick=()=>{S=fresh();go()};
+ }
+ if((t==='career'||t==='council')&&!(S.snap?.[t]&&S.step!==t)){S.snap={...S.snap,[t]:{...S.st}};save(KEY,S)}
+}
+
+// Mini game: tiap permainan memberi 0 sampai 3 poin.
+function intro(bg,h,t,k,start){
+ stage(bg,h);
+ $('#panel').innerHTML=`${ladder()}<p class="age">Usia ${AGE[S.step]} tahun, tantangan ${STATS[k]}</p><h2 tabindex="-1">${h}</h2><div id="g">${S.res?'':`<p>${t}</p>${btn('go','Mulai tantangan')}`}</div>`;
+ if(S.res)finish(S.res.pts,S.res.k); else $('#go').onclick=start;
+}
+function finish(pts,k){
+ clearInterval(timer);
+ if(!S.res){S.res={pts,k};add({[k]:pts});save(KEY,S);hud()}
+ $('#g').innerHTML=`<p>${['Belum berhasil, tetapi kamu belajar dari kesalahan.','Lumayan. Kamu mulai menguasainya.','Bagus. Gurumu mengangguk puas.','Sempurna. Kabar tentang kemampuanmu menyebar.'][pts]}</p><p class="gain"><b>${STATS[k]} +${pts}</b></p>${btn('nx','Lanjut')}`;
+ $('#nx').onclick=next; $('#nx').focus();
+}
+
+const rnd=(a,b)=>a+Math.floor(Math.random()*(b-a+1)), mix=a=>a.map(v=>[Math.random(),v]).sort((x,y)=>x[0]-y[0]).map(v=>v[1]);
+const MINI=[
+ ()=>intro('pasar','Kas kios pasar',`Bantu menghitung kas kios. Ada 6 soal dalam ${L().time} detik. Jawab 2 soal benar untuk tiap poin.`,'i',()=>{
+  let n=0,ok=0,left=L().time;
+  const ask=()=>{
+   if(n===6)return finish(Math.floor(ok/2),'i');
+   const a=rnd(3,9),b=rnd(2,9),c=rnd(2,15),q=[[`${a} kain seharga ${b} keping. Berapa totalnya?`,a*b],[`Kas ${a*10+c} keping, dipakai ${c+b}. Berapa sisanya?`,a*10-b],[`${a*b} mangga dibagi rata ke ${b} keranjang. Berapa isi tiap keranjang?`,a]][n%3], v=q[1];
+   const opts=mix([v,...mix([v+1,v+2,v-1,v+10,v+3].filter(x=>x>0)).slice(0,3)]);
+   $('#g').innerHTML=`<p class="age"><span id="tm">${left}</span> detik tersisa, soal ${n+1} dari 6, benar ${ok}</p><p class="q">${q[0]}</p><div class="grid">${opts.map((o,i)=>`<button data-n="${i}">${o}</button>`).join('')}</div>`;
+   pick(opts,o=>{n++;if(o===v)ok++;ask()});
+  };
+  ask(); timer=setInterval(()=>{left--;const e=$('#tm');if(e)e.textContent=left;if(left<=0)finish(Math.floor(ok/2),'i')},1000);
+ }),
+ ()=>intro('istana','Sandi lambang','Utusan mengirim pesan dengan urutan lambang. Ingat urutannya, lalu ulangi. Ada 3 pesan, dan pesan berikutnya lebih panjang.','d',()=>{
+  const names=['mahkota','buku','kapal','bunga']; let round=0,pts=0;
+  const play=()=>{
+   if(round===3)return finish(pts,'d');
+   const seq=Array.from({length:L().len+round},()=>rnd(0,3)); let i=-1,at=0;
+   $('#g').innerHTML=`<p class="age" id="msg">Pesan ${round+1} dari 3. Perhatikan.</p><div class="grid icons">${names.map((n,j)=>`<button data-n="${j}" disabled aria-label="${n}">${icon(n)}</button>`).join('')}</div>`;
+   const bs=[...document.querySelectorAll('#g [data-n]')];
+   timer=setInterval(()=>{bs.forEach(b=>b.classList.remove('lit'));i++;
+    if(i>=seq.length*2){clearInterval(timer);$('#msg').textContent='Giliranmu. Tekan sesuai urutan.';bs.forEach(b=>b.disabled=false);return}
+    if(i%2===0)bs[seq[i/2]].classList.add('lit')},L().speed);
+   bs.forEach((b,j)=>b.onclick=()=>{const good=j===seq[at];b.classList.add(good?'lit':'bad');setTimeout(()=>b.classList.remove('lit'),160);
+    if(good&&++at<seq.length)return; bs.forEach(x=>x.disabled=true); if(good)pts++; $('#msg').textContent=good?'Pesan terbaca!':'Urutannya keliru.'; round++; timer=setTimeout(play,900)});
+  };play();
+ }),
+ ()=>{const c=car(),T={pewaris:'Upacara di atas kuda',jurutulis:'Segel kerajaan',diplomat:'Saat yang tepat untuk bicara',saudagar:'Menembus selat sempit',permaisuri:'Tarian kenegaraan',panglima:'Duel latihan'}[c.id];
+  intro(c.s[1].bg,T,'Tekan tombol saat penanda berada di bidang emas. Kamu punya 3 kesempatan, dan bidangnya makin sempit.',c.k,()=>{
+   let n=0,pts=0;
+   const turn=()=>{
+    if(n===3)return finish(pts,c.k);
+    const w=[26,20,15][n]*L().wide, x=rnd(8,92-w), t0=performance.now(), per=matchMedia('(prefers-reduced-motion:reduce)').matches?4200:[2600,2200,1900][n]*L().slow; let pos=0;
+    $('#g').innerHTML=`<p class="age" id="msg">Percobaan ${n+1} dari 3, berhasil ${pts}</p><div class="bar"><i style="left:${x}%;width:${w}%"></i><u></u></div>${btn('hit','Sekarang!')}`;
+    timer=setInterval(()=>{const f=((performance.now()-t0)%per)/per;pos=f<.5?f*200:200-f*200;const u=$('.bar u');if(u)u.style.left=pos+'%'},16);
+    $('#hit').onclick=()=>{clearInterval(timer);$('#hit').disabled=true;const ok=pos>=x&&pos<=x+w;if(ok)pts++;$('#msg').textContent=ok?'Tepat!':'Meleset.';n++;timer=setTimeout(turn,800)};
+    $('#hit').focus();
+   };turn();
+  })}
+];
+
+// Simpanan versi lama belum punya quest strategi: beri 2 poin untuk tiap quest yang sudah terlewati.
+const upgrade=s=>{if(!s||s.v||!s.st)return s;s.v=2;const at=FLOW.indexOf(s.step),up=(st,n)=>{if(n>0)st.r+=2;if(n>1)st.i+=2;if(n>2)st.d+=2};
+ up(s.st,['q0','q1','q2'].filter(q=>at>FLOW.indexOf(q)).length);if(s.snap?.career)up(s.snap.career,1);if(s.snap?.council)up(s.snap.council,3);return s};
+// Tombol Awal: kembali ke layar judul kapan saja. Permainan yang belum tamat bisa dilanjutkan dari sana.
+$('#home').onclick=()=>{const {saved,...now}=S;S={...fresh(),lv:S.lv??2,saved:['origin','end'].includes(S.step)?null:now};go()};
+function boot(d){
+ d=upgrade(d);const old=d?.step?d:upgrade(load(KEY));
+ if(d?.step)S=d; else if(old?.step==='title'&&old.saved)S={...fresh(),saved:old.saved}; else if(old&&old.step!=='title'&&old.step!=='end')S={...fresh(),saved:old};
+ render();
+}
+const hot=window.claude?.hot; hot?.snapshot?.(()=>S);
+if(hot?.ready)hot.ready(boot); else boot(hot?.data);
+
+}
+</script><style>#kembali{align-items:center;gap:4px;width:max-content;min-height:44px;padding:6px 14px 6px 8px;border-radius:12px;background:#ffcb2e;color:#2a1240;font:800 15px/1.2 Nunito,system-ui,sans-serif;text-decoration:none}#kembali:focus-visible{outline:4px solid #1673ff;outline-offset:2px}#kembali{display:none;position:absolute;z-index:40;top:max(8px,env(safe-area-inset-top));left:max(8px,env(safe-area-inset-left))}body[data-step=title] #kembali{display:flex}</style><a id="kembali" href="../"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M14.5 5 7.5 12l7 7" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>Semua game</a>
+</body></html>

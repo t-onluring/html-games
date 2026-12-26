@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<title>Rak game</title>
+<meta name="claude:search" content="Halaman depan berbahasa Indonesia untuk memilih satu dari delapan game browser: cerita, misteri, dan simulasi. Pemain menyaring menurut jenis, meminta dipilihkan acak, lalu mengetuk gambar game untuk bermain. Tampilannya kuning cerah dengan poster besar berwarna. Mirip katalog game, game launcher, atau portal game.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Grandstander:wght@900&family=Nunito:wght@600;800&family=Pacifico&family=Rubik:wght@900&family=Special+Elite&family=Yeseva+One&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffcb2e,#241038);--ink:light-dark(#2a1240,#fff3d1);--on:light-dark(#ffcb2e,#241038)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:600 16px/1.45 Nunito,system-ui,sans-serif;overflow-x:clip}
+header,main,footer{max-width:1320px;margin:auto;padding-inline:max(3vw,16px)}
+header{display:flex;flex-wrap:wrap;align-items:end;justify-content:space-between;gap:14px 32px;padding-block:clamp(18px,3vw,36px) clamp(14px,2vw,22px)}
+h1{margin:0;font:900 clamp(34px,5vw,52px)/1.05 Rubik,system-ui,sans-serif}
+header p{margin:6px 0 0}
+nav{display:flex;flex-wrap:wrap;gap:8px}
+button{min-height:44px;padding:8px 16px;border:2px solid var(--ink);border-radius:12px;background:none;color:inherit;font:800 16px/1.2 Nunito,system-ui,sans-serif;cursor:pointer}
+button[aria-pressed=true]{background:var(--ink);color:var(--on)}
+#acak{background:#d92b4b;border-color:#d92b4b;color:#fff}
+:focus-visible{outline:4px solid #1673ff;outline-offset:3px}
+main{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+a.g{position:relative;display:flex;flex-direction:column;border-radius:16px;overflow:hidden;background:var(--w);color:var(--t);text-decoration:none;transition:transform .16s}
+a.g[hidden]{display:none}
+a.g:hover{transform:translateY(-4px)}
+a.g img{display:block;width:100%;flex:1 0 auto;height:auto;aspect-ratio:var(--r,16/10);object-fit:cover;object-position:var(--p,50% 50%)}
+.k{padding:12px 16px 14px}
+h2{margin:0;font:var(--f);line-height:1.1}
+.k p{margin:5px 0 8px;font-size:15px;line-height:1.38}
+.k small{display:block;font-size:14px;font-weight:800}
+.lagi{position:absolute;top:10px;left:10px;padding:4px 10px;border-radius:8px;background:#fff;color:#2a1240;font-size:14px;font-weight:800}
+.pilih{outline:6px solid #d92b4b;outline-offset:3px}
+main:not(.saring) .besar{grid-area:span 2/span 2}
+main:not(.saring) .lebar{grid-column:span 2;--r:5/2}
+.besar h2{font-size:clamp(30px,3.4vw,46px)}
+main.saring .besar h2{font-size:30px}
+main.saring{grid-template-columns:repeat(3,minmax(0,1fr))}
+footer{padding-block:22px 34px;display:flex;flex-wrap:wrap;gap:4px 32px;font-size:15px}
+footer p{margin:0}
+@media(max-width:1000px){main{grid-template-columns:repeat(2,minmax(0,1fr))}main:not(.saring) .besar{grid-row:auto;--r:2/1}}
+@media(max-width:560px){
+ main,main.saring{grid-template-columns:minmax(0,1fr);gap:12px}
+ main:not(.saring) .besar,main:not(.saring) .lebar{grid-area:auto}
+ a.g:not(.besar){flex-direction:row;min-height:142px}
+ a.g:not(.besar) img{flex:0 0 40%;width:40%;height:auto;aspect-ratio:auto;object-position:var(--s,var(--p,50% 50%))}
+ a.g:not(.besar) .k{flex:1;align-self:center;padding:12px 14px}
+ a.g:not(.besar) h2{font-size:calc(var(--z)*.86)}
+ nav{gap:6px}nav button{padding-inline:11px}#acak{flex:1 0 auto}
+}
+@media(max-height:520px) and (orientation:landscape) and (min-width:561px){
+ header{padding-block:12px 10px;align-items:center}h1{font-size:30px}header p{display:none}
+ main,main.saring{grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+ main:not(.saring) .besar,main:not(.saring) .lebar{grid-area:auto;--r:16/10}
+ .k{padding:8px 11px 10px}.k p{display:none}.k small{margin-top:3px;font-size:13px}
+ h2,.besar h2,main.saring .besar h2{font-size:calc(var(--z)*.74)}
+}
+@media(prefers-reduced-motion:reduce){a.g{transition:none}}
+</style>
+</head>
+<body>
+<header>
+ <div><h1>Mau main apa?</h1><p>Delapan game gratis, langsung main tanpa akun.</p></div>
+ <nav aria-label="Saring game">
+  <button id="f-semua" data-j="" aria-pressed="true">Semua</button>
+  <button id="f-cerita" data-j="Cerita" aria-pressed="false">Cerita</button>
+  <button id="f-misteri" data-j="Misteri" aria-pressed="false">Misteri</button>
+  <button id="f-simulasi" data-j="Simulasi" aria-pressed="false">Simulasi</button>
+  <button id="acak">Pilihkan untukku</button>
+ </nav>
+</header>
+<main id="rak"></main>
+<footer><p>Angka usia adalah saran, bukan klasifikasi resmi.</p><p>Data peta Ojol Rush: © kontributor <a href="https://www.openstreetmap.org/copyright" style="color:inherit">OpenStreetMap</a></p></footer>
+<script>
+{
+// true: kartu membuka folder game di situs ini.
+const DI_GITHUB = true;
+const A = 'https://claude.ai/artifact/';
+// w = warna kartu, t = warna teks, f = huruf judul, z = ukuran judul, p/s = titik fokus gambar (lebar/HP)
+const GAME = [
+ {id:'ojol-rush', nama:'Ojol Rush', a:'DSpb4Ew4dZWNg2qCzweikq', jenis:'Simulasi', usia:10, isi:'Antar penumpang dan makanan menembus macetnya Bintaro. Nyelip, klakson, lalu cari jalan pintas lewat gang.', w:'#04663a', t:'#fff', f:'900 30px Rubik,sans-serif', z:30, k:'besar'},
+ {id:'nanti-jadi-apa', nama:'Nanti Jadi Apa?', a:'LDAwxddcxzbZtZctAAidae', jenis:'Cerita', usia:7, isi:'Jelajahi sekolah dari TK sampai kuliah, temukan hal yang kamu suka, lalu lihat profesi yang mungkin cocok.', w:'#17605e', t:'#fff', f:'900 28px Grandstander,sans-serif', z:28, k:'lebar', p:'50% 0%', s:'50% 50%'},
+ {id:'i-become-the-queen', nama:'I Become the Queen', a:'AXrxLZQbzsYpGF6LWnZxjA', jenis:'Cerita', usia:10, isi:'Enam jalan karier menuju takhta. Yakinkan dewan untuk menjadikanmu ratu.', w:'#8c1035', t:'#fff', f:'400 25px "Yeseva One",serif', z:25},
+ {id:'warkop-ngebul', nama:'Warkop Ngebul', a:'92ZxHR4TLdBhfLCp2QiFT5', jenis:'Simulasi', usia:7, isi:'Racik kopi dan mi sebelum pelanggan habis sabar, lalu besarkan warungmu.', w:'#c23a22', t:'#fff', f:'400 32px "Bebas Neue",sans-serif', z:32},
+ {id:'detektif-senja', nama:'Detektif Senja', a:'Qp1uNDuLB1jKKAEVqRTXyU', jenis:'Misteri', usia:13, isi:'Empat detektif muda, 35 episode kasus, dan seorang sahabat yang hilang.', w:'#16255c', t:'#fff', f:'400 32px "Bebas Neue",sans-serif', z:32},
+ {id:'lonceng-1313', nama:'Lonceng 13.13', a:'PZ9SUGdjnZaprbXa8oKf2W', jenis:'Misteri', usia:13, isi:'Lonceng tua sekolah berdentang lagi. Pilih satu dari tiga murid dan cari tahu sebabnya.', w:'#4c2a6b', t:'#fff', f:'400 25px "Special Elite",monospace', z:25},
+ {id:'misteri-vila-cemara', nama:'Misteri Vila Cemara', a:'Q3whNbx5yX44KPqiZUZjVQ', jenis:'Misteri', usia:10, isi:'Kotak musik perak lenyap saat listrik padam. Ada lima tersangka.', w:'#12182b', t:'#fff', f:'400 23px "Special Elite",monospace', z:23, p:'60% 60%', s:'66% 70%'},
+ {id:'brew-and-bite', nama:'Brew & Bite', a:'VBRREg3FTrkrVLyYK91ic8', jenis:'Simulasi', usia:7, isi:'Kelola kafe mungil, masak, rawat kucing, lalu beli rumah impian.', w:'#f6efe4', t:'#4a2413', f:'400 25px Pacifico,cursive', z:25, p:'40% 50%', s:'40% 50%'}
+];
+const $ = q => document.querySelector(q), $$ = q => [...document.querySelectorAll(q)];
+const KUNCI = 'rakGame_terakhir';
+const aman = s => s.replace(/&/g, '&amp;');
+let akhir = null;
+try { akhir = localStorage.getItem(KUNCI) } catch {}
+$('#rak').innerHTML = GAME.map(g => `<a class="g ${g.k || ''}" id="${g.id}" data-j="${g.jenis}" href="${DI_GITHUB ? g.id + '/' : A + g.a}"
+ style='--w:${g.w};--t:${g.t};--f:${g.f};--z:${g.z}px${g.p ? ';--p:' + g.p : ''}${g.s ? ';--s:' + g.s : ''}'>
+ <img src="img/${g.id}.jpg" alt=""><div class="k"><h2>${aman(g.nama)}</h2><p>${g.isi}</p><small>${g.jenis} · usia ${g.usia}+</small></div></a>`).join('');
+const tanda = () => { $$('.lagi').forEach(e => e.remove()); const e = akhir && document.getElementById(akhir); if (e) e.insertAdjacentHTML('beforeend', '<span class="lagi">Terakhir dimainkan</span>') };
+tanda();
+$$('.g').forEach(e => e.addEventListener('click', () => { akhir = e.id; try { localStorage.setItem(KUNCI, akhir) } catch {} tanda() }));
+const bersih = () => $$('.pilih').forEach(e => e.classList.remove('pilih'));
+$$('nav [data-j]').forEach(b => b.addEventListener('click', () => {
+ bersih();
+ $$('nav [data-j]').forEach(x => x.setAttribute('aria-pressed', x === b));
+ $$('.g').forEach(e => e.hidden = !!b.dataset.j && e.dataset.j !== b.dataset.j);
+ $('#rak').classList.toggle('saring', !!b.dataset.j);
+}));
+$('#acak').addEventListener('click', () => {
+ const lama = $('.pilih'), ada = $$('.g').filter(e => !e.hidden && e !== lama);
+ bersih();
+ const e = ada[Math.floor(Math.random() * ada.length)];
+ e.classList.add('pilih');
+ e.focus({preventScroll: true});
+ e.scrollIntoView({block: 'center', behavior: matchMedia('(prefers-reduced-motion:reduce)').matches ? 'auto' : 'smooth'});
+});
+}
+</script>
+</body>
+</html>

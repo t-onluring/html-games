@@ -1,0 +1,447 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Lonceng 13.13 — Misteri SMA Purnakala</title>
+<meta name="claude:search" content="Game misteri sekolah bergaya visual novel dalam empat bab. Pemain memilih satu dari tiga murid kelas XII, menyelidiki lonceng tua yang berbunyi pukul 13.13 dan surat ungu dari Penjaga Lonceng, mengumpulkan petunjuk di koridor, ruang musik, perpustakaan, dan menara lonceng. Di akhir ada plot twist yang berbeda untuk tiap karakter, dengan dua pilihan ending.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Crimson+Pro:ital,wght@0,400;0,600;0,700;1,400&family=Special+Elite&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#0d0c16;--panel:#17162a;--panel2:#201e38;--line:#34315a;--ink:#ece6da;--muted:#9a96b6;--gold:#e9b949;--violet:#a07ae8;--red:#d0504a;--green:#62b483;--paper:#efe5cf;--pink:#2b2418;--type:"Special Elite",monospace}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;background:radial-gradient(ellipse at 50% -20%,#2c2350 0%,var(--bg) 65%) fixed;color:var(--ink);font:18px/1.55 "Crimson Pro",Georgia,serif}
+button{font:inherit;color:inherit;cursor:pointer}
+button:disabled{opacity:.4;cursor:not-allowed}
+:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+main{max-width:720px;margin:auto;padding:12px 14px 50px}
+h1{font:400 clamp(2.1rem,9vw,3.4rem)/1 var(--type);color:var(--gold);margin:.15em 0;text-shadow:0 0 26px #e9b94940}
+.kicker{font:13px var(--type);letter-spacing:.22em;text-transform:uppercase;color:var(--violet);margin:18px 0 0}
+.title{font:400 1.6rem var(--type);margin:6px 0 12px}
+.muted{color:var(--muted)}
+.primary,.ghost,.danger{border-radius:10px;padding:13px 20px;font-weight:600;border:1px solid transparent;transition:transform .15s}
+.primary{background:var(--gold);color:#1a1408;box-shadow:0 4px 20px #e9b94933}
+.ghost{background:var(--panel2);border-color:var(--line)}
+.danger{background:var(--red);color:#fff}
+.primary:not(:disabled):hover,.ghost:hover,.danger:not(:disabled):hover{transform:translateY(-2px)}
+.paper{background:var(--paper);color:var(--pink);border-radius:4px;padding:16px 18px;box-shadow:0 10px 30px #0009,inset 0 0 40px #b8a07a55;position:relative}
+#toast{position:fixed;left:50%;bottom:20px;transform:translate(-50%,30px);opacity:0;z-index:9;background:var(--violet);color:#fff;font:15px var(--type);padding:9px 16px;border-radius:30px;box-shadow:0 6px 20px #0008;transition:.3s;pointer-events:none}
+#toast.show{transform:translate(-50%,0);opacity:1}
+</style>
+
+<style>
+.cover{text-align:center}
+.cover svg{width:100%;display:block;border-radius:14px;box-shadow:0 20px 50px #000b}
+.cover .paper{text-align:left;margin:16px 0 20px;transform:rotate(-.5deg)}
+.chars{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:12px;margin-top:14px}
+.char{position:relative;background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:0 0 14px;text-align:left;overflow:hidden;transition:transform .2s,border-color .2s}
+.char:hover{transform:translateY(-4px);border-color:var(--gold)}
+.char svg{display:block;width:100%;height:170px;background:linear-gradient(#2a2650,#17162a)}
+.char b{display:block;font:400 1.4rem var(--type);padding:8px 14px 0}
+.char small{display:block;padding:0 14px;color:var(--gold);font-size:.9rem}
+.char p{margin:6px 14px 0;font-size:.98rem;color:var(--muted)}
+.badge{position:absolute;top:10px;right:10px;background:var(--green);color:#08140d;font:12px var(--type);padding:3px 8px;border-radius:20px}
+</style>
+
+<style>
+.top{display:flex;align-items:center;gap:10px;margin-bottom:10px}
+.tag{flex:1;font:13px var(--type);letter-spacing:.1em;text-transform:uppercase;color:var(--gold);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.nbtn{background:var(--panel2);border:1px solid var(--line);border-radius:20px;padding:5px 12px;font:13px var(--type)}
+.stage{position:relative;border-radius:14px;overflow:hidden;border:1px solid var(--line);box-shadow:0 18px 40px #000a;background:#000}
+.stage>svg{display:block;width:100%}
+.sprites{position:absolute;inset:auto 0 0 0;height:78%;display:flex;justify-content:flex-end;align-items:flex-end;gap:0;padding-right:4%;pointer-events:none}
+.sprites svg{height:100%;width:auto;filter:drop-shadow(0 6px 12px #000a);transition:filter .3s,transform .3s;animation:in .35s ease-out}
+.sprites svg.dim{filter:brightness(.45) drop-shadow(0 6px 12px #000a);transform:scale(.94);transform-origin:bottom}
+@keyframes in{from{opacity:0;transform:translateY(10px)}}
+.spot{cursor:pointer}
+.spot:hover .ring,.spot:focus-visible .ring{stroke:#fff}
+.spot:focus{outline:none}
+.ring{fill:#e9b94922;stroke:var(--gold);stroke-width:2.5;transform-box:fill-box;transform-origin:center;animation:pulse 1.6s ease-in-out infinite}
+@keyframes pulse{50%{transform:scale(1.25);opacity:.6}}
+.chap{position:absolute;inset:0;display:grid;place-content:center;text-align:center;background:#06050ccc;animation:in .5s}
+.chap span{font:14px var(--type);letter-spacing:.3em;color:var(--violet);text-transform:uppercase}
+.chap b{font:400 clamp(1.8rem,7vw,2.8rem) var(--type);color:var(--gold);display:block;margin:6px 0}
+.chap i{color:var(--muted)}
+</style>
+
+<style>
+.box{position:relative;margin-top:12px;background:linear-gradient(var(--panel2),var(--panel));border:1px solid var(--line);border-radius:14px;padding:18px 18px 14px;min-height:150px;cursor:pointer;box-shadow:0 10px 30px #0007}
+.box.static{cursor:default}
+.name{position:absolute;top:-14px;left:16px;font:14px var(--type);padding:4px 12px;border-radius:8px;background:var(--violet);color:#fff}
+.say{margin:4px 0 0;font-size:1.13rem;min-height:3.2em}
+.say.narr{font-style:italic;color:#d8d2e8}
+.say.letter{font-family:var(--type);color:var(--violet);font-size:1.02rem}
+.next{position:absolute;right:14px;bottom:8px;font:13px var(--type);color:var(--gold);animation:blink 1.2s infinite}
+@keyframes blink{50%{opacity:.3}}
+.choices{display:grid;gap:8px;margin-top:12px}
+.choices button{text-align:left;background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:11px 14px}
+.choices button:hover{border-color:var(--gold)}
+.row{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:12px;flex-wrap:wrap}
+.count{font:14px var(--type);color:var(--gold)}
+</style>
+
+<style>
+.modal{position:fixed;inset:0;z-index:8;background:#05040bdd;display:grid;place-items:center;padding:16px;animation:in .25s}
+.modal .paper{width:min(560px,100%);max-height:85vh;overflow:auto;background-image:repeating-linear-gradient(transparent 0 33px,#a9c1d966 33px 34px);padding:18px 18px 18px 46px;font:15px/34px var(--type)}
+.modal .paper::before{content:"";position:absolute;left:32px;top:0;bottom:0;width:1px;background:#d0706a99}
+.modal h3{margin:0;font:400 1.3rem/34px var(--type)}
+.modal ol{margin:0;padding-left:18px}
+.modal em{color:#7a5aa0;font-style:normal}
+.picks{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.pick{position:relative;background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:0 0 8px;overflow:hidden}
+.pick svg{display:block;width:100%;height:120px;background:linear-gradient(#2a2650,#17162a)}
+.pick.on{border-color:var(--red);box-shadow:0 0 0 2px var(--red)}
+.ev{display:block;width:100%;text-align:left;background:var(--paper);color:var(--pink);border:2px solid transparent;border-radius:6px;padding:9px 12px;margin:7px 0;font:14px var(--type)}
+.ev.on{border-color:var(--red)}
+.ev.on::before{content:"📌 "}
+h4{font:13px var(--type);letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin:20px 0 6px}
+</style>
+
+<style>
+.twist{text-align:center}
+.twist .hero{position:relative;width:190px;margin:8px auto 4px}
+.twist .hero svg{width:100%;display:block}
+.cards{display:grid;gap:10px;text-align:left;margin:14px 0}
+.cards .paper{opacity:0;animation:card .5s ease-out forwards;font-size:1.02rem}
+.cards .paper small{display:block;font:12px var(--type);color:#8a5ab0;letter-spacing:.1em;text-transform:uppercase}
+@keyframes card{from{opacity:0;transform:translateY(12px) rotate(-1deg)}to{opacity:1}}
+.truth{text-align:left;border-left:3px solid var(--red);padding:6px 0 6px 14px;font-size:1.12rem;margin:16px 0;opacity:0;animation:card .6s ease-out forwards}
+.stamp{position:absolute;left:50%;top:55%;transform:translate(-50%,-50%) rotate(-12deg);border:3px solid currentColor;color:var(--red);font:17px var(--type);text-transform:uppercase;padding:3px 10px;white-space:nowrap;background:#0d0c16cc;animation:stamp .45s cubic-bezier(.2,1.6,.4,1) both}
+.stamp.good{color:var(--green)}
+@keyframes stamp{from{transform:translate(-50%,-50%) rotate(-12deg) scale(2.3);opacity:0}}
+.endlist{display:flex;justify-content:center;gap:10px;margin:14px 0;flex-wrap:wrap}
+.endlist span{font:13px var(--type);padding:5px 10px;border-radius:20px;background:var(--panel2);border:1px solid var(--line)}
+.endlist span.ok{border-color:var(--green);color:var(--green)}
+.btns{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
+</style>
+<style>
+/* ===== ADAPTIF: SEMUA LAYAR & LANDSCAPE ===== */
+@media (pointer:coarse){.nbtn{min-height:38px;padding:5px 16px}}
+@media (orientation:landscape) and (min-width:560px){
+ main{max-width:min(1500px,100%);padding-bottom:12px}
+ main.two{--sw:min(58vw,calc((100vh - 72px)*1.66),1150px);--sw:min(58vw,calc((100dvh - 72px)*1.66),1150px);display:grid;grid-template-columns:var(--sw) minmax(0,1fr);grid-template-rows:repeat(9,auto) 1fr;column-gap:18px;max-width:min(100%,calc(var(--sw) + 760px))}
+ main.two>*{grid-column:2;min-width:0}
+ main.two>.kiri{grid-column:1;grid-row:2/-1;align-self:start;position:sticky;top:8px}
+ main.two>.penuh{grid-column:1/-1;grid-row:1}
+ main{padding-top:8px}
+ .two .top{margin-bottom:8px}
+ .two .box{margin-top:14px;min-height:calc(var(--sw)*.6 - 14px);display:flex;flex-direction:column}
+ .two .box .row{margin-top:auto;padding-top:10px}.two .box .choices{margin-top:auto;padding-top:10px}
+ main.two[data-v=tuduh]{--sw:46vw;max-width:1200px}
+ .two h4{margin:4px 0}.two .title{margin:2px 0 8px}.two .kicker{margin-top:4px}
+ 
+ .cover{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);grid-template-rows:1fr repeat(8,auto) 1fr;column-gap:24px;min-height:calc(100vh - 40px);min-height:calc(100dvh - 40px)}
+ .cover>*{grid-column:2;min-width:0}
+
+ .cover>:nth-child(2){grid-row:2}
+ .cover>:nth-child(3){grid-row:3}
+ .cover>:nth-child(4){grid-row:4}
+ .cover>:nth-child(5){grid-row:5}
+ .cover>:nth-child(6){grid-row:6}
+ .cover>:nth-child(7){grid-row:7}
+ .cover>:nth-child(8){grid-row:8}
+ .cover>:nth-child(9){grid-row:9}
+ .cover>svg{grid-column:1;grid-row:1/-1;align-self:center}
+ .cover>button{justify-self:center}
+ 
+ .twist{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,3fr);grid-template-rows:1fr repeat(8,auto) 1fr;column-gap:24px;min-height:calc(100vh - 40px);min-height:calc(100dvh - 40px)}
+ .twist>*{grid-column:2;min-width:0}
+
+ .twist>:nth-child(2){grid-row:2}
+ .twist>:nth-child(3){grid-row:3}
+ .twist>:nth-child(4){grid-row:4}
+ .twist>:nth-child(5){grid-row:5}
+ .twist>:nth-child(6){grid-row:6}
+ .twist>:nth-child(7){grid-row:7}
+ .twist>:nth-child(8){grid-row:8}
+ .twist>:nth-child(9){grid-row:9}
+ .twist>.hero{grid-column:1;grid-row:1/-1;align-self:center}
+ .twist>*{text-align:left}.twist .btns,.twist .endlist{justify-content:flex-start}.twist>button{justify-self:start}
+ .twist .hero{width:min(80%,calc(100dvh - 90px),380px);position:sticky;top:20px;align-self:start}
+ main[data-v=pilih]{max-width:1200px}.chars{grid-template-columns:repeat(3,minmax(0,1fr))}.char svg{height:min(38vh,300px)}
+}
+@media (orientation:landscape) and (min-width:560px) and (max-height:560px){
+ body{font-size:16px;line-height:1.4}
+ .kicker{margin-top:0}.title{font-size:1.3rem;margin:2px 0 6px}.primary,.ghost,.danger{padding:9px 14px}
+ .paper{padding:12px 14px}.cover .paper{margin:8px 0 12px}.cover h1{font-size:clamp(1.7rem,5.4vw,2.6rem)}
+ .box{padding:16px 12px 10px}.say{font-size:1.02rem}.choices button{padding:9px 10px}
+ .char svg{height:26vh}.char b{font-size:1.1rem;padding:4px 10px 0}.char small{padding:0 10px;font-size:.8rem}.char p{margin:4px 10px 0;font-size:.84rem;line-height:1.3}.char{padding-bottom:8px}[data-v=pilih] p.muted{margin:4px 0}
+ .pick svg{height:90px}
+}
+@media (max-width:420px){.pick svg{height:90px}.pick b{font-size:.88rem;line-height:1.15;display:inline-block}.pick small{font-size:.76rem;display:block;line-height:1.2}}
+@media (min-width:700px) and (orientation:portrait){main{max-width:900px}body{font-size:20px}}
+@media (min-width:1600px) and (min-height:850px){html{font-size:19px}body{font-size:22px}main{max-width:2050px!important}}
+@media (max-height:560px){.twist p.muted{margin:6px 0}.endlist{margin:6px 0}}
+@media (orientation:landscape) and (min-width:560px) and (min-height:700px){body{display:grid;grid-template-columns:minmax(0,1fr);align-content:center}main{width:100%}}
+@media (orientation:landscape) and (min-width:1200px) and (min-height:700px) and (max-width:1599px){body{font-size:20px}}
+</style>
+<style>
+/* ===== kembali ke layar awal ===== */
+.rumah{background:var(--panel2);border:1px solid var(--line);border-radius:20px;min-width:42px;min-height:36px;padding:3px 10px;font-size:16px;line-height:1;flex:none}
+.rumah.lepas{position:absolute;top:12px;right:14px;z-index:4}
+.pil{display:flex;gap:10px;flex-wrap:wrap;justify-content:center}
+.tanya{position:fixed;inset:0;z-index:20;background:#05040bdd;display:grid;place-items:center;padding:16px}
+.tanya>div{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:18px;max-width:420px;width:100%;max-height:92vh;overflow:auto;text-align:center}.tanya h3{margin:0 0 6px;font:400 1.4rem var(--type)}.tanya p{margin:0 0 14px}
+</style>
+<main id="app"></main>
+<div id="toast" role="status"></div>
+<div id="modal"></div>
+
+<script>
+/* ---------- gambar ---------- */
+const R=(x,y,w,h,f,o="")=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="${f}" ${o}/>`;
+const C=(x,y,r,f,o="")=>`<circle cx="${x}" cy="${y}" r="${r}" fill="${f}" ${o}/>`;
+const P=(d,f,o="")=>`<path d="${d}" fill="${f}" ${o}/>`;
+const lines=(d,c,w=1)=>P(d,"none",`stroke="${c}" stroke-width="${w}"`);
+const books=(x,y,w,rows)=>{let s="",cols=["#8a3b3b","#3b5a8a","#5a8a4a","#a8853a","#6a4a8a","#3a7a7a"];for(let r=0;r<rows;r++){let cx=x+4;while(cx<x+w-8){const bw=5+((cx*7+r*13)%6);const d=((cx+r)%3)*3;s+=R(cx,y+r*40+6+d,bw,30-d,cols[(cx+r)%6]);cx+=bw+1}s+=R(x,y+r*40+36,w,4,"#3a2814")}return s};
+const BG={
+ sampul:`<defs><linearGradient id="g0" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1a1238"/><stop offset=".6" stop-color="#6a3a6a"/><stop offset="1" stop-color="#e38a5a"/></linearGradient></defs>${R(0,0,400,240,"url(#g0)")}${C(320,60,22,"#ffd9a060")}
+  ${P("M0 200h400v40H0z","#120d18")}${R(40,130,320,75,"#1d1526")}${[60,95,130,250,285,320].map(x=>R(x,145,22,18,"#0d0a14")).join("")}${R(285,145,22,18,"#e9b94980")}
+  ${P("M170 130V70h60v60z","#1d1526")}${P("M160 72l40-34 40 34z","#140f1c")}${C(200,95,16,"#ece6da")}${lines("M200 95v-11M200 95l9 4","#1d1526",2.5)}${R(188,112,24,18,"#0d0a14")}
+  ${P("M10 205l14-60 14 60zM360 205l14-56 14 56z","#0b0910")}`,
+ koridor:`${R(0,0,400,240,"#7d7362")}${R(0,0,400,26,"#6a604f")}${R(0,190,400,50,"#4a4640")}${lines("M0 205h400M0 222h400M50 190l-20 50M130 190l-10 50M210 190v50M290 190l10 50M370 190l20 50","#0003")}
+  ${[20,52,84,116].map((x,i)=>R(x,68,30,122,i===2?"#5d7896":"#4f6a85",'stroke="#2c3e52" stroke-width="2"')+lines(`M${x+6} 80h18M${x+6} 85h18M${x+6} 90h18`,"#2c3e52",1.5)+R(x+22,125,3,12,"#c9c9c9")).join("")}
+  ${R(100,118,14,9,"#a07ae8",'transform="rotate(-12 107 122)"')}
+  ${R(172,56,96,72,"#9a7448",'stroke="#5a3e22" stroke-width="4"')}${R(180,64,36,46,"#efe5cf",'transform="rotate(-3 198 87)"')}${R(222,66,38,28,"#f0d070")}${R(222,98,38,22,"#cfe0ef")}${P("M184 92l28-8","none",'stroke="#c9463d" stroke-width="5" opacity=".8"')}
+  ${`<defs><linearGradient id="g1" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5a3a6a"/><stop offset="1" stop-color="#f0a070"/></linearGradient></defs>`}${R(296,40,84,96,"url(#g1)",'stroke="#e8e2d0" stroke-width="5"')}${P("M326 136V88h10v-12l6-9 6 9v12h10v48z","#2a1d30")}${C(342,98,4,"#e9b949")}${lines("M338 40v96M296 88h84","#e8e2d0",3)}`,
+ musik:`${R(0,0,400,240,"#5a2f3a")}${R(0,150,400,90,"#3e2c25")}${lines("M0 170h400M0 195h400M0 220h400","#0003")}${R(0,148,400,4,"#2a1a18")}
+  ${R(150,22,110,6,"#6b4a30")}${R(160,0,90,22,"#4a2530")}${P("M120 40q4-10 10 0v18","none",'stroke="#d9b38a" stroke-width="3"')}${C(120,58,4,"#d9b38a")}${P("M300 40q4-10 10 0v14","none",'stroke="#d9b38a" stroke-width="3"')}${C(300,54,4,"#d9b38a")}
+  ${R(160,40,90,6,"#6b4a30")}${R(178,18,54,22,"#2c3a2c",'rx="4"')}${R(198,24,14,4,"#b0905a")}
+  ${R(26,108,140,80,"#15131a",'rx="4"')}${R(32,116,128,18,"#f2f0ea")}${[40,52,72,84,96,116,128,148].map(x=>R(x,116,6,11,"#15131a")).join("")}${R(30,188,6,30,"#15131a")}${R(156,188,6,30,"#15131a")}
+  ${R(60,196,72,9,"#2a2028",'rx="2"')}${R(66,205,4,22,"#2a2028")}${R(122,205,4,22,"#2a2028")}
+  ${R(280,66,100,128,"#6b4a30")}${R(290,76,80,108,"#9fc3d6",'opacity=".3"')}${R(290,128,80,4,"#6b4a30")}${P("M316 126v-14l-8-14h24l-8 14v14z","#e9b949")}${P("M346 182v-12l-6-12h18l-6 12v12z","#c0c0c0")}${lines("M292 150l72-10","#ffffffcc",1.4)}`,
+ perpus:`${R(0,0,400,240,"#3e3024")}${R(0,190,400,50,"#2c2118")}${lines("M0 210h400M0 228h400","#0003")}
+  ${R(14,20,126,166,"#5e4228")}${books(14,20,126,4)}${R(260,20,126,166,"#5e4228")}${books(260,20,126,4)}${R(42,60,18,26,"#a8302e")}${R(318,104,14,10,"#efe5cf",'transform="rotate(-20 325 109)"')}
+  ${`<defs><linearGradient id="g2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2a2a5a"/><stop offset="1" stop-color="#6a4a7a"/></linearGradient></defs>`}${R(165,30,70,80,"url(#g2)",'stroke="#7a5a3a" stroke-width="5"')}${lines("M200 30v80M165 70h70","#7a5a3a",3)}
+  ${R(146,170,118,12,"#7a5636")}${R(152,182,8,40,"#5a3e24")}${R(250,182,8,40,"#5a3e24")}${R(190,160,34,10,"#efe5cf",'transform="rotate(-6 207 165)"')}${R(232,148,4,22,"#3a5a3a")}${P("M222 150h24l-4-10h-16z","#2e6a4a")}${C(234,158,22,"#f0e0a020")}`,
+ menara:`<defs><linearGradient id="g3" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#241a48"/><stop offset=".7" stop-color="#8a4a6a"/><stop offset="1" stop-color="#f0956a"/></linearGradient></defs>${R(0,0,400,240,"url(#g3)")}
+  ${P("M0 200V170h30v-20h20v30h30v-40h25v50h40v-25h30v25h60v-35h25v35h40v-55h20v55h80v30z","#1a1222")}
+  ${R(0,0,400,16,"#2a1c16")}${R(0,0,22,240,"#2a1c16")}${R(378,0,22,240,"#2a1c16")}${R(22,40,356,8,"#3a2a1e")}${R(196,16,8,26,"#3a2a1e")}
+  ${P("M166 120q0-74 34-74t34 74l10 22h-88z","#b8923f")}${P("M156 142h88l-6 8h-76z","#8a6a28")}${C(200,154,8,"#6a5020")}${lines("M176 90q24-8 48 0","#d9b860",3)}
+  ${R(0,206,400,34,"#3a2a1e")}${lines("M0 212h400M60 206v34M160 206v34M260 206v34M360 206v34","#0004")}${R(292,196,24,14,"#a07ae8",'transform="rotate(8 304 203)"')}`
+};
+const PPL={
+ raka:{skin:"#e0ac80",hair:"#1f1a1c",style:"neat",out:"seragam",acc:["kacamata","pin"]},
+ sinta:{skin:"#d9a07a",hair:"#f1eee6",style:"hijab",out:"seragam",acc:[]},
+ bima:{skin:"#b9825a",hair:"#2a1e18",style:"messy",out:"seragam",acc:["headphone"]},
+ nara:{skin:"#e8b892",hair:"#2a1d24",style:"bob",out:"seragam",acc:["jepit"]},
+ darto:{skin:"#a8774f",hair:"#8d8d8d",style:"topi",out:"khaki",acc:["kumis"]},
+ wulan:{skin:"#d39a72",hair:"#7a2e3a",style:"hijab",out:"batik",acc:["kacamata"]}
+};
+function person(k,cls=""){const p=PPL[k];let s="";
+ if(p.style==="bob")s+=P("M30 88V52q0-36 30-36t30 36v36q-8 4-14 0V62H44v26q-6 4-14 0z",p.hair);
+ if(p.style==="hijab")s+=P("M24 112q-2-30 8-60q0-36 28-36t28 36q10 30 8 60z",p.hair,'stroke="#0002"');
+ const o={seragam:["#f6f5ef","#7d8088"],khaki:["#b49a62","#8a7444"],batik:["#7a4a2a","#d9a05a"]}[p.out];
+ s+=P("M10 150q4-42 50-44t50 44z",o[0],'stroke="#0002"');
+ if(p.out==="seragam")s+=lines("M46 106l14 16 14-16","#cfcfc6",3)+(p.style==="hijab"?"":P("M57 116h6l3 22-6 7-6-7z",o[1]))+R(18,134,84,3,"#0001");
+ if(p.out==="khaki")s+=R(70,122,14,12,o[1])+lines("M60 108v42",o[1]);
+ if(p.out==="batik")s+=[[28,132],[48,142],[70,128],[92,140],[60,122],[38,148],[84,148]].map(([x,y])=>C(x,y,3.5,o[1])).join("");
+ if(p.style!=="hijab")s+=R(51,72,18,22,p.skin);
+ s+=C(60,52,p.style==="hijab"?25:28,p.skin);
+ const hair={neat:"M32 52q-4-36 28-36t28 32q-20-2-32-14q-6 12-24 18z",messy:"M31 54q-6-40 29-38q35-2 29 38l-5-14-5 9-6-14-6 11-6-13-6 11-6-13-5 12z",bob:"M32 52q0-34 28-34t28 34q-6-10-16-10l-4 7-6-7-6 7-4-7q-14 0-20 10z",topi:"M28 40q2-26 32-26t32 26z",hijab:"M33 54q0-36 27-36t27 36q-6-24-27-24t-27 24z"}[p.style];
+ s+=P(hair,p.style==="topi"?"#4a5a3a":p.hair,p.style==="hijab"?'stroke="#0002"':"");
+ if(p.style==="topi")s+=R(24,36,62,7,"#3a4a2c",'rx="3"')+lines("M33 44q-3 10 1 16M87 44q3 10-1 16",p.hair,5);
+ if(p.style==="hijab")s+=P("M36 70q-4 34 24 44q28-10 24-44q-6 12-24 13q-18-1-24-13z",p.hair,'stroke="#0002"');
+ for(const a of p.acc)s+={kacamata:`<g fill="#fff1" stroke="#222" stroke-width="2"><circle cx="49" cy="53" r="8"/><circle cx="71" cy="53" r="8"/><path d="M57 53h6" fill="none"/></g>`,
+  pin:C(82,124,4,"#d4a72c",'stroke="#8a6a18"'),
+  headphone:lines("M32 104q28 18 56 0","#222",5)+R(26,96,11,15,"#c9463d",'rx="3"')+R(83,96,11,15,"#c9463d",'rx="3"'),
+  jepit:R(70,24,18,6,"#a07ae8",'rx="2" transform="rotate(-20 79 27)"'),
+  kumis:P("M48 63q12-6 24 0q-12 5-24 0z",p.hair)}[a];
+ return `<svg viewBox="0 0 120 150" class="${cls}" aria-hidden="true">${s}</svg>`}
+
+/* ---------- cerita ---------- */
+const CH={
+ raka:{name:"Raka",role:"Ketua OSIS, kelas XII",desc:"Rapi, ambisius, selalu memegang semua kunci.",
+  locker:"Di bawah tumpukan bukumu ada kunci kecil berkarat berlabel “Kas Festival”. Kamu yakin tidak pernah menaruhnya di sini.",lockerClue:"Kunci “Kas Festival” muncul di lokermu",
+  boxLabel:"Map di rak atas",box:"Buku kas OSIS dua tahun lalu. Halaman terakhir: uang festival “selisih, tidak ditemukan”. Di bawahnya ada paraf sekretaris OSIS saat itu.",boxClue:"Buku kas festival diparaf sekretaris OSIS",
+  diary:"“Uang kas hilang dan semua melihat ke arahku. Padahal R yang memegang kuncinya. Ia bilang akan membereskan semuanya. Ia tidak pernah bilang apa-apa.”",diaryClue:"Buku harian Laras: “R yang memegang kuncinya”",
+  truth:"Dua tahun lalu, kamu sekretaris OSIS. Kamu salah mencatat uang kas festival dan uangnya kurang. Saat sekolah mencari kambing hitam dan nama Laras disebut, kamu memilih diam.",
+  nara:"Kakakku tahu Kakak yang memegang kunci kas. Dia menunggu Kakak bicara. Tapi Kakak malah jadi Ketua OSIS.",
+  endA:"Senin pagi, mading memuat surat bertanda tangan Ketua OSIS: penjelasan lengkap soal uang kas festival dua tahun lalu, dan permintaan maaf kepada Laras Pramesti. Sorenya, Nara menunjukkan pesan dari kakaknya: “Terima kasih. Akhirnya.”"},
+ sinta:{name:"Sinta",role:"Redaktur mading, kelas XII",desc:"Penulis tajam yang tahu semua kabar sekolah.",
+  locker:"Di lokermu ada potongan mading lama berjudul besar: “SIAPA PERUSAK FESTIVAL?” Kamu kenal betul tata letaknya.",lockerClue:"Potongan artikel mading lama di lokermu",
+  boxLabel:"Map di rak atas",box:"Arsip mading. Draf artikel “Siapa Perusak Festival?” tanpa nama penulis, tapi ada coretan editor di pojoknya: “Terbitkan. — S.”",boxClue:"Draf artikel tanpa nama, coretan editor “S.”",
+  diary:"“Artikel itu tidak menyebut namaku, tapi semua orang tahu maksudnya. Aku kenal gaya tulisannya. Kami dulu duduk sebangku.”",diaryClue:"Buku harian Laras: penulisnya teman sebangkunya",
+  truth:"Dua tahun lalu, kamu teman sebangku Laras. Kamu mendengar gosip, menulisnya sebagai artikel tanpa nama, dan menerbitkannya. Sejak hari itu, satu sekolah menuduh Laras.",
+  nara:"Kakakku tidak sakit hati karena gosipnya. Dia sakit hati karena yang menulisnya adalah sahabatnya sendiri.",
+  endA:"Edisi mading berikutnya memuat tulisan pendek dengan nama lengkapmu: bantahan atas artikel dua tahun lalu, dan permintaan maaf untuk Laras Pramesti. Malamnya, Nara meneruskan pesan kakaknya: “Aku kangen duduk sebangku.”"},
+ bima:{name:"Bima",role:"Gitaris band sekolah, kelas XII",desc:"Santai, ramah, jarang memikirkan hal serius.",
+  locker:"Di lokermu ada pick gitar yang retak, bergambar logo band-mu. Pick itu hilang sejak dua tahun lalu.",lockerClue:"Pick gitar lamamu yang retak ada di loker",
+  boxLabel:"Tas di rak atas",box:"Tas gitar tua yang ditinggal. Ujung logamnya penyok, ada serpihan kaca kecil tersangkut di jahitannya, dan stiker band-mu masih menempel.",boxClue:"Tas gitar berstiker band-mu, ada serpihan kaca",
+  diary:"“Tas gitarnya menyenggol lemari, lalu ia lari. Aku bilang ke guru akulah yang menyenggolnya. Kupikir ia akan mengaku.”",diaryClue:"Buku harian Laras: ia melindungi anak bertas gitar",
+  truth:"Dua tahun lalu, tas gitarmu menghantam lemari dan piala festival pecah. Kamu panik lalu kabur. Laras melihatnya dan menanggung kesalahan itu supaya band-mu tetap boleh tampil.",
+  nara:"Kakakku melindungi Kakak. Dia cuma berharap Kakak berani bilang terima kasih. Atau maaf.",
+  endA:"Di pentas seni berikutnya, sebelum lagu pertama, kamu mengambil mikrofon dan menceritakan apa yang sebenarnya terjadi pada piala itu. Di bangku penonton, Nara merekam semuanya untuk kakaknya. Balasannya singkat: “Lagunya bagus. Ceritanya lebih bagus.”"}
+};
+const NM={nara:"Nara",darto:"Pak Darto",wulan:"Bu Wulan",surat:"Surat ungu"};
+const c=()=>CH[S.c],n=()=>c().name;
+const N={
+ b1:{type:"bab",bg:"koridor",n:"Bab 1",title:"Lonceng 13.13",sub:"Lonceng itu rusak sejak dua tahun lalu. Hari ini ia berbunyi lagi.",next:"k1"},
+ k1:{bg:"koridor",t:"Senin, pukul 13.13. Di tengah pelajaran, lonceng tua di menara sekolah berdentang tiga belas kali.",next:"k2"},
+ k2:{bg:"koridor",t:"Padahal semua orang tahu lonceng itu rusak sejak festival sekolah dibatalkan, dua tahun lalu.",next:"k3"},
+ k3:{bg:"koridor",t:()=>`Saat istirahat, ${n()} membuka loker. Sebuah amplop ungu terselip di antara buku-bukunya.`,next:"k4"},
+ k4:{bg:"koridor",who:"surat",t:"“Lonceng berbunyi untuk yang lupa. Temukan aku sebelum Jumat, pukul 13.13.” — Penjaga Lonceng",next:"k5"},
+ k5:{bg:"koridor",t:()=>`${n()} buru-buru menyimpan amplop itu ke saku. Tidak ada yang melihat. Setidaknya, begitulah pikirnya.`,next:"k6"},
+ k6:{bg:"koridor",sp:["nara"],who:"nara",t:()=>`Kak ${n()}! Kakak dapat surat ungu juga, ya? Eh... maksudku, tadi pagi aku lihat ada yang menaruh amplop di loker Kakak.`,clue:["slip","Nara menyebut “surat ungu” padahal amplopnya sudah di saku"],next:"k7"},
+ k7:{bg:"koridor",sp:["nara"],who:"nara",t:"Aku Nara, kelas X-3, murid pindahan. Aku suka cerita misteri. Boleh aku bantu menyelidiki?",next:"k8"},
+ k8:{bg:"koridor",sp:["nara"],who:"me",t:"Apa jawabanmu?",ch:[["“Boleh. Ayo kita mulai.”","k9"],["“Kamu tahu dari mana amplopnya ungu?”","k8b"]]},
+ k8b:{bg:"koridor",sp:["nara"],who:"nara",t:"Hah? Ya... kan kelihatan dari ujungnya, Kak. Udah, ayo periksa koridor!",next:"k9"},
+ k9:{type:"cari",bg:"koridor",sp:[],t:"Periksa koridor. Ketuk tanda yang berdenyut.",spots:[
+   {id:"loker",x:107,y:122,label:"Loker",t:()=>c().locker,clue:()=>c().lockerClue,mine:1},
+   {id:"mading",x:220,y:92,label:"Papan mading",t:"Poster lama yang pudar: “Festival Purnakala, 13 Januari”. Di atasnya ada cap merah: DIBATALKAN.",clue:"Festival batal pada 13 Januari, dua tahun lalu"},
+   {id:"jendela",x:342,y:104,label:"Jendela",t:"Dari sini menara lonceng terlihat. Pintunya dikunci gembok baru yang masih mengilap.",clue:"Gembok menara masih baru"}],next:"k10"},
+ k10:{bg:"koridor",t:"Pukul 13.13. Tanggal 13. Semuanya seperti sengaja disusun. Tapi untuk siapa?",next:"b2"},
+
+ b2:{type:"bab",bg:"musik",n:"Bab 2",title:"Ruang Musik",sub:"Di ruangan inilah semuanya dimulai.",next:"m1"},
+ m1:{bg:"musik",t:"Ruang musik hampir tidak pernah dipakai lagi. Debunya tebal, kecuali di satu tempat: bangku piano.",next:"m2"},
+ m2:{bg:"musik",sp:["darto"],who:"darto",t:"Kalian cari apa? Dulu ruangan ini ramai. Sampai piala festival itu pecah.",next:"m3"},
+ m3:{bg:"musik",sp:["darto"],who:"darto",t:"Semua bilang Laras yang memecahkannya, anak kelas sepuluh waktu itu. Dia tidak membantah. Seminggu kemudian dia pindah sekolah.",clue:["laras","Laras dituduh memecahkan piala, lalu pindah sekolah"],next:"m4"},
+ m4:{bg:"musik",sp:["darto"],who:"darto",t:"Kunci menara? Cuma saya yang pegang. Dulu Laras sering pinjam. Katanya suka lihat kota dari atas.",next:"m5"},
+ m5:{bg:"musik",sp:["nara","darto"],who:null,t:()=>`Pulpen di tangan Nara terjatuh dan menggelinding ke kaki ${n()}. Tintanya ungu.`,clue:["pen","Nara memakai pulpen bertinta ungu"],next:"m6"},
+ m6:{bg:"musik",sp:["nara"],who:"nara",t:"Ah, maaf, maaf! Ayo, Kak, kita periksa ruangannya.",next:"m7"},
+ m7:{type:"cari",bg:"musik",sp:[],t:"Periksa ruang musik.",spots:[
+   {id:"piano",x:96,y:200,label:"Bangku piano",t:()=>`Di bawah bangku ada foto kelas dua tahun lalu. Satu anak perempuan dilingkari tinta ungu: “Laras”. ${n()} juga ada di foto itu, berdiri tepat di sebelahnya.`,clue:"Foto kelas lama: kamu sekelas dengan Laras"},
+   {id:"lemari",x:330,y:146,label:"Lemari piala",t:"Piala festival sudah diganti yang baru. Ada goresan panjang di kaca lemari, kira-kira setinggi pinggang.",clue:"Goresan di lemari piala setinggi pinggang"},
+   {id:"kotak",x:205,y:28,label:()=>c().boxLabel,t:()=>c().box,clue:()=>c().boxClue,mine:1}],next:"m8"},
+ m8:{bg:"musik",sp:["nara"],who:"nara",t:"Kak... kenapa ya Penjaga Lonceng mengirim suratnya ke Kakak?",next:"m9"},
+ m9:{bg:"musik",t:()=>`${n()} tidak menjawab. Ada sesuatu di foto itu yang membuat dadanya terasa sesak.`,next:"b3"},
+
+ b3:{type:"bab",bg:"perpus",n:"Bab 3",title:"Perpustakaan",sub:"Yang sudah tertulis tidak bisa dihapus.",next:"p1"},
+ p1:{bg:"perpus",t:"Nara pamit sebentar ke kelas. Perpustakaan sepi. Bu Wulan sedang menata arsip lama.",next:"p2"},
+ p2:{bg:"perpus",sp:["wulan"],who:"wulan",t:"Buku tahunan dua tahun lalu? Ada di rak arsip. Kamu bukan yang pertama mencarinya minggu ini.",next:"p3"},
+ p3:{bg:"perpus",sp:["wulan"],who:"wulan",t:"Murid baru itu juga meminjamnya. Siapa ya namanya... yang suka menulis pakai tinta ungu.",clue:["wulan","Bu Wulan: murid baru bertinta ungu sudah meminjam arsip"],next:"p4"},
+ p4:{type:"cari",bg:"perpus",sp:[],t:"Periksa perpustakaan.",spots:[
+   {id:"tahunan",x:51,y:73,label:"Buku tahunan",t:"Halaman kelas X-2: Laras Pramesti. Catatan kecil di bawah fotonya: “Pindah sekolah, 20 Januari.”",clue:"Nama lengkapnya: Laras Pramesti"},
+   {id:"daftar",x:207,y:165,label:"Daftar murid baru",t:"Daftar murid pindahan semester ini. Kelas X-3: Nara Pramesti.",clue:"Murid baru kelas X-3 bernama Nara Pramesti"},
+   {id:"diary",x:325,y:109,label:"Kertas terselip",t:()=>`Fotokopi halaman buku harian dengan tulisan tangan rapi: ${c().diary}`,clue:()=>c().diaryClue,mine:1}],next:"p5"},
+ p5:{bg:"perpus",t:"Pramesti. Nama itu terus terngiang. Besok hari Jumat.",next:"b4"},
+
+ b4:{type:"bab",bg:"menara",n:"Bab 4",title:"Menara Lonceng",sub:"Jumat, pukul 13.13.",next:"t1"},
+ t1:{bg:"menara",t:"Gembok menara terbuka. Di puncak, angin berembus dan lonceng tua bergoyang pelan.",next:"t2"},
+ t2:{bg:"menara",who:"surat",t:"“Kamu sudah sampai sejauh ini. Sebut namaku.” — Penjaga Lonceng",next:"tuduh"},
+ tuduh:{type:"tuduh",bg:"menara"},
+ x1:{bg:"menara",sp:["nara"],who:"nara",t:"...Iya, Kak. Akulah Penjaga Lonceng. Aku adiknya Laras.",next:"x2"},
+ x2:{bg:"menara",sp:["nara"],who:"nara",t:"Aku memperbaiki lonceng itu sendiri. Pak Darto meminjamkan kuncinya, karena dia juga tidak pernah percaya kakakku bersalah.",next:"x3"},
+ x3:{bg:"menara",sp:["nara"],who:"nara",t:"Tapi Kakak belum menanyakan hal yang paling penting. Kenapa surat itu cuma ada di loker Kakak?",next:"x4"},
+ x4:{bg:"menara",t:()=>`Tiba-tiba semua potongan cerita tersusun di kepala ${n()}.`,next:"twist"},
+ twist:{type:"twist",bg:"menara"},
+ x5:{bg:"menara",sp:["nara"],who:"nara",t:()=>c().nara,next:"x6"},
+ x6:{bg:"menara",sp:["nara"],who:"nara",t:"Aku tidak mau membalas dendam, Kak. Aku cuma mau Kakak ingat.",next:"x7"},
+ x7:{bg:"menara",sp:["nara"],who:"me",t:"Lonceng berdentang tiga belas kali. Apa yang kamu lakukan?",ch:[["Mengakui semuanya","endA"],["Menyangkal dan pergi","endB"]]},
+ endA:{type:"end",good:1},endB:{type:"end"}
+};
+const BAB={b1:"Bab 1 · Lonceng 13.13",b2:"Bab 2 · Ruang Musik",b3:"Bab 3 · Perpustakaan",b4:"Bab 4 · Menara Lonceng"};
+const SUS=[["darto","Pak Darto","Penjaga sekolah"],["wulan","Bu Wulan","Pustakawan"],["nara","Nara","Murid baru X-3"]];
+const NARA_PROOF=["slip","pen","wulan","daftar"];
+
+/* ---------- mesin ---------- */
+let S={c:null,node:"cover",clues:[],bab:"b1",who:"",picks:[],msg:"",fail:""};
+const app=document.getElementById("app");
+const T=v=>typeof v==="function"?v():v;
+let seen=[];try{seen=JSON.parse(localStorage.getItem("lonceng1313")||"[]")}catch(e){}
+function saveSeen(){if(!seen.includes(S.c))seen.push(S.c);try{localStorage.setItem("lonceng1313",JSON.stringify(seen))}catch(e){}}
+function toast(s){const t=document.getElementById("toast");t.textContent=s;t.classList.add("show");clearTimeout(toast.t);toast.t=setTimeout(()=>t.classList.remove("show"),2000)}
+function addClue(id,text,mine){if(S.clues.some(x=>x.id===id))return;S.clues.push({id,t:T(text),mine:!!mine,bab:BAB[S.bab].split(" · ")[1]});toast("✎ Petunjuk baru dicatat")}
+function go(id){S.node=id;S.msg="";S.fail="";if(BAB[id])S.bab=id;const nd=N[id];if(nd&&nd.clue)addClue(nd.clue[0],nd.clue[1]);if(nd&&nd.type==="tuduh"){S.who="";S.picks=[]}if(id==="twist")saveSeen();render();scrollTo({top:0})}
+
+let typing=null;
+function typeIn(el){const full=el.textContent;if(matchMedia("(prefers-reduced-motion: reduce)").matches)return;el.textContent="";let i=0;clearInterval(typing);
+ typing=setInterval(()=>{i+=2;el.textContent=full.slice(0,i);if(i>=full.length){clearInterval(typing);typing=null}},16);typeIn.full=full;typeIn.el=el}
+function advance(){if(typing){clearInterval(typing);typing=null;typeIn.el.textContent=typeIn.full;return}const nd=N[S.node];if(nd&&nd.next&&!nd.ch&&nd.type!=="cari")go(nd.next)}
+
+function stage(nd,inner=""){const sp=nd.sp||[];
+ let hs="";if(nd.type==="cari")hs=nd.spots.map(s=>{const f=S.clues.some(x=>x.id===s.id);return `<g class="spot" data-spot="${s.id}" tabindex="0" role="button" aria-label="${T(s.label)}">${f?C(s.x,s.y,10,"#62b483")+lines(`M${s.x-4} ${s.y}l3 3 5-6`,"#fff",2):`<circle class="ring" cx="${s.x}" cy="${s.y}" r="14"/>`}<circle cx="${s.x}" cy="${s.y}" r="24" fill="transparent"/></g>`}).join("");
+ return `<div class="stage"><svg viewBox="0 0 400 240" role="img" aria-label="${BAB[S.bab]}">${BG[nd.bg]}${hs}</svg>${sp.length?`<div class="sprites">${sp.map(k=>person(k,nd.who&&nd.who!==k&&nd.who!=="me"?"dim":"")).join("")}</div>`:""}${inner}</div>`}
+function topbar(){return `<div class="top"><span class="tag">${BAB[S.bab]}</span><button class="nbtn" data-act="buku">📓 ${S.clues.length}</button><button class="rumah" data-act="rumah" aria-label="Kembali ke layar awal" title="Layar awal">🏠</button></div>`}
+
+/* progres disimpan di perangkat supaya bisa dilanjutkan dari layar awal */
+const KEY="lonceng1313_main";let last=null;
+function simpan(){last=JSON.parse(JSON.stringify(S));try{localStorage.setItem(KEY,JSON.stringify(last))}catch(e){}}
+function hapus(){last=null;try{localStorage.removeItem(KEY)}catch(e){}}
+function muat(){try{const d=JSON.parse(localStorage.getItem(KEY)||"null");if(d&&CH[d.c]&&N[d.node]&&Array.isArray(d.clues))last=d}catch(e){}}
+function tanyaBaru(teks,ya){const d=document.createElement("div");d.className="tanya";d.innerHTML=`<div role="dialog" aria-label="Mulai baru"><h3>Mulai baru?</h3><p>${teks}</p><div class="pil"><button class="ghost" data-t="0">Batal</button><button class="danger" data-t="1">Ya, mulai baru</button></div></div>`;
+ d.onclick=e=>{const b=e.target.closest("[data-t]");if(!b&&e.target!==d)return;d.remove();if(b&&b.dataset.t==="1")ya()};document.body.appendChild(d);d.querySelector("button").focus()}
+function render(){const nd=N[S.node];if(S.c&&nd)simpan();let h="";
+ if(S.node==="cover"){
+  h=`<section class="cover"><svg viewBox="0 0 400 240" aria-hidden="true">${BG.sampul}</svg><p class="kicker">Misteri SMA Purnakala</p><h1>Lonceng 13.13</h1>
+  <div class="paper">Lonceng tua di menara sekolah sudah dua tahun tidak berbunyi. Lalu, suatu Senin pukul 13.13, ia berdentang lagi, dan surat ungu mulai muncul di loker.<br><br>Empat bab. Tiga karakter. Satu kebenaran yang berbeda untuk masing-masing.</div>
+  ${last?`<div class="pil"><button class="primary" data-act="lanjut">Lanjutkan · ${CH[last.c].name}</button><button class="ghost" data-act="baru">↻ Mulai baru</button></div>`:`<button class="primary" data-go="pilih">Mulai</button>`}</section>`;
+ }else if(S.node==="pilih"){
+  h=`<button class="rumah lepas" data-act="rumah" aria-label="Kembali ke layar awal" title="Layar awal">🏠</button><p class="kicker">Prolog</p><h2 class="title">Pilih karaktermu</h2><p class="muted">Pilih dengan hati-hati. Siapa kamu akan menentukan bagaimana cerita ini berakhir.</p>
+  <div class="chars">${Object.entries(CH).map(([k,v])=>`<button class="char" data-char="${k}">${person(k)}${seen.includes(k)?`<span class="badge">✓ terungkap</span>`:""}<b>${v.name}</b><small>${v.role}</small><p>${v.desc}</p></button>`).join("")}</div>`;
+ }else if(nd.type==="bab"){
+  h=topbar()+stage(nd,`<div class="chap"><span>${nd.n}</span><b>${nd.title}</b><i>${nd.sub}</i></div>`)+`<div class="box" data-adv><p class="say narr">Ketuk untuk memulai.</p><span class="next">▸</span></div>`;
+ }else if(nd.type==="cari"){
+  const got=nd.spots.filter(s=>S.clues.some(x=>x.id===s.id)).length,all=got===nd.spots.length;
+  h=topbar()+stage(nd)+`<div class="box static">${S.msg?`<p class="say" data-type>${S.msg}</p>`:`<p class="say narr">${nd.t}</p>`}
+   <div class="row"><span class="count">Petunjuk ${got}/${nd.spots.length}</span><button class="primary" data-go="${nd.next}" ${all?"":"disabled"}>Lanjut ▸</button></div></div>`;
+ }else if(nd.type==="tuduh"){
+  const ok=S.who&&S.picks.length===2;
+  h=topbar()+`<p class="kicker">Konfrontasi</p><h2 class="title">Siapa Penjaga Lonceng?</h2>${S.fail?`<div class="paper" style="margin-bottom:12px">${S.fail}</div>`:""}
+  <div class="picks">${SUS.map(([k,nm,r])=>`<button class="pick ${S.who===k?"on":""}" data-who="${k}" aria-pressed="${S.who===k}">${person(k)}<b>${nm}</b><br><small class="muted">${r}</small></button>`).join("")}</div>
+  <h4>Pilih 2 bukti · ${S.picks.length}/2</h4>${S.clues.map(x=>`<button class="ev ${S.picks.includes(x.id)?"on":""}" data-pick="${x.id}" aria-pressed="${S.picks.includes(x.id)}">${x.t}</button>`).join("")}
+  <button class="danger" style="width:100%;margin-top:12px" data-act="tuduh" ${ok?"":"disabled"}>Sebut namanya</button>`;
+ }else if(nd.type==="twist"){
+  const mine=S.clues.filter(x=>x.mine);
+  h=`<button class="rumah lepas" data-act="rumah" aria-label="Kembali ke layar awal" title="Layar awal">🏠</button><section class="twist"><p class="kicker">Plot twist</p><h2 class="title">Semua petunjuk mengarah padamu</h2>
+  <div class="hero">${person(S.c)}<span class="stamp">${n()}</span></div>
+  <div class="cards">${mine.map((x,i)=>`<div class="paper" style="animation-delay:${.4+i*.6}s"><small>${x.bab}</small>${x.t}</div>`).join("")}</div>
+  <p class="truth" style="animation-delay:${.6+mine.length*.6}s">${c().truth}</p>
+  <button class="primary" data-go="x5">Lanjut ▸</button></section>`;
+ }else if(nd.type==="end"){
+  h=`<button class="rumah lepas" data-act="rumah" aria-label="Kembali ke layar awal" title="Layar awal">🏠</button><section class="twist"><p class="kicker">${nd.good?"Ending A":"Ending B"}</p><h2 class="title">${nd.good?"Lonceng Terakhir":"Gema"}</h2>
+  <div class="hero">${person(S.c)}<span class="stamp ${nd.good?"good":""}">${nd.good?"Jujur":"Diam"}</span></div>
+  <div class="paper" style="text-align:left;margin:14px 0">${nd.good?c().endA:`${n()} turun dari menara tanpa sepatah kata. Sejak hari itu, setiap pukul 13.13, lonceng tua tetap berdentang. Tidak ada yang tahu untuk siapa, kecuali ${n()}.`}</div>
+  <p class="muted">Setiap karakter menyimpan rahasia yang berbeda. Kebenaran terungkap: ${seen.length}/3</p>
+  <div class="endlist">${Object.entries(CH).map(([k,v])=>`<span class="${seen.includes(k)?"ok":""}">${seen.includes(k)?"✓":"?"} ${v.name}</span>`).join("")}</div>
+  <div class="btns"><button class="primary" data-act="ulang">Pilih karakter lain</button>${nd.good?"":`<button class="ghost" data-go="x7">Ulangi pilihan</button>`}</div></section>`;
+ }else{
+  const who=nd.who,nm=who==="me"?n():NM[who];
+  const cls=!who?"narr":who==="surat"?"letter":"";
+  h=topbar()+stage(nd)+`<div class="box ${nd.ch?"static":""}" ${nd.ch?"":"data-adv"}>${nm?`<span class="name" style="${who==="me"?"background:var(--gold);color:#1a1408":who==="surat"?"background:#5a3a8a":""}">${nm}</span>`:""}
+   <p class="say ${cls}" data-type>${T(nd.t)}</p>${nd.ch?`<div class="choices">${nd.ch.map(([t,g])=>`<button data-go="${g}">${t}</button>`).join("")}</div>`:`<span class="next">ketuk ▸</span>`}</div>`;
+ }
+ app.innerHTML=h;const v=["cover","pilih"].includes(S.node)?S.node:nd.type||"dialog";app.dataset.v=v;app.className=["cover","pilih","twist","end"].includes(v)?"":"two";app.querySelector(":scope>.top")?.classList.add("penuh");app.querySelector(":scope>.stage,:scope>.picks")?.classList.add("kiri");const ty=app.querySelector("[data-type]");if(ty)typeIn(ty);
+}
+
+function buku(){const m=document.getElementById("modal");
+ m.innerHTML=`<div class="modal" data-close><div class="paper" role="dialog" aria-label="Buku catatan"><h3>Buku catatan · ${n()}</h3>${S.clues.length?`<ol>${S.clues.map(x=>`<li>${x.t} <em>(${x.bab})</em></li>`).join("")}</ol>`:"Belum ada petunjuk."}<button class="ghost" data-close style="margin-top:10px;font:14px var(--type);line-height:1.2">Tutup</button></div></div>`}
+
+app.addEventListener("click",e=>{const t=e.target.closest("[data-go],[data-char],[data-spot],[data-who],[data-pick],[data-act],[data-adv]");if(!t||t.disabled)return;const d=t.dataset;
+ if(d.go)go(d.go);
+ else if(d.char){S={c:d.char,node:"",clues:[],bab:"b1",who:"",picks:[],msg:"",fail:""};go("b1")}
+ else if(d.spot)spot(d.spot);
+ else if(d.who){S.who=d.who;keep()}
+ else if(d.pick){S.picks=S.picks.includes(d.pick)?S.picks.filter(x=>x!==d.pick):[...S.picks,d.pick].slice(-2);keep()}
+ else if(d.act==="buku")buku();
+ else if(d.act==="ulang")go("pilih");
+ else if(d.act==="rumah")go("cover");
+ else if(d.act==="lanjut"&&last){S=JSON.parse(JSON.stringify(last));render();scrollTo(0,0)}
+ else if(d.act==="baru")tanyaBaru("Cerita yang sedang berjalan dan petunjuknya akan dihapus, lalu kamu memilih karakter lagi. Rahasia karakter yang sudah terungkap tetap tercatat.",()=>{hapus();go("pilih")});
+ else if(d.act==="tuduh")judge();
+ else if("adv" in d)advance()});
+document.getElementById("modal").addEventListener("click",e=>{if(e.target.closest("[data-close]")&&(e.target.matches("[data-close]")))e.currentTarget.innerHTML=""});
+addEventListener("keydown",e=>{if(e.key==="Escape"){document.getElementById("modal").innerHTML="";return}
+ const s=e.target.closest&&e.target.closest(".spot");if(s&&(e.key==="Enter"||e.key===" ")){e.preventDefault();spot(s.dataset.spot);return}
+ if((e.key===" "||e.key==="Enter")&&!/BUTTON|A/.test(e.target.tagName)&&app.querySelector("[data-adv]")){e.preventDefault();advance()}});
+function keep(){const y=scrollY;render();scrollTo(0,y)}
+function spot(id){const s=N[S.node].spots.find(x=>x.id===id);addClue(id,s.clue,s.mine);S.msg=T(s.t);keep()}
+function judge(){
+ if(S.who==="nara"&&S.picks.every(p=>NARA_PROOF.includes(p)))return go("x1");
+ S.fail=S.who==="nara"?"Nara tersenyum tipis. “Buktinya mana, Kak? Itu belum membuktikan apa-apa.” Pilih bukti yang benar-benar mengarah pada Penjaga Lonceng."
+  :"Kamu menyebut namanya. Hanya angin yang menjawab. Lonceng tidak berbunyi. Sepertinya kamu keliru.";
+ S.picks=[];keep()}
+
+const hot=window.claude?.hot;
+hot?.snapshot?.(()=>({...S}));
+function start(d){muat();if(d&&d.node&&(d.node==="cover"||d.node==="pilih"||(d.c&&CH[d.c]&&N[d.node])))S={...S,...d};render()}
+hot?.ready?hot.ready(start):start(hot?.data??{});
+</script>
+<style>#kembali{align-items:center;gap:4px;width:max-content;min-height:44px;padding:6px 14px 6px 8px;border-radius:12px;background:#ffcb2e;color:#2a1240;font:800 15px/1.2 Nunito,system-ui,sans-serif;text-decoration:none}#kembali:focus-visible{outline:4px solid #1673ff;outline-offset:2px}#kembali{display:none;position:absolute;z-index:40;top:max(8px,env(safe-area-inset-top));left:max(8px,env(safe-area-inset-left))}body:has(#app[data-v=cover]) #kembali{display:flex}</style><a id="kembali" href="../"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M14.5 5 7.5 12l7 7" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>Semua game</a>
+</body>
+</html>
