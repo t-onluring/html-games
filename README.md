@@ -4,9 +4,8 @@ Kumpulan delapan game browser berbahasa Indonesia. Main di: https://t-onluring.g
 
 Halaman depan ada di `index.html`, dan setiap game ada di foldernya sendiri.
 
-## Bahan dengan lisensi sendiri
+## Hak cipta
 
-Lisensi MIT di repositori ini tidak mencakup bahan berikut:
+© 2026 t-onluring. Hak cipta dilindungi. Lihat [LICENSE](LICENSE).
 
-- `ojol-rush/bintaro.json`: data peta © kontributor OpenStreetMap, [ODbL 1.0](https://www.openstreetmap.org/copyright).
-- `nanti-jadi-apa`: bahan O*NET dan data BPS, dengan keterangan sumber dan lisensi di dalam game.
+Bahan pihak lain, seperti data peta, data pekerjaan, dan font, mengikuti lisensinya sendiri. Daftarnya ada di [BAHAN-PIHAK-LAIN.md](BAHAN-PIHAK-LAIN.md).
