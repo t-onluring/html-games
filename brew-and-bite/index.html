@@ -871,7 +871,9 @@ const FX=`<filter id="ds" x="-5%" y="-5%" width="110%" height="120%"><feDropShad
 <radialGradient id="lightC" cx=".5" cy=".2" r=".7"><stop offset="0" stop-color="#fff4d0" stop-opacity=".35"/><stop offset="1" stop-color="#fff4d0" stop-opacity="0"/></radialGradient>`;
 document.body.insertAdjacentHTML("afterbegin",`<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>${FX}</defs></svg>`);
 function saveCode(){save();const p={S,D,t:Date.now(),v:"KS2"};return "KS2-"+btoa(unescape(encodeURIComponent(JSON.stringify(p))))}
-function loadCode(c){try{c=(c||"").trim().replace(/^KS2-/,"").replace(/\s+/g,"");const d=JSON.parse(decodeURIComponent(escape(atob(c))));if(!d||!d.S||typeof d.S.money!=="number")throw 0;S=Object.assign(fresh(),d.S);S.cond=Object.assign(fresh().cond,d.S.cond||{});S.stock=Object.assign({},STOCK0,d.S.stock||{});D=d.D&&Array.isArray(d.D.ov)?d.D:null;if(D&&D.open)paused=true;save();return true}catch(e){return false}}
+/* kode simpanan bisa berasal dari orang lain: buang tanda yang bisa menjadi HTML sebelum isinya ditampilkan */
+const bersih=v=>typeof v==="string"?v.replace(/[<>"]/g,""):Array.isArray(v)?v.map(bersih):v&&typeof v==="object"?Object.fromEntries(Object.entries(v).map(([k,x])=>[bersih(k),bersih(x)])):v;
+function loadCode(c){try{c=(c||"").trim().replace(/^KS2-/,"").replace(/\s+/g,"");const d=bersih(JSON.parse(decodeURIComponent(escape(atob(c)))));if(!d||!d.S||typeof d.S.money!=="number")throw 0;S=Object.assign(fresh(),d.S);S.cond=Object.assign(fresh().cond,d.S.cond||{});S.stock=Object.assign({},STOCK0,d.S.stock||{});D=d.D&&Array.isArray(d.D.ov)?d.D:null;if(D&&D.open)paused=true;save();return true}catch(e){return false}}
 function flashSave(){const b=document.getElementById("svd");if(!b)return;b.classList.remove("on");void b.offsetWidth;b.classList.add("on")}
 document.body.insertAdjacentHTML("beforeend",`<div id="svd" aria-live="polite">💾 Tersimpan</div>`);
 document.addEventListener("visibilitychange",()=>{if(document.hidden)save()});
