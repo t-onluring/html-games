@@ -8,7 +8,7 @@ Bahan berikut bukan karya pemilik repositori ini dan tetap mengikuti lisensinya 
 | --- | --- | --- |
 | Data peta © kontributor OpenStreetMap, disederhanakan menjadi `ojol-rush/bintaro.json` | Ojol Rush | [ODbL 1.0](https://opendatacommons.org/licenses/odbl/1-0/), [keterangan hak cipta](https://www.openstreetmap.org/copyright) |
 | Skor minat pekerjaan dari [O*NET OnLine](https://www.onetonline.org/), U.S. Department of Labor, Employment and Training Administration (USDOL/ETA), sebagian diubah | Nanti Jadi Apa | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) |
-| 30 pernyataan O*NET Mini Interest Profiler, USDOL/ETA, naskah asli tanpa perubahan | Nanti Jadi Apa | [CC BY-ND 4.0](https://creativecommons.org/licenses/by-nd/4.0/) |
+| O*NET Interest Profiler Short Form (60 pernyataan) dan O*NET Mini Interest Profiler (30 pernyataan), USDOL/ETA, naskah asli tanpa perubahan | Nanti Jadi Apa | [CC BY-ND 4.0](https://creativecommons.org/licenses/by-nd/4.0/) |
 | Rata-rata upah buruh per lapangan usaha, Agustus 2026, Badan Pusat Statistik (BPS) | Nanti Jadi Apa | [Ketentuan penggunaan BPS](https://bps.go.id/id/term-of-use) |
 | Font Anton | Nanti Jadi Apa | [SIL OFL 1.1](lisensi/anton-OFL.txt) |
 | Font Atkinson Hyperlegible | Nanti Jadi Apa | [SIL OFL 1.1](lisensi/atkinsonhyperlegible-OFL.txt) |
