@@ -1,13 +1,69 @@
-# html-games
+# Lemari mainan keluarga
 
-Kumpulan delapan game browser berbahasa Indonesia. Main di: https://t-onluring.github.io/html-games/
+Kumpulan delapan game browser berbahasa Indonesia, disusun menurut usia. Gratis, tanpa akun, dan bisa dimainkan di HP, tablet, maupun komputer.
 
-Halaman depan ada di `index.html`, dan setiap game ada di foldernya sendiri.
+**[Main sekarang](https://t-onluring.github.io/html-games/)**
 
-Tiap game punya nomor versi sendiri (semver). Riwayatnya ada di [CHANGELOG.md](CHANGELOG.md).
+[![Halaman depan: lemari mainan dengan rak usia 7+, 10+, dan 13+](img/readme/halaman-depan.jpg)](https://t-onluring.github.io/html-games/)
+
+<details>
+<summary>Tampilan di HP</summary>
+
+<img src="img/readme/halaman-depan-hp.jpg" alt="Halaman depan di layar HP, tiap rak usia bisa digeser ke samping" width="320">
+
+</details>
+
+## Daftar game
+
+Angka usia adalah saran, bukan klasifikasi resmi.
+
+### Mulai 7 tahun
+
+| Game | Jenis | Tentang game ini |
+| --- | --- | --- |
+| [Nanti Jadi Apa?](https://t-onluring.github.io/html-games/nanti-jadi-apa/) | Cerita | Jelajahi sekolah dari TK sampai kuliah lewat puluhan mini-game, lalu lihat tiga profesi yang mungkin cocok. Hasilnya bahan obrolan, bukan tes psikologi. |
+| [Warkop Ngebul](https://t-onluring.github.io/html-games/warkop-ngebul/) | Simulasi | Racik kopi, teh, dan mi sebelum pelanggan habis sabar. Belanja bahan di pasar, lalu besarkan warungmu. |
+| [Brew & Bite](https://t-onluring.github.io/html-games/brew-and-bite/) | Simulasi | Jadi barista sekaligus juru masak di kafe mungil. Rekrut karyawan, rawat kucing, dan beli rumah impian. |
+
+### Mulai 10 tahun
+
+| Game | Jenis | Tentang game ini |
+| --- | --- | --- |
+| [Ojol Rush](https://t-onluring.github.io/html-games/ojol-rush/) | Simulasi | Antar penumpang dan makanan di Bintaro versi 3D, dengan nama jalan asli. Nyelip di kemacetan dan cari jalan pintas lewat gang. |
+| [I Become the Queen](https://t-onluring.github.io/html-games/i-become-the-queen/) | Cerita | Mulai sebagai gadis 7 tahun, pilih satu dari enam karier, lalu yakinkan dewan takhta untuk menjadikanmu ratu. |
+| [Misteri Vila Cemara](https://t-onluring.github.io/html-games/misteri-vila-cemara/) | Misteri | Kotak musik perak lenyap saat listrik padam. Periksa ruangan dengan senter dan tanyai lima tersangka. |
+
+### Mulai 13 tahun
+
+| Game | Jenis | Tentang game ini |
+| --- | --- | --- |
+| [Detektif Senja](https://t-onluring.github.io/html-games/detektif-senja/) | Misteri | Pilih satu dari empat detektif muda, pecahkan 35 episode kasus, dan cari sahabat yang hilang. |
+| [Lonceng 13.13](https://t-onluring.github.io/html-games/lonceng-1313/) | Misteri | Lonceng tua sekolah berdentang lagi. Pilih satu dari tiga murid dan cari tahu sebabnya dalam empat bab. |
+
+Bingung memilih? Sentuh kotak kado "Pilihkan untukku" di rak paling bawah.
+
+## Privasi
+
+Pembuat game tidak menerima data apa pun tentang pemain.
+
+- **Tanpa akun, iklan, dan pelacak.** Tidak ada login, analitik, atau cookie dari game.
+- **Progres tersimpan di browser perangkatmu.** Pilihan, hasil, dan nama panggilan di Ojol Rush tidak dikirim ke mana pun.
+- **Font dan mesin 3D disimpan di situs ini.** Saat bermain, browser tidak mengambil apa pun dari Google atau layanan lain.
+
+Yang perlu diketahui:
+
+- **GitHub mencatat alamat IP.** Situs ini berjalan di GitHub Pages, dan GitHub [menyimpan alamat IP setiap pengunjung untuk keamanan](https://docs.github.com/en/pages/getting-started-with-github-pages/what-is-github-pages). Pembuat game tidak bisa mematikan pencatatan itu.
+- **Perangkat bersama.** Siapa pun yang memakai browser yang sama bisa melihat progres dan hasil yang tersimpan, termasuk hasil Nanti Jadi Apa.
+- **Menghapus data.** Hapus data situs `t-onluring.github.io` di pengaturan browser. Semua progres ikut hilang dan tidak bisa dikembalikan.
+- **Tautan keluar.** Beberapa halaman menautkan sumber, misalnya O*NET dan OpenStreetMap. Setelah tautan dibuka, kebijakan privasi situs itu yang berlaku.
+
+## Isi repositori
+
+- `index.html`: halaman depan.
+- Satu folder untuk setiap game.
+- [CHANGELOG.md](CHANGELOG.md): riwayat versi tiap game, dengan pola [semver](https://semver.org/lang/id/).
+- [BAHAN-PIHAK-LAIN.md](BAHAN-PIHAK-LAIN.md): font, data, dan pustaka milik pihak lain beserta lisensinya.
 
 ## Hak cipta
 
-© 2026 t-onluring. Hak cipta dilindungi. Lihat [LICENSE](LICENSE).
-
-Bahan pihak lain, seperti data peta, data pekerjaan, dan font, mengikuti lisensinya sendiri. Daftarnya ada di [BAHAN-PIHAK-LAIN.md](BAHAN-PIHAK-LAIN.md).
+© 2026 t-onluring. Hak cipta dilindungi. Lihat [LICENSE](LICENSE). Bahan pihak lain mengikuti lisensinya sendiri.
