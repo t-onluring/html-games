@@ -255,8 +255,8 @@ function person(look,cls=""){const[sk,hr0,st,tp,ac=""]=look.split(","),a=ac.spli
  <linearGradient id="${id}c" x1="0" y1="0" x2=".25" y2="1"><stop offset="0" stop-color="${shade(tp,.18)}"/><stop offset="1" stop-color="${shade(tp,-.4)}"/></linearGradient></defs>`;
  if(st==="bob")s+=P("M30 88V52q0-36 30-36t30 36v36q-8 4-14 0V62H44v26q-6 4-14 0z",H);
  if(st==="long")s+=P("M27 118V52q0-36 33-36t33 36v66q-10 6-17 0V64H44v54q-7 6-17 0z",H);
- if(st==="hijab")s+=P("M24 112q-2-30 8-60q0-36 28-36t28 36q10 30 8 60z",H,'stroke="#0003"');
  if(st==="pony")s+=P("M84 40q24 10 12 56q-6-26-18-36z",H);
+ s+=`<g transform="matrix(1 0 0 1.25 0 -37.5)">`; // badan naik ke dagu, bagian bawah tetap
  if(a.includes("hoodie"))s+=P("M30 112q30-24 60 0q-4 14-30 14t-30-14z",Cl,'stroke="#0003"');
  s+=P("M10 150q4-42 50-44t50 44z",Cl,'stroke="#0004"')+Lx("M30 130q5 9 3 20M90 130q-5 9-3 20","#0003",2)+Lx("M104 146q-4-30-34-38","#ffffff30",2);
  if(!a.includes("hoodie")&&st!=="hijab")s+=P("M48 106l12 16 12-16","none",'stroke="#f4f4f0" stroke-width="4"');
@@ -266,20 +266,21 @@ function person(look,cls=""){const[sk,hr0,st,tp,ac=""]=look.split(","),a=ac.spli
  if(a.includes("hoodie"))s+=Lx("M53 118v18M67 118v18","#f4f4f0",2);
  if(a.includes("celemek"))s+=P("M42 122h36v28H42z","#efe8da",'stroke="#0002"');
  if(a.includes("syal"))s+=P("M38 102q22 12 44 0v10q-22 12-44 0z","#d0363a")+R(70,110,9,24,"#b02a2e",'rx="2"');
- if(st!=="hijab")s+=R(51,70,18,24,S)+`<ellipse cx="60" cy="82" rx="10" ry="4" fill="#0003"/>`;
+ s+="</g>";
+ if(st!=="hijab")s+=P(a.includes("syal")?"M51 70h18v22h-18z":a.includes("hoodie")?"M51 70h18v24q-9 8-18 0z":"M51 70h18v26l-9 11-9-11z",S)+`<ellipse cx="60" cy="82" rx="9" ry="4" fill="#0003"/>`; // leher sampai ke kerah
  if(st!=="hijab"&&st!=="long")s+=C(32,57,6,S)+C(88,57,6,S);
- s+=C(60,52,st==="hijab"?25:28,S);
- const front={neat:"M32 52q-4-36 28-36t28 32q-20-2-32-14q-6 12-24 18z",messy:"M31 54q-6-40 29-38q35-2 29 38l-5-14-5 9-6-14-6 11-6-13-6 11-6-13-5 12z",bob:"M32 52q0-34 28-34t28 34q-6-10-16-10l-4 7-6-7-6 7-4-7q-14 0-20 10z",long:"M32 54q0-36 28-36t28 36q-4-12-14-16q-8 8-28 10q-8 2-14 6z",pony:"M32 52q0-34 28-34t28 34q-10-14-28-14t-28 14z",bun:"M32 50q0-32 28-32t28 32q-10-12-28-12t-28 12z",topi:"M28 40q2-26 32-26t32 26z",hijab:"M33 54q0-36 27-36t27 36q-6-24-27-24t-27 24z",botak:"M33 58q-2-14 6-20M87 58q2-14-6-20"}[st];
+ if(st!=="hijab")s+=C(60,52,28,S);
+ const front={neat:"M32 52q-4-36 28-36t28 32q-20-2-32-14q-6 12-24 18z",messy:"M31 54q-6-40 29-38q35-2 29 38l-5-14-5 9-6-14-6 11-6-13-6 11-6-13-5 12z",bob:"M32 52q0-34 28-34t28 34q-6-10-16-10l-4 7-6-7-6 7-4-7q-14 0-20 10z",long:"M32 54q0-36 28-36t28 36q-4-12-14-16q-8 8-28 10q-8 2-14 6z",pony:"M32 52q0-34 28-34t28 34q-10-14-28-14t-28 14z",bun:"M32 50q0-32 28-32t28 32q-10-12-28-12t-28 12z",topi:"M28 40q2-26 32-26t32 26z",botak:"M33 58q-2-14 6-20M87 58q2-14-6-20"}[st];
  if(st==="bun")s+=C(60,18,11,H);
- s+=st==="botak"?Lx(front,hr0,5)+Lx("M46 28q14-6 28 0","#ffffff40",3):P(front,H,st==="hijab"?'stroke="#0003"':"");
+ s+=st==="hijab"?P("M16 119C34 135 86 135 104 119L100 112H20Z","#0002")+P("M60 14C38 14 27 32 28 54C28 68 32 77 36 85C31 95 20 101 16 116C34 131 86 131 104 116C100 101 89 95 84 85C88 77 92 68 92 54C93 32 82 14 60 14Z",H,'stroke="#0003"')+P("M36 80C46 96 70 104 97 108Q86 96 82 82Q60 94 36 80Z","#0000001a")+Lx("M37 81C46 97 70 105 98 109M34 92C40 106 54 114 72 117M83 86Q80 92 74 96","#0003",1.6)+P("M60 30C46 30 39 41 39 54C39 69 49 80 60 80S81 69 81 54C81 41 74 30 60 30Z",S,'stroke="#0003" stroke-width="2"'):st==="botak"?Lx(front,hr0,5)+Lx("M46 28q14-6 28 0","#ffffff40",3):P(front,H);
  if(!["botak","topi","hijab"].includes(st))s+=Lx("M42 28q12-8 26-4","#ffffff55",2.5)+Lx("M71 26q6 2 9 7","#ffffff33",2);
  if(st==="topi")s+=R(24,36,62,7,"#1a2238",'rx="3"')+Lx("M40 24q14-8 30-4","#ffffff30",3);
- if(st==="hijab")s+=Lx("M40 30q14-10 34-4","#ffffff44",3)+P("M36 70q-4 34 24 44q28-10 24-44q-6 12-24 13q-18-1-24-13z",H,'stroke="#0003"')+Lx("M44 84q16 14 32 0","#0002",2);
+ if(st==="hijab")s+=Lx("M42 25q14-9 32-3","#ffffff44",3);
  for(const k of a)s+=({kacamata:`<g fill="#cfe6ff22" stroke="#1a1a1a" stroke-width="2"><circle cx="48" cy="54" r="9"/><circle cx="72" cy="54" r="9"/><path d="M57 54h6" fill="none"/></g>`+Lx("M42 50l4-3M66 50l4-3","#ffffff88",1.5),
   kumis:P("M48 64q12-6 24 0q-12 5-24 0z",H),jenggot:P("M40 64q20 26 40 0q-4 18-20 18t-20-18z",H),
-  headphone:Lx("M32 104q28 18 56 0","#1a1a1a",5)+R(26,96,11,15,"#d0363a",'rx="3"')+R(83,96,11,15,"#d0363a",'rx="3"'),
+  headphone:Lx("M29 50C27 -2 93 -2 91 50","#1a1a1a",5)+R(21,43,13,23,"#d0363a",'rx="5"')+R(86,43,13,23,"#d0363a",'rx="5"')+R(31,46,3,17,"#1a1a1a",'rx="1"')+R(86,46,3,17,"#1a1a1a",'rx="1"'),
   plester:R(74,60,12,6,"#f2d6b0",'rx="2" transform="rotate(-20 80 63)"'),pita:P("M34 30l-10-8v16zM34 30l10-8v16z","#d0363a")+C(34,30,3,"#8e1f1c"),
-  kalung:Lx("M48 106q12 12 24 0","#f2c14e",2)}[k]||"");
+  kalung:Lx("M49 97q11 13 22 0","#f2c14e",2)}[k]||"");
  return `<svg viewBox="0 0 120 150" class="${cls}" aria-hidden="true">${s}</svg>`}
 /* ===== data ===== */
 const ING={espresso:{nm:"Espresso",c:"#4a2a18",lv:1,stk:"kopi"},air:{nm:"Air panas",c:"#7a4a30",lv:1},susu:{nm:"Susu",c:"#f3ead8",lv:2,stk:"susu"},es:{nm:"Es batu",c:"#cfeaff",lv:2},busa:{nm:"Busa susu",c:"#fffdf6",lv:3},
@@ -974,6 +975,6 @@ document.body.insertAdjacentHTML("beforeend",`<div id="svd" aria-live="polite">ð
 document.addEventListener("visibilitychange",()=>{if(document.hidden)save()});
 
 </script>
-<style>#kembali{align-items:center;gap:4px;width:max-content;min-height:44px;padding:6px 14px 6px 8px;border-radius:12px;background:#ffcb2e;color:#2a1240;font:800 15px/1.2 Nunito,system-ui,sans-serif;text-decoration:none}#kembali small{margin-left:4px;font-size:13px;font-weight:600}#kembali:focus-visible{outline:4px solid #1673ff;outline-offset:2px}#kembali{display:none;position:absolute;z-index:40;top:max(8px,env(safe-area-inset-top));left:max(8px,env(safe-area-inset-left))}body:has(#app[data-v=judul]) #kembali{display:flex}</style><a id="kembali" href="../"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M14.5 5 7.5 12l7 7" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>Semua game<small>v1.1.0</small></a>
+<style>#kembali{align-items:center;gap:4px;width:max-content;min-height:44px;padding:6px 14px 6px 8px;border-radius:12px;background:#ffcb2e;color:#2a1240;font:800 15px/1.2 Nunito,system-ui,sans-serif;text-decoration:none}#kembali small{margin-left:4px;font-size:13px;font-weight:600}#kembali:focus-visible{outline:4px solid #1673ff;outline-offset:2px}#kembali{display:none;position:absolute;z-index:40;top:max(8px,env(safe-area-inset-top));left:max(8px,env(safe-area-inset-left))}body:has(#app[data-v=judul]) #kembali{display:flex}</style><a id="kembali" href="../"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M14.5 5 7.5 12l7 7" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>Semua game<small>v1.1.1</small></a>
 </body>
 </html>

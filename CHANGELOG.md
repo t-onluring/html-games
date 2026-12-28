@@ -25,6 +25,7 @@ Versi 1.0.0 adalah saat game pertama kali tayang di situs ini.
 
 ## Brew & Bite
 
+- **1.1.1** (28 Desember 2026): gambar tokoh diperbaiki: jilbab, headphone, dan leher kini tampil wajar.
 - **1.1.0** (28 Desember 2026): lebih ramah anak. Alat dan tombol jauh lebih besar, pelajaran pendek per alat baru, resep bergambar, tombol Bacakan, dan Mode santai. Salah bahan bisa dibatalkan satu per satu.
 - **1.0.2** (28 Desember 2026): font disimpan di situs ini, tidak lagi diambil dari Google.
 - **1.0.1** (27 Desember 2026): kode simpanan yang ditempel pemain kini dibersihkan dulu.
@@ -32,6 +33,7 @@ Versi 1.0.0 adalah saat game pertama kali tayang di situs ini.
 
 ## Warkop Ngebul
 
+- **1.1.1** (28 Desember 2026): gambar tokoh diperbaiki: jilbab, headphone, dan leher kini tampil wajar.
 - **1.1.0** (28 Desember 2026): lebih ramah anak. Pelajaran pendek, resep bergambar, tombol Bacakan, dan Mode santai. Salah bahan bisa dibatalkan satu per satu.
 - **1.0.1** (28 Desember 2026): font disimpan di situs ini, tidak lagi diambil dari Google.
 - **1.0.0** (26 Desember 2026): tayang pertama kali.
@@ -50,12 +52,14 @@ Versi 1.0.0 adalah saat game pertama kali tayang di situs ini.
 
 ## Detektif Senja
 
+- **1.0.3** (28 Desember 2026): gambar tokoh diperbaiki: jilbab, headphone, dan leher kini tampil wajar.
 - **1.0.2** (28 Desember 2026): huruf kecil dan tombol dibesarkan.
 - **1.0.1** (28 Desember 2026): font disimpan di situs ini, tidak lagi diambil dari Google.
 - **1.0.0** (26 Desember 2026): tayang pertama kali.
 
 ## Lonceng 13.13
 
+- **1.0.3** (28 Desember 2026): gambar tokoh diperbaiki: jilbab, headphone, dan leher kini tampil wajar.
 - **1.0.2** (28 Desember 2026): tombol "Tutup" di buku catatan kini terbaca, tombol dan huruf kecil dibesarkan.
 - **1.0.1** (28 Desember 2026): font disimpan di situs ini, tidak lagi diambil dari Google.
 - **1.0.0** (26 Desember 2026): tayang pertama kali.

@@ -245,21 +245,21 @@ const PPL={
 };
 function person(k,cls=""){const p=PPL[k];let s="";
  if(p.style==="bob")s+=P("M30 88V52q0-36 30-36t30 36v36q-8 4-14 0V62H44v26q-6 4-14 0z",p.hair);
- if(p.style==="hijab")s+=P("M24 112q-2-30 8-60q0-36 28-36t28 36q10 30 8 60z",p.hair,'stroke="#0002"');
  const o={seragam:["#f6f5ef","#7d8088"],khaki:["#b49a62","#8a7444"],batik:["#7a4a2a","#d9a05a"]}[p.out];
+ s+=`<g transform="matrix(1 0 0 1.25 0 -37.5)">`; // badan naik ke dagu, bagian bawah tetap
  s+=P("M10 150q4-42 50-44t50 44z",o[0],'stroke="#0002"');
  if(p.out==="seragam")s+=lines("M46 106l14 16 14-16","#cfcfc6",3)+(p.style==="hijab"?"":P("M57 116h6l3 22-6 7-6-7z",o[1]))+R(18,134,84,3,"#0001");
  if(p.out==="khaki")s+=R(70,122,14,12,o[1])+lines("M60 108v42",o[1]);
  if(p.out==="batik")s+=[[28,132],[48,142],[70,128],[92,140],[60,122],[38,148],[84,148]].map(([x,y])=>C(x,y,3.5,o[1])).join("");
- if(p.style!=="hijab")s+=R(51,72,18,22,p.skin);
- s+=C(60,52,p.style==="hijab"?25:28,p.skin);
- const hair={neat:"M32 52q-4-36 28-36t28 32q-20-2-32-14q-6 12-24 18z",messy:"M31 54q-6-40 29-38q35-2 29 38l-5-14-5 9-6-14-6 11-6-13-6 11-6-13-5 12z",bob:"M32 52q0-34 28-34t28 34q-6-10-16-10l-4 7-6-7-6 7-4-7q-14 0-20 10z",topi:"M28 40q2-26 32-26t32 26z",hijab:"M33 54q0-36 27-36t27 36q-6-24-27-24t-27 24z"}[p.style];
- s+=P(hair,p.style==="topi"?"#4a5a3a":p.hair,p.style==="hijab"?'stroke="#0002"':"");
+ s+="</g>";
+ if(p.style!=="hijab")s+=P("M51 70h18v26l-9 11-9-11z",p.skin)+P("M51 77q9 7 18 0v3q-9 8-18 0z","#0002");
+ if(p.style!=="hijab")s+=C(60,52,28,p.skin);
+ const hair={neat:"M32 52q-4-36 28-36t28 32q-20-2-32-14q-6 12-24 18z",messy:"M31 54q-6-40 29-38q35-2 29 38l-5-14-5 9-6-14-6 11-6-13-6 11-6-13-5 12z",bob:"M32 52q0-34 28-34t28 34q-6-10-16-10l-4 7-6-7-6 7-4-7q-14 0-20 10z",topi:"M28 40q2-26 32-26t32 26z"}[p.style];
+ s+=p.style==="hijab"?P("M16 119C34 135 86 135 104 119L100 112H20Z","#0002")+P("M60 14C38 14 27 32 28 54C28 68 32 77 36 85C31 95 20 101 16 116C34 131 86 131 104 116C100 101 89 95 84 85C88 77 92 68 92 54C93 32 82 14 60 14Z",p.hair,'stroke="#0003"')+P("M36 80C46 96 70 104 97 108Q86 96 82 82Q60 94 36 80Z","#0000001a")+lines("M37 81C46 97 70 105 98 109M34 92C40 106 54 114 72 117M83 86Q80 92 74 96","#0003",1.6)+P("M60 30C46 30 39 41 39 54C39 69 49 80 60 80S81 69 81 54C81 41 74 30 60 30Z",p.skin,'stroke="#0003" stroke-width="2"'):P(hair,p.style==="topi"?"#4a5a3a":p.hair);
  if(p.style==="topi")s+=R(24,36,62,7,"#3a4a2c",'rx="3"')+lines("M33 44q-3 10 1 16M87 44q3 10-1 16",p.hair,5);
- if(p.style==="hijab")s+=P("M36 70q-4 34 24 44q28-10 24-44q-6 12-24 13q-18-1-24-13z",p.hair,'stroke="#0002"');
  for(const a of p.acc)s+={kacamata:`<g fill="#fff1" stroke="#222" stroke-width="2"><circle cx="49" cy="53" r="8"/><circle cx="71" cy="53" r="8"/><path d="M57 53h6" fill="none"/></g>`,
   pin:C(82,124,4,"#d4a72c",'stroke="#8a6a18"'),
-  headphone:lines("M32 104q28 18 56 0","#222",5)+R(26,96,11,15,"#c9463d",'rx="3"')+R(83,96,11,15,"#c9463d",'rx="3"'),
+  headphone:lines("M29 50C27 -2 93 -2 91 50","#1a1a1a",5)+R(21,43,13,23,"#c9463d",'rx="5"')+R(86,43,13,23,"#c9463d",'rx="5"')+R(31,46,3,17,"#1a1a1a",'rx="1"')+R(86,46,3,17,"#1a1a1a",'rx="1"'),
   jepit:R(70,24,18,6,"#a07ae8",'rx="2" transform="rotate(-20 79 27)"'),
   kumis:P("M48 63q12-6 24 0q-12 5-24 0z",p.hair)}[a];
  return `<svg viewBox="0 0 120 150" class="${cls}" aria-hidden="true">${s}</svg>`}
@@ -452,6 +452,6 @@ hot?.snapshot?.(()=>({...S}));
 function start(d){muat();if(d&&d.node&&(d.node==="cover"||d.node==="pilih"||(d.c&&CH[d.c]&&N[d.node])))S={...S,...d};render()}
 hot?.ready?hot.ready(start):start(hot?.data??{});
 </script>
-<style>#kembali{align-items:center;gap:4px;width:max-content;min-height:44px;padding:6px 14px 6px 8px;border-radius:12px;background:#ffcb2e;color:#2a1240;font:800 15px/1.2 Nunito,system-ui,sans-serif;text-decoration:none}#kembali small{margin-left:4px;font-size:13px;font-weight:600}#kembali:focus-visible{outline:4px solid #1673ff;outline-offset:2px}#kembali{display:none;position:absolute;z-index:40;top:max(8px,env(safe-area-inset-top));left:max(8px,env(safe-area-inset-left))}body:has(#app[data-v=cover]) #kembali{display:flex}</style><a id="kembali" href="../"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M14.5 5 7.5 12l7 7" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>Semua game<small>v1.0.2</small></a>
+<style>#kembali{align-items:center;gap:4px;width:max-content;min-height:44px;padding:6px 14px 6px 8px;border-radius:12px;background:#ffcb2e;color:#2a1240;font:800 15px/1.2 Nunito,system-ui,sans-serif;text-decoration:none}#kembali small{margin-left:4px;font-size:13px;font-weight:600}#kembali:focus-visible{outline:4px solid #1673ff;outline-offset:2px}#kembali{display:none;position:absolute;z-index:40;top:max(8px,env(safe-area-inset-top));left:max(8px,env(safe-area-inset-left))}body:has(#app[data-v=cover]) #kembali{display:flex}</style><a id="kembali" href="../"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M14.5 5 7.5 12l7 7" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>Semua game<small>v1.0.3</small></a>
 </body>
 </html>
