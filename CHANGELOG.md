@@ -10,6 +10,7 @@ Versi 1.0.0 adalah saat game pertama kali tayang di situs ini.
 
 ## Nanti Jadi Apa?
 
+- **1.2.2** (28 Desember 2026): petunjuk permainan, layar awal, dan layar hasil lebih singkat.
 - **1.2.1** (28 Desember 2026): penjelasan privasi untuk orang tua dibuat lebih tepat.
 - **1.2.0** (27 Desember 2026): quest berbeda di tiap kelas dan 22 permainan strategi.
 - **1.1.0** (27 Desember 2026): tes minat lengkap berisi 60 pernyataan.
@@ -17,6 +18,7 @@ Versi 1.0.0 adalah saat game pertama kali tayang di situs ini.
 
 ## Ojol Rush
 
+- **1.1.0** (28 Desember 2026): layar awal lebih ringkas. Cara main dan pengaturan kini bisa dilipat.
 - **1.0.2** (28 Desember 2026): font dan mesin 3D disimpan di situs ini, tidak lagi diambil dari Google dan cdnjs.
 - **1.0.1** (27 Desember 2026): pustaka three.js dikunci agar isinya tidak bisa diganti pihak lain.
 - **1.0.0** (26 Desember 2026): tayang pertama kali.
@@ -36,20 +38,24 @@ Versi 1.0.0 adalah saat game pertama kali tayang di situs ini.
 
 ## I Become the Queen
 
+- **1.1.0** (28 Desember 2026): teks jauh lebih pendek. Cerita dan pilihan tampil di layar terpisah, dan tombol "Ke awal" di layar tamat berfungsi lagi.
 - **1.0.1** (28 Desember 2026): font disimpan di situs ini, tidak lagi diambil dari Google.
 - **1.0.0** (26 Desember 2026): tayang pertama kali.
 
 ## Misteri Vila Cemara
 
+- **1.0.2** (28 Desember 2026): pilihan bukti, tombol, dan huruf kecil dibesarkan.
 - **1.0.1** (28 Desember 2026): font disimpan di situs ini, tidak lagi diambil dari Google.
 - **1.0.0** (26 Desember 2026): tayang pertama kali.
 
 ## Detektif Senja
 
+- **1.0.2** (28 Desember 2026): huruf kecil dan tombol dibesarkan.
 - **1.0.1** (28 Desember 2026): font disimpan di situs ini, tidak lagi diambil dari Google.
 - **1.0.0** (26 Desember 2026): tayang pertama kali.
 
 ## Lonceng 13.13
 
+- **1.0.2** (28 Desember 2026): tombol "Tutup" di buku catatan kini terbaca, tombol dan huruf kecil dibesarkan.
 - **1.0.1** (28 Desember 2026): font disimpan di situs ini, tidak lagi diambil dari Google.
 - **1.0.0** (26 Desember 2026): tayang pertama kali.

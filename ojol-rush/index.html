@@ -146,7 +146,7 @@ h1{font-size:clamp(40px,9vw,64px);line-height:1;margin:0;font-weight:900;color:v
 h1 span{color:var(--ink)}
 h2{font-size:18px;margin:16px 0 8px;font-weight:900}
 .lead{margin:8px 0 14px;color:var(--mut);max-width:62ch}
-label.nm{display:grid;gap:4px;font-weight:700;font-size:14px;max-width:320px}
+label.nm{display:grid;gap:4px;font-weight:700;font-size:16px;max-width:320px}
 input{font:inherit;font-size:16px;padding:10px 12px;border-radius:12px;border:2px solid rgba(255,255,255,.2);background:#082a19;color:var(--ink);min-height:44px}
 .seg{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:8px}
 .seg button{min-height:48px;border-radius:14px;background:#082a19;border:2px solid rgba(255,255,255,.18);font-weight:700;padding:4px 8px}
@@ -163,7 +163,9 @@ input{font:inherit;font-size:16px;padding:10px 12px;border-radius:12px;border:2p
 .go{margin-top:18px;width:100%;min-height:60px;border-radius:16px;background:var(--yel);color:#1a1300;font-size:26px;font-weight:900;box-shadow:0 5px 0 #b38f10}
 .go:active{transform:translateY(3px);box-shadow:0 2px 0 #b38f10}
 .ghost{margin-top:10px;width:100%;min-height:50px;border-radius:14px;background:transparent;border:2px solid rgba(255,255,255,.3);font-weight:700}
-.help{font-size:14px;color:var(--mut);margin:12px 0 0}
+.lipat{margin-top:12px;border:2px solid rgba(255,255,255,.2);border-radius:14px;padding:0 14px}.lipat[open]{padding-bottom:14px}.lipat summary{min-height:52px;display:flex;align-items:center;justify-content:space-between;font-weight:900;font-size:18px;cursor:pointer;list-style:none}.lipat summary::-webkit-details-marker{display:none}.lipat summary::after{content:"";width:10px;height:10px;margin-right:4px;border:solid var(--yel);border-width:0 3px 3px 0;transform:rotate(45deg)}.lipat[open] summary::after{transform:rotate(-135deg)}.lipat summary:focus-visible{outline:3px solid var(--yel);outline-offset:2px;border-radius:12px}
+.cara{margin:0;padding-left:24px;font-size:17px;line-height:1.5}.cara li{margin:6px 0}
+.help{font-size:15px;color:var(--mut);margin:12px 0 0}
 #best{font-weight:700;color:var(--yel);margin:6px 0 0;font-size:15px}
 #err{color:#ffb3b3;font-weight:700}
 .stats{display:grid;gap:4px;margin:10px 0}
@@ -173,29 +175,40 @@ input{font:inherit;font-size:16px;padding:10px 12px;border-radius:12px;border:2p
 </style>
 <div id="menu" class="ov">
   <div class="panel">
-    <style>#kembali{align-items:center;gap:4px;width:max-content;min-height:44px;padding:6px 14px 6px 8px;border-radius:12px;background:#ffcb2e;color:#2a1240;font:800 15px/1.2 Nunito,system-ui,sans-serif;text-decoration:none}#kembali small{margin-left:4px;font-size:13px;font-weight:600}#kembali:focus-visible{outline:4px solid #1673ff;outline-offset:2px}#kembali{display:flex;margin-bottom:12px}</style><a id="kembali" href="../"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M14.5 5 7.5 12l7 7" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>Semua game<small>v1.0.2</small></a>
+    <style>#kembali{align-items:center;gap:4px;width:max-content;min-height:44px;padding:6px 14px 6px 8px;border-radius:12px;background:#ffcb2e;color:#2a1240;font:800 15px/1.2 Nunito,system-ui,sans-serif;text-decoration:none}#kembali small{margin-left:4px;font-size:13px;font-weight:600}#kembali:focus-visible{outline:4px solid #1673ff;outline-offset:2px}#kembali{display:flex;margin-bottom:12px}</style><a id="kembali" href="../"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M14.5 5 7.5 12l7 7" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>Semua game<small>v1.1.0</small></a>
     <h1>Ojol <span>Rush</span></h1>
-    <p class="lead">Narik sepuasnya di Bintaro dan sekitarnya yang macet, tanpa batas waktu. Letak dan nama jalannya asli. Terima order, jemput di titik hijau, nyelip di sela mobil, klakson yang menghalangi, dan pakai gang sebagai jalan pintas. Gang cuma muat untuk motor.</p>
+    <p class="lead">Antar pesanan menembus macetnya Bintaro. Tanpa batas waktu.</p>
     <p id="err" class="hide">Mesin 3D gagal dimuat. Coba muat ulang halaman.</p>
     <button class="go hide" id="lanjut"></button>
-    <label class="nm">Nama driver<input id="nick" maxlength="14" placeholder="Driver" autocomplete="off"></label>
     <h2>Mode</h2>
     <div class="seg" id="modes"><button data-v="pax">Antar penumpang</button><button data-v="food">Antar makanan</button></div>
+    <h2>Kendaraan</h2>
+    <div class="grid" id="cars"></div>
+    <button class="go" id="go">GAS!</button>
+    <details class="lipat" id="cara"><summary>Cara main</summary>
+      <ol class="cara">
+        <li>Ikuti panah di atas layar.</li>
+        <li>Berhenti pelan di titik hijau.</li>
+        <li>Nyelip di sela mobil. Dapat bonus!</li>
+        <li>Pakai gang untuk jalan pintas. Hanya motor yang muat.</li>
+        <li>Hati-hati: tabrakan, trotoar, dan lampu merah mengurangi bintang.</li>
+      </ol>
+      <p class="help">Keyboard: ← → belok, ↑ gas, ↓ rem, H klakson, C kamera, R balik ke jalan, M suara, P jeda.</p>
+    </details>
+    <details class="lipat" id="atur"><summary>Pengaturan</summary>
+    <label class="nm">Nama driver<input id="nick" maxlength="14" placeholder="Driver" autocomplete="off"></label>
     <h2>Kamera</h2>
     <div class="seg" id="cams"><button data-v="tp">Dari belakang</button><button data-v="fp">Orang pertama</button></div>
     <h2>Lalu lintas</h2>
     <div class="seg" id="dens"><button data-v="0">Ramai</button><button data-v="1">Macet</button><button data-v="2">Macet parah</button></div>
     <h2>Grafis</h2>
     <div class="seg" id="gfxs"><button data-v="hi">Bagus (pakai bayangan)</button><button data-v="lo">Ringan (HP lama)</button></div>
-    <h2>Pilih kendaraan</h2>
-    <div class="grid" id="cars"></div>
     <button class="ghost snd">Suara: nyala</button>
     <button class="ghost fs">Layar penuh</button>
-    <button class="go" id="go">GAS!</button>
-    <p class="help">Keyboard: ← → belok, ↑ gas, ↓ rem atau mundur, H klakson, C ganti kamera, R balik ke jalan kalau nyangkut, M suara, P jeda. Di HP pakai tombol layar, bisa tegak atau landscape. Ikuti papan penunjuk jalan di atas layar dan garis biru di peta mini. Berhenti di titik hijau di bawah 15 km/j untuk jemput atau antar. Nyelip mepet dapat bonus. Tabrakan, naik trotoar, dan terobos lampu merah kena denda serta menurunkan rating.</p>
+      <button class="ghost" id="hapus">Hapus rekor dan pengaturan</button>
+    </details>
     <p class="help">Data peta © <a href="https://www.openstreetmap.org/copyright" style="color:inherit">kontributor OpenStreetMap</a>, lisensi ODbL. Bentuk bangunan, letak lampu merah, dan lalu lintas adalah karangan game. Jalan tol tampil sebagai jalan layang dan tidak bisa dilewati.</p>
     <p id="best"></p>
-    <button class="ghost" id="hapus">Hapus rekor dan pengaturan</button>
   </div>
 </div>
 <div id="pause" class="ov hide">

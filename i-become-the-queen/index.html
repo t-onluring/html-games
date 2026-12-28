@@ -38,7 +38,7 @@ button:focus-visible,a:focus-visible{outline:3px solid #0f7f86;outline-offset:2p
 .ladder{list-style:none;display:flex;gap:4px;margin:0 0 16px;padding:0;font-size:13px;line-height:1.2}.ladder li{flex:1;padding-top:12px;border-top:6px solid #f3cfc4;color:#8a4a58;overflow-wrap:break-word}.ladder .past{border-color:var(--ruby)}.ladder .now{border-color:var(--gold);color:var(--ink);font-weight:800}
 .small{font-size:20px;margin-top:26px}.small span{font:14px 'Nunito Sans',sans-serif;color:#8a4a58;margin-left:8px}
 .paths{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px 16px}.paths li{display:grid;grid-template-columns:18px 1fr;column-gap:10px;align-items:center;line-height:1.25}.paths i{width:18px;height:18px;border-radius:50%;opacity:.35}.paths .won i{opacity:1;box-shadow:0 0 0 3px var(--gold)}.paths span{grid-column:2;font-size:14px;color:#8a4a58}
-.seats{list-style:none;margin:0;padding:0}.seats li{display:grid;grid-template-columns:1fr 1fr auto;gap:10px;padding:8px 12px;border-radius:8px}.seats li:nth-child(odd){background:#fff1ea}.seats strong{color:#8a4a58}.seats .yes strong{color:#0b666c}
+.seats button{display:grid;grid-template-columns:1fr auto;gap:0 12px;align-items:center}.seats b{font-size:18px}.seats strong{grid-row:1/3;grid-column:2;font-size:16px!important;color:#8a4a58}.seats span{color:#6d3a48}.seats .yes{background:#e3f2f2}.seats .yes strong{color:#0b666c}
 .grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;max-width:440px}.grid button{background:#ffe3d6;text-align:center;font-size:22px;font-weight:800;padding:10px}.grid button:hover:enabled{background:#ffd0bd}.icons button{height:92px}.icons .lit{background:var(--gold)!important}.icons .bad{background:#e0402f!important}.q{font-size:20px;font-weight:700}
 .bar{position:relative;height:44px;border-radius:12px;background:var(--deep);overflow:hidden;margin:0 0 18px;max-width:560px}.bar i{position:absolute;inset-block:0;background:var(--gold)}.bar u{position:absolute;inset-block:0;width:6px;margin-left:-3px;background:#fff}
 .spots button{position:absolute;width:104px;min-height:88px;padding:4px 6px 7px;background:#fff;text-align:center;font-size:14px;line-height:1.15;box-shadow:0 4px 0 #5a0a2655;display:grid;justify-items:center;align-content:start}#scene .spots svg{width:46px;height:46px}.spots span{font-size:13px;color:#8a4a58}
@@ -46,7 +46,9 @@ button:focus-visible,a:focus-visible{outline:3px solid #0f7f86;outline-offset:2p
 .signs{list-style:none;margin:0 0 14px;padding:0;display:grid;gap:8px}.signs li{background:#e3f2f2;border-radius:10px;padding:10px 14px}.signs b{display:block;color:#0b666c}
 .moves{display:grid;gap:10px}.moves button{display:grid;grid-template-columns:48px 1fr;gap:12px;align-items:center;background:#ffe9df;padding:8px 14px}.moves button:hover{background:#ffd9c9}.moves svg{width:48px;height:48px}.moves strong{display:block;font-size:18px}
 table{border-collapse:collapse;width:100%;max-width:560px;margin:0 0 16px;font-size:15px}th,td{text-align:left;padding:5px 8px 5px 0;border-bottom:1px solid #f3cfc4}th{color:#8a4a58}.Menang{color:#0b666c;font-weight:800}.Kalah{color:#b3261e}
-.src{font-size:13px;overflow-wrap:anywhere;color:#6d3a48}.src a{color:#0b666c}.log{padding-left:20px;margin:0}
+.kisah{font-size:19px;line-height:1.55}
+.lipat{margin-top:18px;border:2px solid #f3cfc4;border-radius:14px;padding:0 16px}.lipat[open]{padding-bottom:16px}.lipat summary{min-height:52px;display:flex;align-items:center;justify-content:space-between;gap:12px;font-weight:800;color:var(--ruby);cursor:pointer;list-style:none}.lipat summary::-webkit-details-marker{display:none}.lipat summary::after{content:'';flex:none;width:9px;height:9px;border:solid var(--ruby);border-width:0 3px 3px 0;transform:rotate(45deg)}.lipat[open] summary::after{transform:rotate(-135deg)}.lipat summary:focus-visible{outline:3px solid #0f7f86;outline-offset:2px;border-radius:12px}
+.src{font-size:14px;overflow-wrap:anywhere;color:#6d3a48}.src a{color:#0b666c}.log{padding-left:20px;margin:0}
 .hero{animation:b 3.2s ease-in-out infinite}@keyframes b{50%{transform:translateY(-4px)}}
 @media(prefers-reduced-motion:reduce){.hero{animation:none}}
 /* Portrait sempit: label nilai memakai lebar isinya */
@@ -61,7 +63,7 @@ table{border-collapse:collapse;width:100%;max-width:560px;margin:0 0 16px;font-s
 @media(max-height:760px),(max-width:340px){.spots button{min-height:0;width:98px}#scene .spots svg{width:34px;height:34px}.spots button:nth-child(-n+2){top:4%}.spots button:nth-child(n+3){bottom:4%}}
 @media(max-width:340px),(orientation:landscape) and (max-width:600px){.spots button{width:84px;font-size:13px;padding:3px 3px 5px}.spots button:nth-child(odd){left:2%}.spots button:nth-child(even){right:2%}#scene .spots svg{width:28px;height:28px}}
 @media(orientation:landscape) and (max-width:600px){#hud{grid-template-columns:repeat(5,auto);gap:10px;padding:7px 12px}#hud span{letter-spacing:-.03em}}
-@media(max-width:310px),(orientation:landscape) and (max-width:600px){table{font-size:13px}th,td{padding-right:4px;letter-spacing:-.02em}.seats li{grid-template-columns:1fr auto;gap:0 8px}.seats span{grid-row:2}.seats strong{grid-row:1/3;grid-column:2;align-self:center}}
+@media(max-width:310px),(orientation:landscape) and (max-width:600px){table{font-size:13px}th,td{padding-right:4px;letter-spacing:-.02em}}
 @media(max-height:700px) and (orientation:portrait){#panel{padding-top:12px}#panel h2{font-size:24px;margin-bottom:6px}.q{font-size:18px;margin-bottom:10px}.grid{gap:8px}.icons button{height:72px;padding:4px}.icons svg{height:52px}}
 @media(orientation:landscape) and (max-width:600px){#home{padding:6px 12px}#home span{display:none}}
 @media(orientation:landscape) and (max-width:520px){.spots button{width:76px}#home{padding:6px 12px}.ladder{flex-wrap:wrap}.ladder li{flex:1 0 40%}}
@@ -84,9 +86,9 @@ const LEVELS=[
  {n:'Sulit',t:'Tanpa bantuan, waktu sempit.',need:10,hint:0,time:45,len:3,speed:380,wide:1,slow:1,crew:4,free:1,habits:3}];
 
 const ORIGINS=[
- {id:'istana',n:'Putri istana',t:'Anak kedua raja. Berpendidikan, tetapi jarang keluar gerbang.',e:{i:1,d:1}},
- {id:'kota',n:'Anak pedagang',t:'Besar di pelabuhan, pandai berhitung dan menawar.',e:{h:2}},
- {id:'desa',n:'Anak desa',t:'Terbiasa kerja keras dan dikenal semua tetangga.',e:{r:1,b:1}}
+ {id:'istana',n:'Putri istana',t:'Anak raja yang rajin belajar.',e:{i:1,d:1}},
+ {id:'kota',n:'Anak pedagang',t:'Pandai berhitung.',e:{h:2}},
+ {id:'desa',n:'Anak desa',t:'Berani dan suka menolong.',e:{r:1,b:1}}
 ];
 
 const CHILD=[
@@ -230,12 +232,12 @@ const CASES={
 };
 
 // Duel: Menunggu mengalahkan Menyerang, Menyerang mengalahkan Merayu, Merayu mengalahkan Menunggu.
-const MOVES=[{n:'Menyerang',t:'Bongkar kelemahannya di depan umum. Mengalahkan Merayu.',ic:'pedang'},{n:'Merayu',t:'Ambil hati para pendukung. Mengalahkan Menunggu.',ic:'bunga'},{n:'Menunggu',t:'Biarkan dia lelah sendiri. Mengalahkan Menyerang.',ic:'jam'}];
+const MOVES=[{n:'Menyerang',t:'Mengalahkan Merayu.',ic:'pedang'},{n:'Merayu',t:'Mengalahkan Menunggu.',ic:'bunga'},{n:'Menunggu',t:'Mengalahkan Menyerang.',ic:'jam'}];
 const BEATS=[1,2,0]; // BEATS[a] = langkah yang dikalahkan a
 const HABITS=[
  {n:'meniru langkah terakhirmu',f:(me,her)=>me},
- {n:'memakai langkah yang mengalahkan langkah terakhirmu',f:(me,her)=>BEATS.indexOf(me)},
- {n:'berputar tetap: Menyerang, Merayu, Menunggu, lalu kembali ke awal',f:(me,her)=>(her+1)%3}];
+ {n:'mengalahkan langkah terakhirmu',f:(me,her)=>BEATS.indexOf(me)},
+ {n:'berputar: Menyerang, Merayu, Menunggu',f:(me,her)=>(her+1)%3}];
 
 // Gambar SVG: latar enam tempat dan tokoh utama yang tumbuh sesuai usia dan karier.
 const P=(d,f,x='')=>`<path d="${d}" fill="${f}" ${x}/>`, R=(x,y,w,h,f,r=0)=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${r}" fill="${f}"/>`, C=(x,y,r,f)=>`<circle cx="${x}" cy="${y}" r="${r}" fill="${f}"/>`;
@@ -300,7 +302,7 @@ const spots=(list,f)=>{ // benda yang bisa ditekan langsung di dalam gambar
  $('#scene').insertAdjacentHTML('beforeend',`<div class="spots">${list.map((o,i)=>`<button data-spot="${i}" ${o.off?'disabled':''} class="${o.c||''}">${icon(o.ic)}<b>${o.n}</b>${o.sub?`<span>${o.sub}</span>`:''}</button>`).join('')}</div>`);
  document.querySelectorAll('[data-spot]').forEach(b=>b.onclick=()=>{const i=b.dataset.spot;f(+i);document.querySelector(`[data-spot="${i}"]`)?.focus({preventScroll:true})});
 };
-const head=(tag,h)=>`${ladder()}<p class="age">Usia ${AGE[S.step]} tahun, quest strategi${tag}</p><h2 tabindex="-1">${h}</h2>`;
+const head=(tag,h)=>`${ladder()}<p class="age">Usia ${AGE[S.step]} tahun${tag}</p><h2 tabindex="-1">${h}</h2>`;
 const cap=t=>t[0].toUpperCase()+t.slice(1);
 const keep=()=>{save(KEY,S);render()};
 const reward=(pts,k,msg)=>{S.res={pts,k,msg};add({[k]:pts});keep()};
@@ -315,11 +317,11 @@ function seasons(){
  if(!S.res)spots(SITES.map((s,i)=>({...s,sub:`Tingkat ${tot(i)}`,off:q.show||!left,c:tot(i)>=need?'full':''})),i=>{q.put.push(i);keep()});
  let h=head('','Tiga musim sulit');
  if(S.res)h+=ending();
- else if(q.show){const safe=tot(q.fc.hit)>=need;h+=`<p class="said">${SEASONS[q.n]}: ${T[q.fc.hit].n.toLowerCase()} datang!</p><p>${safe?`${SITES[q.fc.hit].n} tingkat ${tot(q.fc.hit)} menahannya. Desa selamat.`:`${SITES[q.fc.hit].n} baru tingkat ${tot(q.fc.hit)}, padahal perlu tingkat ${need}. Warga mengungsi dan membangun lagi.`}</p>${btn('nx','Lanjut')}`}
- else h+=`${q.n?'':`<p>Kamu memimpin desa selama tiga musim. Tiap musim ada satu ancaman dan ${L().crew} pekerja baru. Tekan bangunan di gambar untuk menempatkan pekerja. Hasil bangunan tetap ada di musim berikutnya.</p>`}
-  <p class="said">${SEASONS[q.n]}: bangunan perlu tingkat ${need} untuk bertahan.</p>
-  <ul class="signs"><li><b>Tanda kuat, peluang 7 dari 10</b>${cap(T[q.fc.a].sign)}. ${T[q.fc.a].n} ditahan oleh ${SITES[q.fc.a].n.toLowerCase()}.</li><li><b>Tanda lemah, peluang 3 dari 10</b>${cap(T[q.fc.b].sign)}. ${T[q.fc.b].n} ditahan oleh ${SITES[q.fc.b].n.toLowerCase()}.</li></ul>
-  <p>Sisa pekerja: <b>${left}</b>.${q.n<2?` Musim depan perlu tingkat ${LEVEL[q.n+1]}.`:''}</p><div class="row">${left?'':btn('run','Jalani musim ini')}${q.put.length?btn('undo','Batalkan satu','alt'):''}</div>`;
+ else if(q.show){const safe=tot(q.fc.hit)>=need;h+=`<p class="said">${SEASONS[q.n]}: ${T[q.fc.hit].n.toLowerCase()} datang!</p><p>${safe?`${SITES[q.fc.hit].n} tingkat ${tot(q.fc.hit)} menahannya. Desa selamat.`:`${SITES[q.fc.hit].n} kurang kuat. Warga membangun lagi.`}</p>${btn('nx','Lanjut')}`}
+ else h+=`${q.n?'':`<p>Bahaya akan datang ke desamu. Sentuh bangunan di gambar untuk menguatkannya.</p>`}
+  <p class="said">${SEASONS[q.n]}: perlu tingkat ${need} supaya aman.</p>
+  <ul class="signs"><li><b>Mungkin sekali: ${T[q.fc.a].n.toLowerCase()} (7 dari 10)</b>${cap(T[q.fc.a].sign)}. Kuatkan ${SITES[q.fc.a].n.toLowerCase()}.</li><li><b>Bisa juga: ${T[q.fc.b].n.toLowerCase()} (3 dari 10)</b>${cap(T[q.fc.b].sign)}. Kuatkan ${SITES[q.fc.b].n.toLowerCase()}.</li></ul>
+  <p>Sisa pekerja: <b>${left}</b>.</p><div class="row">${left?'':btn('run','Jalani musim ini')}${q.put.length?btn('undo','Batalkan satu','alt'):''}</div>`;
  $('#panel').innerHTML=h;
  if($('#undo'))$('#undo').onclick=()=>{q.put.pop();keep()};
  if($('#run'))$('#run').onclick=()=>{if(tot(q.fc.hit)>=need)q.ok++;q.show=true;keep();$('#nx').focus()};
@@ -336,13 +338,13 @@ function inquiry(){
  const paid=q.seen.filter(i=>i<3).length, worth=Math.max(1,3-Math.max(0,paid-L().free));
  const all=[...e.src,{n:'Warung kopi',ic:'gosip'}];
  if(!S.res)spots(all.map((s,i)=>({...s,off:q.seen.includes(i),c:q.seen.includes(i)?'full':''})),i=>{q.seen.push(i);keep()});
- const clue=i=>i===3?`Kabarnya: ${e.c[q.rumor].n.toLowerCase()}. Hati-hati, separuh kabar di sini keliru.`:e.src[i][i===q.hit?'y':'x'];
- $('#panel').innerHTML=head('',e.h)+(S.res?ending():`<p>${e.t}</p>
-  <p>Tekan benda di gambar untuk mencari petunjuk. ${['','Petunjuk pertama gratis, dan setiap petunjuk berikutnya mengurangi 1 poin.','Dua petunjuk pertama gratis, dan petunjuk ketiga mengurangi 1 poin.','Semua petunjuk gratis.'][L().free]} Kabar warung selalu gratis.</p>
+ const clue=i=>i===3?`Kabarnya: ${e.c[q.rumor].n.toLowerCase()}. Belum tentu benar.`:e.src[i][i===q.hit?'y':'x'];
+ $('#panel').innerHTML=head('',e.h)+(S.res?ending():`${q.seen.length?'':`<p>${e.t}</p>`}
+  <p class="said">Sentuh benda di gambar untuk mencari petunjuk.</p>${L().free===3?'':`<p>${['','Petunjuk pertama','Dua petunjuk pertama'][L().free]} gratis. Berikutnya mengurangi 1 poin.</p>`}
   ${q.seen.length?`<ul class="signs">${q.seen.map(i=>`<li><b>${all[i].n}</b>${clue(i)}</li>`).join('')}</ul>`:''}
-  <h3>Kemungkinan penyebab dan strateginya</h3><p>Tebakan yang tepat sekarang bernilai <b>${worth} poin</b>.</p><div class="opts">${q.order.map((c,n)=>`<button data-n="${n}"><strong>${e.c[c].n}</strong>${e.c[c].s}</button>`).join('')}</div>`);
+  ${q.seen.length?`<h3>Apa penyebabnya?</h3><p>Tebakan tepat: <b>${worth} poin</b></p><div class="opts">${q.order.map((c,n)=>`<button data-n="${n}"><strong>${e.c[c].n}</strong></button>`).join('')}</div>`:''}`);
  if(S.res)$('#nx').onclick=next;
- else pick(q.order,c=>{const ok=c===q.hit;reward(ok?worth:0,e.k,ok?`Tebakanmu tepat. ${e.c[c].n}, dan strategimu menyelesaikannya.`:`Strategimu meleset. Penyebab sebenarnya: ${e.c[q.hit].n.toLowerCase()}. Strategi yang tepat adalah “${e.c[q.hit].s}”.`);$('#nx').focus()});
+ else pick(q.order,c=>{const ok=c===q.hit;reward(ok?worth:0,e.k,ok?`Tepat! Lalu kamu bertindak: ${e.c[c].s.toLowerCase()}.`:`Belum tepat. Penyebabnya: ${e.c[q.hit].n.toLowerCase()}. Jalan keluarnya: ${e.c[q.hit].s.toLowerCase()}.`);$('#nx').focus()});
 }
 
 // 3. Duel saingan: baca kebiasaannya dari riwayat, lalu tebak langkah berikutnya.
@@ -353,10 +355,10 @@ function rival(){
  const hist=q.log.length?`<table><thead><tr><th>Babak</th><th>Kamu</th><th>Ardana</th><th>Hasil</th></tr></thead><tbody>${q.log.map((l,i)=>`<tr><td>${i+1}</td><td>${MOVES[l[0]].n}</td><td>${MOVES[l[1]].n}</td><td class="${word(l)}">${word(l)}</td></tr>`).join('')}</tbody></table>`:'';
  let h=head('','Saingan takhta');
  if(S.res)h+=ending();
- else if(over)h+=`<p class="said">Kamu menang ${win} dari 6 babak, jadi kamu mendapat ${pts} poin.</p><p>Kebiasaan Ardana: ${HABITS[q.habit].n}.</p>${hist}${pts?`<h3>Siapa yang kamu undang untuk menyaksikan duel ini?</h3><p>${pts} poin masuk ke nilai yang ia hargai.</p><div class="opts two">${COUNCIL.map((c,i)=>`<button data-n="${i}">${c.n}<em>${STATS[c.k]} ${S.st[c.k]} menjadi ${S.st[c.k]+pts}</em></button>`).join('')}</div>`:btn('nx','Lanjut')}`;
- else h+=`${q.log.length?'':`<p>Putri Ardana juga mengincar takhta. Kalian beradu pengaruh selama 6 babak. Langkahnya mengikuti satu kebiasaan, jadi bacalah riwayatnya lalu tebak langkah berikutnya.</p>`}
+ else if(over)h+=`<p class="said">Kamu menang ${win} dari 6 babak: ${pts} poin.</p><p>Kebiasaan Ardana: ${HABITS[q.habit].n}.</p>${hist}${pts?`<h3>Siapa yang kamu undang menonton?</h3><div class="opts two">${COUNCIL.map((c,i)=>`<button data-n="${i}">${c.n}<em>${STATS[c.k]} ${S.st[c.k]} menjadi ${S.st[c.k]+pts}</em></button>`).join('')}</div>`:btn('nx','Lanjut')}`;
+ else h+=`${q.log.length?'':`<p>Putri Ardana juga ingin menjadi ratu. Tebak langkahnya!</p>`}
   <p class="said">Babak ${q.log.length+1} dari 6, menang ${win}</p>${hist}<div class="moves">${MOVES.map((m,i)=>`<button data-n="${i}">${icon(m.ic)}<span><strong>${m.n}</strong>${m.t}</span></button>`).join('')}</div>
-  <h3>${L().habits===1?'Mata-matamu sudah tahu kebiasaannya':'Mata-matamu yakin dia punya salah satu kebiasaan ini'}</h3><ul class="log">${HABITS.filter((x,i)=>L().habits===3||i===q.habit||L().habits===2&&i===(q.habit+(q.alt||1))%3).map(x=>`<li>Dia ${x.n}.</li>`).join('')}</ul>`;
+  <h3>${L().habits===1?'Kebiasaan Ardana':'Kebiasaan Ardana, salah satu dari ini'}</h3><ul class="log">${HABITS.filter((x,i)=>L().habits===3||i===q.habit||L().habits===2&&i===(q.habit+(q.alt||1))%3).map(x=>`<li>Dia ${x.n}.</li>`).join('')}</ul>`;
  $('#panel').innerHTML=h;
  if(S.res||over&&!pts)$('#nx').onclick=next;
  else if(over)pick(COUNCIL,c=>{reward(pts,c.k,`${c.n} pulang sambil bercerita tentang caramu membaca lawan.`);$('#nx').focus()});
@@ -374,12 +376,14 @@ const L=()=>LEVELS[S.lv??2]; // simpanan lama tanpa level berasal dari versi Sul
 const car=()=>CAREERS.find(c=>c.id===S.career), done=()=>load(KEY+'-end')||[];
 const add=e=>{for(const k in e)S.st[k]=Math.max(0,S.st[k]+e[k])};
 const eff=e=>Object.entries(e).filter(([,v])=>v).map(([k,v])=>`<b class="${v<0?'minus':''}">${STATS[k]} ${v>0?'+':'−'}${Math.abs(v)}</b>`).join('');
-const next=()=>{S.res=null;S.q=null;S.step=FLOW[FLOW.indexOf(S.step)+1];go()};
+const next=()=>{S.res=null;S.q=null;S.baca='';S.kerja=null;S.step=FLOW[FLOW.indexOf(S.step)+1];go()};
 const go=()=>{clearInterval(timer);save(KEY,S);render();$('#panel').scrollTop=0;$('#panel h1,#panel h2')?.focus({preventScroll:true})};
 const hint=e=>L().hint===2?`<em>${eff(e)}</em>`:L().hint===1?`<em>${Object.keys(e).filter(k=>e[k]>0).map(k=>STATS[k]).join(', ')}</em>`:'';
-const levels=()=>`<fieldset class="levels"><legend>Pilih level</legend>${LEVELS.map((l,i)=>`<button type="button" data-lv="${i}" aria-pressed="${(S.lv??2)===i}">${l.n}</button>`).join('')}<p>${L().t} Dewan menuntut nilai ${L().need}.</p></fieldset>`;
+const levels=()=>`<fieldset class="levels"><legend>Pilih level</legend>${LEVELS.map((l,i)=>`<button type="button" data-lv="${i}" aria-pressed="${(S.lv??2)===i}">${l.n}</button>`).join('')}<p>${L().t}</p></fieldset>`;
 const onLevel=()=>document.querySelectorAll('[data-lv]').forEach(b=>b.onclick=()=>{S.lv=+b.dataset.lv;save(KEY+'-level',S.lv);if(S.step!=='title')save(KEY,S);render();$(`[data-lv="${S.lv}"]`).focus()});
 const cite=([a,y,t,u])=>`<p class="src">[${a}, ${y}, ${t}, <a href="${u}" target="_blank" rel="noopener">${u.replace('https://','')}</a>]</p>`;
+// Cerita dibagi dua layar: kisahnya dulu, pilihannya kemudian. Yang sudah dibaca tidak diulang setelah memilih atau memuat ulang.
+const baca=t=>S.baca===t, lipat=(j,i)=>`<details class="lipat"><summary>${j}</summary>${i}</details>`;
 const btn=(id,t,c='main')=>`<button id="${id}" class="${c}">${t}</button>`;
 const pick=(list,f)=>document.querySelectorAll('[data-n]').forEach(b=>b.onclick=()=>f(list[+b.dataset.n]));
 
@@ -399,9 +403,9 @@ function render(){
  $('#home').hidden=S.step==='title'; hud(); const p=$('#panel'), t=S.step; document.body.dataset.step=t;
  if(t==='title'){
   const old=load(KEY), d=done(), best=load(KEY+'-lv')||{}; stage('istana','Seorang ratu berdiri di depan istana saat matahari terbenam',true);
-  p.innerHTML=`<h1 tabindex="-1">I Become the Queen</h1><p>Kamu berusia 7 tahun di Kerajaan Kirana Samudra. Pilih karier, pecahkan masalah, lalu yakinkan dewan takhta untuk jadi Queen.</p>
+  p.innerHTML=`<h1 tabindex="-1">I Become the Queen</h1><p>Kamu berusia 7 tahun. Bisakah kamu menjadi ratu?</p>
   ${levels()}<div class="row" id="start">${btn('new',S.saved?'Mulai baru':'Mulai dari usia 7')}${S.saved?btn('cont',`Lanjutkan (${LEVELS[S.saved.lv??2].n})`,'alt'):''}</div>
-  <h2 class="small">Enam jalan menuju takhta <span>${d.length} dari 6 ditamatkan</span></h2><ul class="paths">${CAREERS.map(c=>`<li class="${d.includes(c.id)?'won':''}"><i style="background:${c.col}"></i><b>${c.goal}</b><span>${d.includes(c.id)?`tamat${best[c.id]>=0?' di '+LEVELS[best[c.id]].n:''}`:'dari '+c.rungs[0].toLowerCase()}</span></li>`).join('')}</ul>`;
+  <details class="lipat"><summary>Enam jalan menuju takhta: ${d.length} tamat</summary><ul class="paths">${CAREERS.map(c=>`<li class="${d.includes(c.id)?'won':''}"><i style="background:${c.col}"></i><b>${c.goal}</b><span>${d.includes(c.id)?`tamat${best[c.id]>=0?' di '+LEVELS[best[c.id]].n:''}`:'dari '+c.rungs[0].toLowerCase()}</span></li>`).join('')}</ul></details>`;
   onLevel();const begin=()=>{S=fresh();S.step='origin';go()};
   $('#new').onclick=()=>{ if(!S.saved)return begin();
    $('#start').innerHTML=`<p class="said">Mulai baru akan menghapus permainan yang tersimpan. Lanjut?</p>${btn('yes','Ya, mulai baru')}${btn('no','Batal','alt')}`;
@@ -409,35 +413,42 @@ function render(){
   if(S.saved)$('#cont').onclick=()=>{S=S.saved;go()};
  }else if(t==='origin'){
   $('#scene').innerHTML=paint('desa',hero(7),'Seorang gadis kecil di tepi sungai desa');
-  p.innerHTML=`<h2 tabindex="-1">Kamu lahir sebagai siapa?</h2><p>Asalmu memberi modal awal. Hanya putri istana yang bisa mewarisi takhta, tetapi lima jalan lain terbuka untuk semua.</p><div class="opts">${ORIGINS.map((o,n)=>`<button data-n="${n}"><strong>${o.n}</strong>${o.t}<em>${eff(o.e)}</em></button>`).join('')}</div>`;
+  p.innerHTML=`<h2 tabindex="-1">Kamu lahir sebagai siapa?</h2><p>Semua bisa menjadi ratu.</p><div class="opts">${ORIGINS.map((o,n)=>`<button data-n="${n}"><strong>${o.n}</strong>${o.t}<em>${eff(o.e)}</em></button>`).join('')}</div>`;
   pick(ORIGINS,o=>{S.origin=o.id;add(o.e);next()});
  }else if(/^[cr]\d$/.test(t)){
   const e=t[0]==='c'?CHILD[+t[1]]:car().s[+t[1]]; stage(e.bg,e.h);
-  p.innerHTML=`${ladder()}<p class="age">Usia ${AGE[t]} tahun</p><h2 tabindex="-1">${e.h}</h2>`+(S.res?`<p class="said">${S.res.t}</p><p>${S.res.x}</p><p class="gain">${eff(S.res.e)}</p>${btn('nx','Lanjut')}`:`<p>${e.t}</p><div class="opts">${e.o.map((o,n)=>`<button data-n="${n}">${o.t}${hint(o.e)}</button>`).join('')}</div>`);
-  if(S.res)$('#nx').onclick=next; else pick(e.o,o=>{add(o.e);S.res=o;S.log.push(o.t);go()});
+  p.innerHTML=`${ladder()}<p class="age">Usia ${AGE[t]} tahun</p><h2 tabindex="-1">${e.h}</h2>`+(S.res?`<p class="said">${S.res.t}</p><p>${S.res.x}</p><p class="gain">${eff(S.res.e)}</p>${btn('nx','Lanjut')}`:!baca(t)?`<p class="kisah">${e.t}</p>${btn('nx','Lanjut')}`:`<p class="said">Apa yang kamu lakukan?</p><div class="opts">${e.o.map((o,n)=>`<button data-n="${n}">${o.t}${hint(o.e)}</button>`).join('')}</div>`);
+  if(S.res)$('#nx').onclick=next; else if(!baca(t))$('#nx').onclick=()=>{S.baca=t;go()}; else pick(e.o,o=>{add(o.e);S.res=o;S.log.push(o.t);go()});
  }else if(t[0]==='m'){ MINI[+t[1]]() }
  else if(t[0]==='q'){ QUEST[+t[1]]() }
  else if(t==='career'){
   stage('istana','Pemain berusia 18 tahun memilih karier');
   const l=CAREERS.map(c=>({...c,lock:c.only&&c.only!==S.origin})), top=Math.max(...l.filter(c=>!c.lock).map(c=>S.st[c.k]));
-  p.innerHTML=`<p class="age">Usia 18 tahun</p><h2 tabindex="-1">Pilih karier menuju takhta</h2><div class="opts">${l.map((c,n)=>`<button data-n="${n}" ${c.lock?'disabled':''} style="--c:${c.col}" class="job"><strong>${c.n}</strong>${c.lock?'Hanya untuk putri istana.':c.t}<em><span>Tujuan: ${c.goal}</span><span>Andalan: ${STATS[c.k]}${!c.lock&&S.st[c.k]===top?', cocok untukmu':''}</span></em></button>`).join('')}</div>`;
-  pick(l,c=>{S.career=c.id;add({[c.k]:1});next()});
+  const k=l[S.kerja??-1];
+  if(k){ // satu karier dilihat dari dekat sebelum dipilih
+   p.innerHTML=`<p class="age">Usia 18 tahun</p><h2 tabindex="-1">${k.n}</h2><p class="kisah">${k.t}</p><p class="said">Tujuan: ${k.goal}</p><div class="row">${btn('ya','Pilih karier ini')}${btn('lain','Lihat yang lain','alt')}</div>`;
+   $('#lain').onclick=()=>{S.kerja=null;go()};
+   $('#ya').onclick=()=>{S.career=k.id;add({[k.k]:1});next()};
+  }else{
+  p.innerHTML=`<p class="age">Usia 18 tahun</p><h2 tabindex="-1">Kamu ingin menjadi apa?</h2><div class="opts">${l.map((c,n)=>`<button data-n="${n}" ${c.lock?'disabled':''} style="--c:${c.col}" class="job"><strong>${c.n}</strong><em><span>${c.lock?'Hanya untuk putri istana':`${STATS[c.k]}${S.st[c.k]===top?', cocok untukmu':''}`}</span></em></button>`).join('')}</div>`;
+  pick(l,c=>{S.kerja=l.indexOf(c);go()});}
  }else if(t==='council'){
   stage('istana','Sidang takhta di istana');
   const v=COUNCIL.map(c=>S.st[c.k]>=L().need), n=v.filter(Boolean).length;
-  p.innerHTML=`${ladder()}<p class="age">Usia 31 tahun</p><h2 tabindex="-1">Sidang takhta</h2><p>Kamu perlu 3 dari 5 suara. Saat ini ${n} anggota mendukungmu. Setiap anggota menuntut nilai ${L().need}, dan pidatomu menambah 3 pada satu nilai.</p>
-  <ul class="seats">${COUNCIL.map((c,i)=>`<li class="${v[i]?'yes':''}"><b>${c.n}</b><span>${STATS[c.k]} ${S.st[c.k]}</span><strong>${v[i]?'Setuju':'Belum'}</strong></li>`).join('')}</ul><h3>Pilih isi pidatomu</h3><div class="opts">${COUNCIL.map((c,i)=>`<button data-n="${i}">${SPEECH[c.k]}<em><b>${STATS[c.k]} +3</b></em></button>`).join('')}</div>`;
+  p.innerHTML=`${ladder()}<p class="age">Usia 31 tahun</p><h2 tabindex="-1">Sidang takhta</h2><p>Kamu perlu 3 suara. Sekarang ada ${n}. Satu suara butuh nilai ${L().need}.</p>
+  <p class="said">Siapa yang ingin kamu yakinkan? Nilainya naik 3.</p>
+  <div class="opts seats">${COUNCIL.map((c,i)=>`<button data-n="${i}" class="${v[i]?'yes':''}"><b>${c.n}</b><strong>${v[i]?'Setuju':'Belum'}</strong><span>${STATS[c.k]} ${S.st[c.k]}</span></button>`).join('')}</div>`;
   pick(COUNCIL,c=>{add({[c.k]:3});S.speech=c.k;S.votes=COUNCIL.filter(c=>S.st[c.k]>=L().need).map(c=>c.n);S.win=S.votes.length>=3;if(S.win){save(KEY+'-end',[...new Set([...done(),S.career])]);const m=load(KEY+'-lv')||{};m[S.career]=Math.max(m[S.career]??-1,S.lv??2);save(KEY+'-lv',m)}next()});
  }else if(t==='end'){
   const c=car(), best=Object.keys(STATS).reduce((a,k)=>S.st[k]>S.st[a]?k:a,c.k); stage('istana',S.win?'Pemain dinobatkan menjadi ratu':'Pemain belum menjadi ratu',S.win);
   p.innerHTML=`${ladder()}<h2 tabindex="-1">${S.win?`${c.goal} ${TITLES[best]}`:'Takhta belum menjadi milikmu'}</h2>
-  <p>${S.win?`Dewan memberimu ${S.votes.length} dari 5 suara: ${S.votes.join(', ')}. Mahkota itu lebih berat dari dugaanmu, dan kamu tetap berdiri tegak.`:`Kamu mendapat ${S.votes.length} dari 5 suara dan butuh 3. Dewan mengangkatmu sebagai penasihat utama. Fokuslah pada tiga nilai agar dewan yakin.`}</p>
-  ${S.win?'':levels()}<div class="row">${btn('re','Ulangi sidang','main')}${btn('job','Ganti karier','alt')}${btn('home','Ke awal','alt')}</div>
-  <h3>Kisah nyata di balik jalur ini</h3><p>${c.fact}</p>${cite(c.src)}<p>${COUNCIL_FACT.t}</p>${cite(COUNCIL_FACT.src)}
-  <h3>Keputusan yang membawamu ke sini</h3><ul class="log">${S.log.map(x=>`<li>${x}</li>`).join('')}</ul>`;
+  ${S.speech?`<p class="said">“${SPEECH[S.speech]}”</p>`:''}<p>${S.win?`Kamu mendapat ${S.votes.length} dari 5 suara. Mahkotanya berat, tetapi kamu berdiri tegak.`:`Kamu mendapat ${S.votes.length} suara dan butuh 3. Coba kuatkan tiga nilai saja.`}</p>
+  ${S.win?'':levels()}<div class="row">${btn('re','Ulangi sidang','main')}${btn('job','Ganti karier','alt')}${btn('awal','Ke awal','alt')}</div>
+  ${lipat('Kisah ratu di dunia nyata',`<p>${c.fact}</p>${cite(c.src)}<p>${COUNCIL_FACT.t}</p>${cite(COUNCIL_FACT.src)}`)}
+  ${lipat('Pilihan yang kamu buat',`<ul class="log">${S.log.map(x=>`<li>${x}</li>`).join('')}</ul>`)}`;
   onLevel();if(S.win)$('#re').remove(); else $('#re').onclick=()=>{const s=S.snap.council;S={...S,st:{...s},step:'council',res:null,q:null};go()};
   $('#job').onclick=()=>{const s=S.snap.career;S={...S,st:{...s},career:'',step:'career',res:null,q:null,log:S.log.slice(0,3)};go()};
-  $('#home').onclick=()=>{S=fresh();go()};
+  $('#awal').onclick=()=>{S=fresh();go()};
  }
  if((t==='career'||t==='council')&&!(S.snap?.[t]&&S.step!==t)){S.snap={...S.snap,[t]:{...S.st}};save(KEY,S)}
 }
@@ -445,7 +456,7 @@ function render(){
 // Mini game: tiap permainan memberi 0 sampai 3 poin.
 function intro(bg,h,t,k,start){
  stage(bg,h);
- $('#panel').innerHTML=`${ladder()}<p class="age">Usia ${AGE[S.step]} tahun, tantangan ${STATS[k]}</p><h2 tabindex="-1">${h}</h2><div id="g">${S.res?'':`<p>${t}</p>${btn('go','Mulai tantangan')}`}</div>`;
+ $('#panel').innerHTML=`${ladder()}<p class="age">Usia ${AGE[S.step]} tahun, melatih ${STATS[k]}</p><h2 tabindex="-1">${h}</h2><div id="g">${S.res?'':`<p>${t}</p>${btn('go','Mulai tantangan')}`}</div>`;
  if(S.res)finish(S.res.pts,S.res.k); else $('#go').onclick=start;
 }
 function finish(pts,k){
@@ -457,18 +468,18 @@ function finish(pts,k){
 
 const rnd=(a,b)=>a+Math.floor(Math.random()*(b-a+1)), mix=a=>a.map(v=>[Math.random(),v]).sort((x,y)=>x[0]-y[0]).map(v=>v[1]);
 const MINI=[
- ()=>intro('pasar','Kas kios pasar',`Bantu menghitung kas kios. Ada 6 soal dalam ${L().time} detik. Jawab 2 soal benar untuk tiap poin.`,'i',()=>{
+ ()=>intro('pasar','Kas kios pasar',`Jawab 6 soal hitungan. Waktumu ${L().time} detik.`,'i',()=>{
   let n=0,ok=0,left=L().time;
   const ask=()=>{
    if(n===6)return finish(Math.floor(ok/2),'i');
    const a=rnd(3,9),b=rnd(2,9),c=rnd(2,15),q=[[`${a} kain seharga ${b} keping. Berapa totalnya?`,a*b],[`Kas ${a*10+c} keping, dipakai ${c+b}. Berapa sisanya?`,a*10-b],[`${a*b} mangga dibagi rata ke ${b} keranjang. Berapa isi tiap keranjang?`,a]][n%3], v=q[1];
    const opts=mix([v,...mix([v+1,v+2,v-1,v+10,v+3].filter(x=>x>0)).slice(0,3)]);
-   $('#g').innerHTML=`<p class="age"><span id="tm">${left}</span> detik tersisa, soal ${n+1} dari 6, benar ${ok}</p><p class="q">${q[0]}</p><div class="grid">${opts.map((o,i)=>`<button data-n="${i}">${o}</button>`).join('')}</div>`;
+   $('#g').innerHTML=`<p class="age"><span id="tm">${left}</span> detik, soal ${n+1} dari 6</p><p class="q">${q[0]}</p><div class="grid">${opts.map((o,i)=>`<button data-n="${i}">${o}</button>`).join('')}</div>`;
    pick(opts,o=>{n++;if(o===v)ok++;ask()});
   };
   ask(); timer=setInterval(()=>{left--;const e=$('#tm');if(e)e.textContent=left;if(left<=0)finish(Math.floor(ok/2),'i')},1000);
  }),
- ()=>intro('istana','Sandi lambang','Utusan mengirim pesan dengan urutan lambang. Ingat urutannya, lalu ulangi. Ada 3 pesan, dan pesan berikutnya lebih panjang.','d',()=>{
+ ()=>intro('istana','Sandi lambang','Lihat gambar yang menyala. Ingat urutannya, lalu ulangi.','d',()=>{
   const names=['mahkota','buku','kapal','bunga']; let round=0,pts=0;
   const play=()=>{
    if(round===3)return finish(pts,'d');
@@ -483,7 +494,7 @@ const MINI=[
   };play();
  }),
  ()=>{const c=car(),T={pewaris:'Upacara di atas kuda',jurutulis:'Segel kerajaan',diplomat:'Saat yang tepat untuk bicara',saudagar:'Menembus selat sempit',permaisuri:'Tarian kenegaraan',panglima:'Duel latihan'}[c.id];
-  intro(c.s[1].bg,T,'Tekan tombol saat penanda berada di bidang emas. Kamu punya 3 kesempatan, dan bidangnya makin sempit.',c.k,()=>{
+  intro(c.s[1].bg,T,'Tekan tombol saat garis putih ada di bidang emas. Kamu punya 3 kesempatan.',c.k,()=>{
    let n=0,pts=0;
    const turn=()=>{
     if(n===3)return finish(pts,c.k);
@@ -510,5 +521,5 @@ const hot=window.claude?.hot; hot?.snapshot?.(()=>S);
 if(hot?.ready)hot.ready(boot); else boot(hot?.data);
 
 }
-</script><style>#kembali{align-items:center;gap:4px;width:max-content;min-height:44px;padding:6px 14px 6px 8px;border-radius:12px;background:#ffcb2e;color:#2a1240;font:800 15px/1.2 Nunito,system-ui,sans-serif;text-decoration:none}#kembali small{margin-left:4px;font-size:13px;font-weight:600}#kembali:focus-visible{outline:4px solid #1673ff;outline-offset:2px}#kembali{display:none;position:absolute;z-index:40;top:max(8px,env(safe-area-inset-top));left:max(8px,env(safe-area-inset-left))}body[data-step=title] #kembali{display:flex}</style><a id="kembali" href="../"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M14.5 5 7.5 12l7 7" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>Semua game<small>v1.0.1</small></a>
+</script><style>#kembali{align-items:center;gap:4px;width:max-content;min-height:44px;padding:6px 14px 6px 8px;border-radius:12px;background:#ffcb2e;color:#2a1240;font:800 15px/1.2 Nunito,system-ui,sans-serif;text-decoration:none}#kembali small{margin-left:4px;font-size:13px;font-weight:600}#kembali:focus-visible{outline:4px solid #1673ff;outline-offset:2px}#kembali{display:none;position:absolute;z-index:40;top:max(8px,env(safe-area-inset-top));left:max(8px,env(safe-area-inset-left))}body[data-step=title] #kembali{display:flex}</style><a id="kembali" href="../"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M14.5 5 7.5 12l7 7" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>Semua game<small>v1.1.0</small></a>
 </body></html>
