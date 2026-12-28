@@ -23,12 +23,14 @@ Versi 1.0.0 adalah saat game pertama kali tayang di situs ini.
 
 ## Brew & Bite
 
+- **1.1.0** (28 Desember 2026): lebih ramah anak. Alat dan tombol jauh lebih besar, pelajaran pendek per alat baru, resep bergambar, tombol Bacakan, dan Mode santai. Salah bahan bisa dibatalkan satu per satu.
 - **1.0.2** (28 Desember 2026): font disimpan di situs ini, tidak lagi diambil dari Google.
 - **1.0.1** (27 Desember 2026): kode simpanan yang ditempel pemain kini dibersihkan dulu.
 - **1.0.0** (26 Desember 2026): tayang pertama kali.
 
 ## Warkop Ngebul
 
+- **1.1.0** (28 Desember 2026): lebih ramah anak. Pelajaran pendek, resep bergambar, tombol Bacakan, dan Mode santai. Salah bahan bisa dibatalkan satu per satu.
 - **1.0.1** (28 Desember 2026): font disimpan di situs ini, tidak lagi diambil dari Google.
 - **1.0.0** (26 Desember 2026): tayang pertama kali.
 
