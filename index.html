@@ -18,7 +18,7 @@ button{font:inherit;color:inherit;border:0;background:none;padding:0;cursor:poin
 header,main,footer{width:100%;max-width:1264px;margin-inline:auto;padding-inline:max(3vw,16px)}
 header{padding-block:clamp(16px,2.4vw,30px) clamp(12px,1.8vw,20px);color:#4b1424}
 h1{margin:0;font:900 clamp(32px,4vw,48px)/1.05 Grandstander,sans-serif}
-header p{margin:4px 0 0;font-size:17px}
+header p{margin:4px 0 0;font-size:17px;max-width:70ch;text-wrap:pretty}
 #lg{--T:clamp(196px,calc((100dvh - 330px)/3),270px);padding:clamp(18px,2vw,28px) clamp(10px,1.3vw,18px) clamp(10px,1.3vw,18px);display:grid;gap:clamp(8px,1vw,14px);background:#157a78;border-radius:26px 26px 8px 8px;box-shadow:inset 0 6px 0 #37a3a0,inset -10px 0 0 #0f605f,0 14px 0 -2px #0b4746}
 .kk{display:flex;justify-content:space-between;padding:12px 7% 0}
 .kk i{width:44px;height:30px;background:#0b4746;clip-path:polygon(0 0,100% 0,74% 100%,26% 100%)}
@@ -68,7 +68,7 @@ dialog nav{display:flex;gap:10px;margin-top:14px}
  li{flex-basis:60%}
 }
 @media(max-height:520px) and (min-width:560px){
- header{display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 16px;padding-block:10px 8px}h1{font-size:28px}header p{margin:0;font-size:15px}
+ header{display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 16px;padding-block:10px 8px}h1{font-size:28px}header p{margin:0;font-size:15px;max-width:none}
  #lg{--T:158px}.lapik{grid-template-columns:112px minmax(0,1fr)}.plat h2{font-size:44px}.plat p{font-size:13px}li{flex-basis:140px}
  .g b{font-size:calc(var(--p)*.9)}.g svg{width:44px;height:44px;padding:5px}
  dialog[open]{display:flex;width:min(680px,calc(100vw - 28px))}dialog img{width:42%;aspect-ratio:auto}dialog section{flex:1}dialog p{font-size:15px}dialog h2{font-size:calc(var(--p)*1.5)}
@@ -77,7 +77,7 @@ dialog nav{display:flex;gap:10px;margin-top:14px}
 </style>
 </head>
 <body>
-<header><h1>Lemari mainan keluarga</h1><p>Cari rak sesuai usia, lalu sentuh sampul gamenya. Gratis, tanpa akun.</p></header>
+<header><h1>Lemari mainan keluarga</h1><p>Cari rak sesuai usia, lalu sentuh sampul gamenya. Gratis, tanpa akun, tanpa iklan, tanpa pelacak. Progres hanya tersimpan di perangkatmu.</p></header>
 <main><div id="lg"></div><div class="kk"><i></i><i></i></div></main>
 <footer><p>© 2026 t-onluring. Hak cipta dilindungi. <a href="https://github.com/t-onluring/html-games/blob/main/BAHAN-PIHAK-LAIN.md">Bahan pihak lain</a></p><p><a href="https://github.com/t-onluring/html-games/blob/main/CHANGELOG.md">Riwayat versi</a></p><p>Angka usia adalah saran, bukan klasifikasi resmi.</p><p>Data peta Ojol Rush: © kontributor <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a></p></footer>
 <dialog id="kartu" aria-labelledby="k-nama"></dialog>
