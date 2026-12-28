@@ -12,17 +12,21 @@ Bahan berikut bukan karya pemilik repositori ini dan tetap mengikuti lisensinya 
 | Rata-rata upah buruh per lapangan usaha, Agustus 2026, dari Badan Pusat Statistik (BPS), [Tingkat Pengangguran Terbuka (TPT) sebesar 4,75 persen: Rata-rata upah buruh sebesar 3,42 juta rupiah](https://www.bps.go.id/id/pressrelease/2026/11/05/169961/tingkat-pengangguran-terbuka--tpt--sebesar-4-75-persen---rata-rata-upah-buruh-sebesar-3-42-juta-rupiah.html), diakses 26 Desember 2026 | Nanti Jadi Apa | [Ketentuan penggunaan BPS](https://bps.go.id/id/term-of-use) |
 | Font Anton | Nanti Jadi Apa | [SIL OFL 1.1](lisensi/anton-OFL.txt) |
 | Font Atkinson Hyperlegible | Nanti Jadi Apa | [SIL OFL 1.1](lisensi/atkinsonhyperlegible-OFL.txt) |
-| Font Grandstander | Nanti Jadi Apa | [SIL OFL 1.1](lisensi/grandstander-OFL.txt) |
+| Font Grandstander | Halaman depan, Nanti Jadi Apa | [SIL OFL 1.1](lisensi/grandstander-OFL.txt) |
 | Font Patrick Hand | Nanti Jadi Apa | [SIL OFL 1.1](lisensi/patrickhand-OFL.txt) |
 | Font Tinos | Nanti Jadi Apa | [SIL OFL 1.1](lisensi/tinos-OFL.txt) |
 | Font Permanent Marker, © 2010 Font Diner, Inc. | Nanti Jadi Apa | [Apache 2.0](lisensi/permanentmarker-Apache-2.0.txt) |
+| Font Bebas Neue | Halaman depan, Warkop Ngebul, Detektif Senja | [SIL OFL 1.1](lisensi/bebasneue-OFL.txt) |
+| Font Caveat | Brew & Bite | [SIL OFL 1.1](lisensi/caveat-OFL.txt) |
+| Font Crimson Pro | Lonceng 13.13, Misteri Vila Cemara | [SIL OFL 1.1](lisensi/crimsonpro-OFL.txt) |
+| Font Nunito | Halaman depan, Warkop Ngebul, Brew & Bite, Detektif Senja | [SIL OFL 1.1](lisensi/nunito-OFL.txt) |
+| Font Nunito Sans | I Become the Queen | [SIL OFL 1.1](lisensi/nunitosans-OFL.txt) |
+| Font Pacifico | Halaman depan, Brew & Bite | [SIL OFL 1.1](lisensi/pacifico-OFL.txt) |
+| Font Rubik | Halaman depan, Ojol Rush | [SIL OFL 1.1](lisensi/rubik-OFL.txt) |
+| Font Yeseva One | Halaman depan, I Become the Queen | [SIL OFL 1.1](lisensi/yesevaone-OFL.txt) |
+| Font Special Elite, © 2010 Astigmatic | Halaman depan, Detektif Senja, Lonceng 13.13, Misteri Vila Cemara | [Apache 2.0](lisensi/specialelite-Apache-2.0.txt) |
+| [three.js](https://github.com/mrdoob/three.js) r128, `ojol-rush/three.min.js` | Ojol Rush | [MIT](lisensi/three-MIT.txt) |
 
 O*NET® adalah merek dagang USDOL/ETA. USDOL/ETA tidak menyetujui, mendukung, atau menguji perubahan pada bahannya.
 
-## Dimuat dari server lain saat bermain
-
-| Bahan | Dipakai di | Lisensi |
-| --- | --- | --- |
-| [three.js](https://github.com/mrdoob/three.js) r128 | Ojol Rush | [MIT](https://github.com/mrdoob/three.js/blob/r128/LICENSE) |
-| Font Bebas Neue, Caveat, Crimson Pro, Grandstander, Nunito, Nunito Sans, Pacifico, Rubik, dan Yeseva One lewat Google Fonts | Halaman depan dan game selain Nanti Jadi Apa | [SIL OFL 1.1](https://openfontlicense.org) |
-| Font Special Elite, © 2010 Astigmatic, lewat Google Fonts | Halaman depan, Detektif Senja, Lonceng 13.13, Misteri Vila Cemara | [Apache 2.0](https://www.apache.org/licenses/LICENSE-2.0) |
+Semua bahan di atas disimpan di repositori ini. Saat bermain, tidak ada font atau pustaka yang diambil dari server lain.
