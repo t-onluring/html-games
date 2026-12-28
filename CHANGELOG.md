@@ -1,0 +1,45 @@
+# Riwayat versi
+
+Setiap game punya nomor versi sendiri dengan pola [semver](https://semver.org/lang/id/), `MAYOR.MINOR.PATCH`:
+
+- **MAYOR**: perubahan besar, misalnya simpanan lama tidak bisa dipakai lagi.
+- **MINOR**: isi atau fitur baru, dan simpanan lama tetap jalan.
+- **PATCH**: perbaikan kecil tanpa isi baru.
+
+Versi 1.0.0 adalah saat game pertama kali tayang di situs ini.
+
+## Nanti Jadi Apa?
+
+- **1.2.0** (27 Desember 2026): quest berbeda di tiap kelas dan 22 permainan strategi.
+- **1.1.0** (27 Desember 2026): tes minat lengkap berisi 60 pernyataan.
+- **1.0.0** (26 Desember 2026): tayang pertama kali.
+
+## Ojol Rush
+
+- **1.0.1** (27 Desember 2026): pustaka three.js dikunci agar isinya tidak bisa diganti pihak lain.
+- **1.0.0** (26 Desember 2026): tayang pertama kali.
+
+## Brew & Bite
+
+- **1.0.1** (27 Desember 2026): kode simpanan yang ditempel pemain kini dibersihkan dulu.
+- **1.0.0** (26 Desember 2026): tayang pertama kali.
+
+## Warkop Ngebul
+
+- **1.0.0** (26 Desember 2026): tayang pertama kali.
+
+## I Become the Queen
+
+- **1.0.0** (26 Desember 2026): tayang pertama kali.
+
+## Misteri Vila Cemara
+
+- **1.0.0** (26 Desember 2026): tayang pertama kali.
+
+## Detektif Senja
+
+- **1.0.0** (26 Desember 2026): tayang pertama kali.
+
+## Lonceng 13.13
+
+- **1.0.0** (26 Desember 2026): tayang pertama kali.

@@ -3,117 +3,149 @@
 <head>
 <meta charset="utf-8">
 <title>Rak game</title>
-<meta name="claude:search" content="Halaman depan berbahasa Indonesia untuk memilih satu dari delapan game browser: cerita, misteri, dan simulasi. Pemain menyaring menurut jenis, meminta dipilihkan acak, lalu mengetuk gambar game untuk bermain. Tampilannya kuning cerah dengan poster besar berwarna. Mirip katalog game, game launcher, atau portal game.">
+<meta name="claude:search" content="Halaman depan berbahasa Indonesia untuk memilih satu dari delapan game browser: cerita, misteri, dan simulasi. Game tersusun di lemari mainan berisi tiga rak usia: 7+, 10+, dan 13+. Pemain menyentuh sampul untuk melihat penjelasan dan nomor versi, lalu bermain, atau membuka kotak kado untuk pilihan acak. Mirip katalog game, game launcher, atau portal game.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Grandstander:wght@900&family=Nunito:wght@600;800&family=Pacifico&family=Rubik:wght@900&family=Special+Elite&family=Yeseva+One&display=swap">
 <style>
-:root{color-scheme:light dark;--bg:light-dark(#ffcb2e,#241038);--ink:light-dark(#2a1240,#fff3d1);--on:light-dark(#ffcb2e,#241038)}
-:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+:root{color-scheme:light}
 *{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--bg);color:var(--ink);font:600 16px/1.45 Nunito,system-ui,sans-serif;overflow-x:clip}
-header,main,footer{max-width:1320px;margin:auto;padding-inline:max(3vw,16px)}
-header{display:flex;flex-wrap:wrap;align-items:end;justify-content:space-between;gap:14px 32px;padding-block:clamp(18px,3vw,36px) clamp(14px,2vw,22px)}
-h1{margin:0;font:900 clamp(34px,5vw,52px)/1.05 Rubik,system-ui,sans-serif}
-header p{margin:6px 0 0}
-nav{display:flex;flex-wrap:wrap;gap:8px}
-button{min-height:44px;padding:8px 16px;border:2px solid var(--ink);border-radius:12px;background:none;color:inherit;font:800 16px/1.2 Nunito,system-ui,sans-serif;cursor:pointer}
-button[aria-pressed=true]{background:var(--ink);color:var(--on)}
-#acak{background:#d92b4b;border-color:#d92b4b;color:#fff}
+html{height:100%}
+body{margin:0;min-height:100%;display:flex;flex-direction:column;background:#a94f3d linear-gradient(#ffb8a3,#ffb8a3) 0 0/100% calc(100% - 190px) no-repeat;color:#24163a;font:600 16px/1.45 Nunito,system-ui,sans-serif;overflow-x:clip}
+button{font:inherit;color:inherit;border:0;background:none;padding:0;cursor:pointer}
 :focus-visible{outline:4px solid #1673ff;outline-offset:3px}
-main{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
-a.g{position:relative;display:flex;flex-direction:column;border-radius:16px;overflow:hidden;background:var(--w);color:var(--t);text-decoration:none;transition:transform .16s}
-a.g[hidden]{display:none}
-a.g:hover{transform:translateY(-4px)}
-a.g img{display:block;width:100%;flex:1 0 auto;height:auto;aspect-ratio:var(--r,16/10);object-fit:cover;object-position:var(--p,50% 50%)}
-.k{padding:12px 16px 14px}
-h2{margin:0;font:var(--f);line-height:1.1}
-.k p{margin:5px 0 8px;font-size:15px;line-height:1.38}
-.k small{display:block;font-size:14px;font-weight:800}
-.lagi{position:absolute;top:10px;left:10px;padding:4px 10px;border-radius:8px;background:#fff;color:#2a1240;font-size:14px;font-weight:800}
-.pilih{outline:6px solid #d92b4b;outline-offset:3px}
-main:not(.saring) .besar{grid-area:span 2/span 2}
-main:not(.saring) .lebar{grid-column:span 2;--r:5/2}
-.besar h2{font-size:clamp(30px,3.4vw,46px)}
-main.saring .besar h2{font-size:30px}
-main.saring{grid-template-columns:repeat(3,minmax(0,1fr))}
-footer{padding-block:22px 34px;display:flex;flex-wrap:wrap;gap:4px 32px;font-size:15px}
-footer p{margin:0}
-@media(max-width:1000px){main{grid-template-columns:repeat(2,minmax(0,1fr))}main:not(.saring) .besar{grid-row:auto;--r:2/1}}
-@media(max-width:560px){
- main,main.saring{grid-template-columns:minmax(0,1fr);gap:12px}
- main:not(.saring) .besar,main:not(.saring) .lebar{grid-area:auto}
- a.g:not(.besar){flex-direction:row;min-height:142px}
- a.g:not(.besar) img{flex:0 0 40%;width:40%;height:auto;aspect-ratio:auto;object-position:var(--s,var(--p,50% 50%))}
- a.g:not(.besar) .k{flex:1;align-self:center;padding:12px 14px}
- a.g:not(.besar) h2{font-size:calc(var(--z)*.86)}
- nav{gap:6px}nav button{padding-inline:11px}#acak{flex:1 0 auto}
+[hidden]{display:none!important}
+header,main,footer{width:100%;max-width:1264px;margin-inline:auto;padding-inline:max(3vw,16px)}
+header{padding-block:clamp(16px,2.4vw,30px) clamp(12px,1.8vw,20px);color:#4b1424}
+h1{margin:0;font:900 clamp(32px,4vw,48px)/1.05 Grandstander,sans-serif}
+header p{margin:4px 0 0;font-size:17px}
+#lg{--T:clamp(196px,calc((100dvh - 330px)/3),270px);padding:clamp(18px,2vw,28px) clamp(10px,1.3vw,18px) clamp(10px,1.3vw,18px);display:grid;gap:clamp(8px,1vw,14px);background:#157a78;border-radius:26px 26px 8px 8px;box-shadow:inset 0 6px 0 #37a3a0,inset -10px 0 0 #0f605f,0 14px 0 -2px #0b4746}
+.kk{display:flex;justify-content:space-between;padding:12px 7% 0}
+.kk i{width:44px;height:30px;background:#0b4746;clip-path:polygon(0 0,100% 0,74% 100%,26% 100%)}
+.lapik{display:grid;grid-template-columns:clamp(116px,14vw,176px) minmax(0,1fr);border-radius:14px;overflow:hidden;background:var(--b);color:var(--c)}
+.plat{display:flex;flex-direction:column;justify-content:center;padding:8px 6px 8px clamp(10px,1.4vw,20px)}
+.plat h2{margin:0;font:900 clamp(46px,5.4vw,74px)/.95 Rubik,sans-serif;letter-spacing:-.04em}
+.plat p{margin:4px 0 0;font-size:15px;line-height:1.25}
+.geser{display:flex;gap:6px;margin-top:10px}
+.geser button{width:44px;height:44px;border-radius:50%;border:2px solid;display:grid;place-items:center}
+.geser button:disabled{opacity:.35;cursor:default}
+.geser svg{width:20px;fill:none;stroke:currentColor;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
+ul{list-style:none;margin:0;padding:6px;display:flex;gap:6px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding-left:6px;scrollbar-width:none}
+li{flex:1 0 170px;scroll-snap-align:start}
+.g,#acak{position:relative;width:100%;height:var(--T);display:flex;flex-direction:column;border-radius:9px;overflow:hidden}
+.g{background:var(--w);color:var(--t);text-align:left}
+.g:focus-visible,#acak:focus-visible{outline-offset:-4px}
+.g img{display:block;width:100%;flex:1 1 0;min-height:0;object-fit:cover;object-position:var(--s);transition:scale .25s}
+.g:hover img{scale:1.05}
+.g>span:not(.lagi){position:relative;padding:8px 10px 9px;background:var(--w)}
+.g b{display:block;font:var(--f);font-size:calc(var(--p)*1.05);line-height:1.1}
+.g small,#acak small{display:block;font-size:13px;line-height:1.3}
+.g svg{position:absolute;right:8px;bottom:calc(100% - 2px);width:54px;height:54px;padding:7px;border-radius:50%;background:var(--d);border:3px solid #fff;transition:transform .2s}
+.g:hover svg{transform:rotate(-8deg) scale(1.1)}
+.lagi{position:absolute;top:8px;left:8px;padding:3px 9px;border-radius:8px;background:#fff;color:#2a1240;font-size:13px;font-weight:800}
+#acak{align-items:center;justify-content:flex-end;padding-bottom:9px;background:linear-gradient(#0a3f42 0 14%,#fff1c4 14% 78%,#e7b072 78% 81%,#c98a4b 81%)}
+#acak svg{flex:1 1 0;min-height:0;width:86%;margin-top:24px;overflow:visible;transition:transform .2s;transform-origin:50% 100%}
+#acak:hover svg{transform:rotate(-4deg) scale(1.06)}
+#acak span{max-width:94%;margin-top:4px;padding:3px 10px 4px;border-radius:5px;background:#fffbe9;color:#3a1420;font-weight:800;line-height:1.15;box-shadow:0 2px 0 #0003}
+#acak small{font-weight:600}
+footer{margin-top:auto;padding-block:20px 26px;display:flex;flex-wrap:wrap;gap:4px 28px;color:#fff;font-size:15px}
+footer p{margin:0}footer a{color:inherit}
+dialog{width:min(560px,calc(100vw - 28px));max-height:calc(100dvh - 24px);padding:0;border:0;border-radius:20px;overflow:auto;background:var(--w);color:var(--t);box-shadow:0 24px 70px #0009}
+dialog::backdrop{background:#140a24b0}
+dialog img{display:block;width:100%;aspect-ratio:16/8.5;object-fit:cover;object-position:var(--s)}
+dialog section{padding:16px 20px 20px}
+dialog h2{margin:0;font:var(--f);font-size:calc(var(--p)*1.9);line-height:1.1}
+dialog p{margin:7px 0 4px;font-size:17px}
+dialog small{font-size:15px;font-weight:800}
+dialog nav{display:flex;gap:10px;margin-top:14px}
+#main,#tutup{min-height:44px;padding:6px 18px;border-radius:12px;font-weight:800}
+#main{flex:1;display:flex;align-items:center;justify-content:center;background:#d92b4b;color:#fff;text-decoration:none}
+#main:hover{background:#b91d3b}
+#tutup{border:2px solid}
+@media(max-width:639px){
+ #lg{--T:182px}.lapik{grid-template-columns:minmax(0,1fr)}
+ .plat{flex-direction:row;align-items:center;justify-content:flex-start;gap:10px;padding:8px 10px 2px 14px;min-height:56px}.plat h2{font-size:42px}.plat p{margin:0;flex:1}.geser{margin:0}
+ li{flex-basis:60%}
 }
-@media(max-height:520px) and (orientation:landscape) and (min-width:561px){
- header{padding-block:12px 10px;align-items:center}h1{font-size:30px}header p{display:none}
- main,main.saring{grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
- main:not(.saring) .besar,main:not(.saring) .lebar{grid-area:auto;--r:16/10}
- .k{padding:8px 11px 10px}.k p{display:none}.k small{margin-top:3px;font-size:13px}
- h2,.besar h2,main.saring .besar h2{font-size:calc(var(--z)*.74)}
+@media(max-height:520px) and (min-width:560px){
+ header{display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 16px;padding-block:10px 8px}h1{font-size:28px}header p{margin:0;font-size:15px}
+ #lg{--T:158px}.lapik{grid-template-columns:112px minmax(0,1fr)}.plat h2{font-size:44px}.plat p{font-size:13px}li{flex-basis:140px}
+ .g b{font-size:calc(var(--p)*.9)}.g svg{width:44px;height:44px;padding:5px}
+ dialog[open]{display:flex;width:min(680px,calc(100vw - 28px))}dialog img{width:42%;aspect-ratio:auto}dialog section{flex:1}dialog p{font-size:15px}dialog h2{font-size:calc(var(--p)*1.5)}
 }
-@media(prefers-reduced-motion:reduce){a.g{transition:none}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
 </head>
 <body>
-<header>
- <div><h1>Mau main apa?</h1><p>Delapan game gratis, langsung main tanpa akun.</p></div>
- <nav aria-label="Saring game">
-  <button id="f-semua" data-j="" aria-pressed="true">Semua</button>
-  <button id="f-cerita" data-j="Cerita" aria-pressed="false">Cerita</button>
-  <button id="f-misteri" data-j="Misteri" aria-pressed="false">Misteri</button>
-  <button id="f-simulasi" data-j="Simulasi" aria-pressed="false">Simulasi</button>
-  <button id="acak">Pilihkan untukku</button>
- </nav>
-</header>
-<main id="rak"></main>
-<footer><p>© 2026 t-onluring. Hak cipta dilindungi. <a href="https://github.com/t-onluring/html-games/blob/main/BAHAN-PIHAK-LAIN.md" style="color:inherit">Bahan pihak lain</a></p><p>Angka usia adalah saran, bukan klasifikasi resmi.</p><p>Data peta Ojol Rush: © kontributor <a href="https://www.openstreetmap.org/copyright" style="color:inherit">OpenStreetMap</a></p></footer>
+<header><h1>Lemari mainan keluarga</h1><p>Cari rak sesuai usia, lalu sentuh sampul gamenya. Gratis, tanpa akun.</p></header>
+<main><div id="lg"></div><div class="kk"><i></i><i></i></div></main>
+<footer><p>© 2026 t-onluring. Hak cipta dilindungi. <a href="https://github.com/t-onluring/html-games/blob/main/BAHAN-PIHAK-LAIN.md">Bahan pihak lain</a></p><p><a href="https://github.com/t-onluring/html-games/blob/main/CHANGELOG.md">Riwayat versi</a></p><p>Angka usia adalah saran, bukan klasifikasi resmi.</p><p>Data peta Ojol Rush: © kontributor <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a></p></footer>
+<dialog id="kartu" aria-labelledby="k-nama"></dialog>
 <script>
 {
 // true: kartu membuka folder game di situs ini.
 const DI_GITHUB = true;
-const A = 'https://claude.ai/artifact/';
-// w = warna kartu, t = warna teks, f = huruf judul, z = ukuran judul, p/s = titik fokus gambar (lebar/HP)
-const GAME = [
- {id:'ojol-rush', nama:'Ojol Rush', a:'DSpb4Ew4dZWNg2qCzweikq', jenis:'Simulasi', usia:10, isi:'Antar penumpang dan makanan menembus macetnya Bintaro. Nyelip, klakson, lalu cari jalan pintas lewat gang.', w:'#04663a', t:'#fff', f:'900 30px Rubik,sans-serif', z:30, k:'besar'},
- {id:'nanti-jadi-apa', nama:'Nanti Jadi Apa?', a:'LDAwxddcxzbZtZctAAidae', jenis:'Cerita', usia:7, isi:'Jelajahi sekolah dari TK sampai kuliah, temukan hal yang kamu suka, lalu lihat profesi yang mungkin cocok.', w:'#17605e', t:'#fff', f:'900 28px Grandstander,sans-serif', z:28, k:'lebar', p:'50% 0%', s:'50% 50%'},
- {id:'i-become-the-queen', nama:'I Become the Queen', a:'AXrxLZQbzsYpGF6LWnZxjA', jenis:'Cerita', usia:10, isi:'Enam jalan karier menuju takhta. Yakinkan dewan untuk menjadikanmu ratu.', w:'#8c1035', t:'#fff', f:'400 25px "Yeseva One",serif', z:25},
- {id:'warkop-ngebul', nama:'Warkop Ngebul', a:'92ZxHR4TLdBhfLCp2QiFT5', jenis:'Simulasi', usia:7, isi:'Racik kopi dan mi sebelum pelanggan habis sabar, lalu besarkan warungmu.', w:'#c23a22', t:'#fff', f:'400 32px "Bebas Neue",sans-serif', z:32},
- {id:'detektif-senja', nama:'Detektif Senja', a:'Qp1uNDuLB1jKKAEVqRTXyU', jenis:'Misteri', usia:13, isi:'Empat detektif muda, 35 episode kasus, dan seorang sahabat yang hilang.', w:'#16255c', t:'#fff', f:'400 32px "Bebas Neue",sans-serif', z:32},
- {id:'lonceng-1313', nama:'Lonceng 13.13', a:'PZ9SUGdjnZaprbXa8oKf2W', jenis:'Misteri', usia:13, isi:'Lonceng tua sekolah berdentang lagi. Pilih satu dari tiga murid dan cari tahu sebabnya.', w:'#4c2a6b', t:'#fff', f:'400 25px "Special Elite",monospace', z:25},
- {id:'misteri-vila-cemara', nama:'Misteri Vila Cemara', a:'Q3whNbx5yX44KPqiZUZjVQ', jenis:'Misteri', usia:10, isi:'Kotak musik perak lenyap saat listrik padam. Ada lima tersangka.', w:'#12182b', t:'#fff', f:'400 23px "Special Elite",monospace', z:23, p:'60% 60%', s:'66% 70%'},
- {id:'brew-and-bite', nama:'Brew & Bite', a:'VBRREg3FTrkrVLyYK91ic8', jenis:'Simulasi', usia:7, isi:'Kelola kafe mungil, masak, rawat kucing, lalu beli rumah impian.', w:'#f6efe4', t:'#4a2413', f:'400 25px Pacifico,cursive', z:25, p:'40% 50%', s:'40% 50%'}
+// Nomor versi tiap game (semver). Satu-satunya sumber: pasang.py menyalinnya ke dalam game. Catat perubahannya di CHANGELOG.md.
+const VERSI = {"nanti-jadi-apa":"1.2.0","warkop-ngebul":"1.0.0","brew-and-bite":"1.0.1","ojol-rush":"1.0.1","i-become-the-queen":"1.0.0","misteri-vila-cemara":"1.0.0","detektif-senja":"1.0.0","lonceng-1313":"1.0.0"};
+const A='https://claude.ai/artifact/';
+/* w,t = warna game; f = huruf judul; p = ukuran judul; s = bagian gambar yang tampak; d = warna lencana */
+const GAME=[
+{id:'ojol-rush',nama:'Ojol Rush',a:'DSpb4Ew4dZWNg2qCzweikq',jenis:'Simulasi',usia:10,isi:'Antar penumpang dan makanan menembus macetnya Bintaro. Nyelip, klakson, lalu cari jalan pintas lewat gang.',w:'#04663a',t:'#fff',f:'900 20px Rubik,sans-serif',p:20,s:'50% 60%',d:'#ffd23c'},
+{id:'nanti-jadi-apa',nama:'Nanti Jadi Apa?',a:'LDAwxddcxzbZtZctAAidae',jenis:'Cerita',usia:7,isi:'Jelajahi sekolah dari TK sampai kuliah, temukan hal yang kamu suka, lalu lihat profesi yang mungkin cocok.',w:'#17605e',t:'#fff',f:'900 20px Grandstander,sans-serif',p:19,s:'50% 40%',d:'#9fdcf2'},
+{id:'i-become-the-queen',nama:'I Become the Queen',a:'AXrxLZQbzsYpGF6LWnZxjA',jenis:'Cerita',usia:10,isi:'Enam jalan karier menuju takhta. Yakinkan dewan untuk menjadikanmu ratu.',w:'#8c1035',t:'#fff',f:'400 20px "Yeseva One",serif',p:18,s:'50% 40%',d:'#f9a8b8'},
+{id:'warkop-ngebul',nama:'Warkop Ngebul',a:'92ZxHR4TLdBhfLCp2QiFT5',jenis:'Simulasi',usia:7,isi:'Racik kopi dan mi sebelum pelanggan habis sabar, lalu besarkan warungmu.',w:'#c23a22',t:'#fff',f:'400 20px "Bebas Neue",sans-serif',p:25,s:'50% 20%',d:'#ffe08a'},
+{id:'detektif-senja',nama:'Detektif Senja',a:'Qp1uNDuLB1jKKAEVqRTXyU',jenis:'Misteri',usia:13,isi:'Empat detektif muda, 35 episode kasus, dan seorang sahabat yang hilang.',w:'#16255c',t:'#fff',f:'400 20px "Bebas Neue",sans-serif',p:25,s:'18% 30%',d:'#f4a261'},
+{id:'lonceng-1313',nama:'Lonceng 13.13',a:'PZ9SUGdjnZaprbXa8oKf2W',jenis:'Misteri',usia:13,isi:'Lonceng tua sekolah berdentang lagi. Pilih satu dari tiga murid dan cari tahu sebabnya.',w:'#4c2a6b',t:'#fff',f:'400 20px "Special Elite",monospace',p:20,s:'50% 40%',d:'#d58bd0'},
+{id:'misteri-vila-cemara',nama:'Misteri Vila Cemara',a:'Q3whNbx5yX44KPqiZUZjVQ',jenis:'Misteri',usia:10,isi:'Kotak musik perak lenyap saat listrik padam. Ada lima tersangka.',w:'#1b2a4a',t:'#fff',f:'400 20px "Special Elite",monospace',p:16,s:'68% 88%',d:'#8fb0e8'},
+{id:'brew-and-bite',nama:'Brew & Bite',a:'VBRREg3FTrkrVLyYK91ic8',jenis:'Simulasi',usia:7,isi:'Kelola kafe mungil, masak, rawat kucing, lalu beli rumah impian.',w:'#f6efe4',t:'#4a2413',f:'400 20px Pacifico,cursive',p:20,s:'42% 50%',d:'#f7c59f'}
 ];
-const $ = q => document.querySelector(q), $$ = q => [...document.querySelectorAll(q)];
-const KUNCI = 'rakGame_terakhir';
-const aman = s => s.replace(/&/g, '&amp;');
-let akhir = null;
-try { akhir = localStorage.getItem(KUNCI) } catch {}
-$('#rak').innerHTML = GAME.map(g => `<a class="g ${g.k || ''}" id="${g.id}" data-j="${g.jenis}" href="${DI_GITHUB ? g.id + '/' : A + g.a}"
- style='--w:${g.w};--t:${g.t};--f:${g.f};--z:${g.z}px${g.p ? ';--p:' + g.p : ''}${g.s ? ';--s:' + g.s : ''}'>
- <img src="img/${g.id}.jpg" alt=""><div class="k"><h2>${aman(g.nama)}</h2><p>${g.isi}</p><small>${g.jenis} · usia ${g.usia}+</small></div></a>`).join('');
-const tanda = () => { $$('.lagi').forEach(e => e.remove()); const e = akhir && document.getElementById(akhir); if (e) e.insertAdjacentHTML('beforeend', '<span class="lagi">Terakhir dimainkan</span>') };
+const G=Object.fromEntries(GAME.map(g=>[g.id,g]));
+const RAK=[[7,'#ffd23c','#24163a'],[10,'#f0563d','#1f0a10'],[13,'#3b1d6e','#fff']];
+/* benda (kotak 120 x 120, alas di y=114) */
+const B={
+'ojol-rush':`<path d="M14 74C10 34 36 12 64 12c30 0 48 24 46 54l-3 26c-1 9-7 14-16 14H44C26 106 16 92 14 74Z" fill="#0c9a55"/><path d="M64 12c30 0 48 24 46 54l-3 26c-1 9-7 14-16 14H78c20-20 20-70-14-94Z" fill="#067a42"/><path d="M50 12.500 38 18c-9 15-13 34-12 56l1 16 13 11V76c-1-24 3-46 10-63.500Z" fill="#fff"/><path d="M52 50c0-7 5-10 12-10h45c2 8 2 17 1 26l-2 14H66c-9 0-14-6-14-15Z" fill="#17243a"/><path d="M60 47h26L70 73h-4c-6 0-8-4-8-9Z" fill="#5b7fa6"/><path d="M30 29c8-9 18-12 28-12" stroke="#7fe0ab" stroke-width="5" stroke-linecap="round" fill="none"/>`,
+'nanti-jadi-apa':`<path d="M42 26c0-20 36-20 36 0" fill="none" stroke="#8f1f2e" stroke-width="8"/><path d="M22 52c0-20 14-30 38-30s38 10 38 30v50c0 7-4 11-11 11H33c-7 0-11-4-11-11Z" fill="#e5484d"/><path d="M78 24c13 4 20 13 20 28v50c0 7-4 11-11 11H74c10-18 12-60 4-89Z" fill="#c02f3b"/><path d="M34 74h52v32H34z" fill="#ffd23c"/><path d="M34 74h52v9H34z" fill="#f0ab1f"/><path d="M56 79h8v9h-8z" fill="#fff"/><path d="M36 46h48" stroke="#8f1f2e" stroke-width="5" stroke-linecap="round"/><path d="m88 22 8-19 7 3-8 20Z" fill="#2f8fd0"/><path d="m96 3 5-3 2 6Z" fill="#24163a"/><path d="M26 26 22 6l8-2 4 20Z" fill="#33a06a"/>`,
+'i-become-the-queen':`<path d="M16 34l24 24 20-40 20 40 24-24-9 62H25Z" fill="#ffc02e"/><path d="m60 18 20 40 24-24-9 62H72Z" fill="#ea9412"/><circle cx="16" cy="31" r="7" fill="#fff"/><circle cx="60" cy="15" r="8" fill="#fff"/><circle cx="104" cy="31" r="7" fill="#fff"/><path d="M23 92h74v18H23z" fill="#c2185b"/><path d="M23 92h74v5H23z" fill="#ffe08a"/><path d="m60 60 9 12-9 13-9-13Z" fill="#c2185b"/><circle cx="37" cy="78" r="5" fill="#157a78"/><circle cx="83" cy="78" r="5" fill="#157a78"/><path d="m22 44 5 42" stroke="#fff3" stroke-width="5"/>`,
+'warkop-ngebul':`<path d="M36 34c0-24 48-24 48 0" fill="none" stroke="#3b2a24" stroke-width="7"/><path d="M88 62c10-2 12-14 22-16l3 8c-9 3-8 22-24 26Z" fill="#8c98a6"/><path d="M28 50c0-12 14-17 32-17s32 5 32 17l5 50c1 8-4 13-12 13H35c-8 0-13-5-12-13Z" fill="#c5ced8"/><path d="M74 34c12 2 18 7 18 16l5 50c1 8-4 13-12 13H70c10-20 12-54 4-79Z" fill="#96a3b1"/><path d="M42 33c0-9 36-9 36 0Z" fill="#dfe6ec"/><circle cx="60" cy="22" r="6" fill="#c23a22"/><path d="M25 82h70l1 12H24Z" fill="#c23a22"/><path d="m36 50-4 24" stroke="#fff" stroke-width="5" stroke-linecap="round"/>`,
+'detektif-senja':`<path d="m74 72 34 32c5 5-4 14-9 9L66 80Z" fill="#8a3b1c"/><path d="m78 76 30 28c3 3 1 6-1 8L74 80Z" fill="#6a2a12"/><circle cx="50" cy="50" r="38" fill="#dfa63a"/><circle cx="50" cy="50" r="29" fill="#cfeef7"/><path d="M50 21a29 29 0 0 1 0 58c14-14 14-44 0-58Z" fill="#a5d8ea"/><path d="M31 46c2-9 8-14 16-15" stroke="#fff" stroke-width="6" stroke-linecap="round" fill="none"/>`,
+'lonceng-1313':`<path d="M50 14a10 10 0 0 1 20 0v8H50Z" fill="#8f5f12"/><circle cx="60" cy="100" r="11" fill="#6d4509"/><path d="M60 18c24 0 30 20 31 42 1 16 5 24 13 32v7H16v-7c8-8 12-16 13-32 1-22 7-42 31-42Z" fill="#e7a92b"/><path d="M60 18c24 0 30 20 31 42 1 16 5 24 13 32v7H72c12-24 8-66-12-81Z" fill="#bd7d15"/><path d="M27 74h66" stroke="#8f5f12" stroke-width="4"/><path d="M42 44c1-8 5-13 10-15" stroke="#ffe39a" stroke-width="6" stroke-linecap="round" fill="none"/>`,
+'misteri-vila-cemara':`<path d="M20 60 28 16h64l8 44Z" fill="#8d9db5"/><path d="M29 55 35 22h50l6 33Z" fill="#5b2c6f"/><path d="M57 26v20a6 5 0 1 1-4-5V30l18-4v16a6 5 0 1 1-4-5v-9Z" fill="#ffd77a"/><path d="M14 60h92v44c0 6-3 9-9 9H23c-6 0-9-3-9-9Z" fill="#dbe4ef"/><path d="M84 60h22v44c0 6-3 9-9 9H80c6-14 7-36 4-53Z" fill="#a9b8cc"/><path d="M14 60h92v8H14z" fill="#f7fbff"/><path d="m60 74 15 14-15 14-15-14Z" fill="#7a5cc0"/><circle cx="60" cy="88" r="4" fill="#fff"/><path d="M106 84h9v-10" stroke="#8d6a2b" stroke-width="5" fill="none"/><circle cx="115" cy="71" r="5" fill="#c23a22"/>`,
+'brew-and-bite':`<path d="M46 34c-8-10 8-14 0-26M64 34c-8-10 8-14 0-26" stroke="#fff" stroke-width="5" fill="none" stroke-linecap="round"/><ellipse cx="54" cy="108" rx="48" ry="7" fill="#fff"/><path d="M88 56c26-4 26 32-6 30" fill="none" stroke="#e58a5b" stroke-width="9"/><path d="M16 44h76c0 40-10 62-38 62S16 84 16 44Z" fill="#f2a071"/><path d="M74 44h18c0 40-10 62-38 62 18-12 24-36 20-62Z" fill="#d97b4b"/><ellipse cx="54" cy="44" rx="38" ry="10" fill="#fff3e2"/><ellipse cx="54" cy="45" rx="32" ry="7.500" fill="#7a4526"/><path d="M54 50c-14-5-9-11 0-7 9-4 14 2 0 7Z" fill="#ffe9cd"/>`,
+acak:`<path d="M20 58h80v55H20z" fill="#d92b4b"/><path d="M76 58h24v55H76z" fill="#ad1a37"/><path d="M12 38h96v22H12z" fill="#ff5a75"/><path d="M80 38h28v22H80z" fill="#d92b4b"/><path d="M50 38h20v75H50z" fill="#ffd23c"/><path d="M60 38C30 40 26 10 42 12c12 2 16 14 18 26 2-12 6-24 18-26 16-2 12 28-18 26Z" fill="none" stroke="#ffd23c" stroke-width="8"/>`
+};
+const benda=id=>`<svg viewBox="0 0 120 118" aria-hidden="true">${B[id]}</svg>`;
+const $=(q,e=document)=>e.querySelector(q),$$=(q,e=document)=>[...e.querySelectorAll(q)];
+const E=s=>s.replace(/&/g,'&amp;');
+const gaya=g=>`--w:${g.w};--t:${g.t};--f:${g.f};--p:${g.p}px;--s:${g.s};--d:${g.d}`;
+const gbr=g=>`<img src="img/${g.id}.jpg" alt="">`;
+const panah=d=>`<svg viewBox="0 0 24 24" aria-hidden="true"><path d="${d}"/></svg>`;
+const KADO=`<li><button id="acak">${benda('acak')}<span>Pilihkan untukku<small>Semua usia</small></span></button></li>`;
+$('#lg').innerHTML=RAK.map(([u,b,c],i)=>`<section class="lapik" style="--b:${b};--c:${c}"><div class="plat"><h2>${u}+</h2><p>Mulai usia ${u} tahun</p><div class="geser"><button id="kiri-${u}" data-a="-1" aria-label="Geser ke kiri">${panah('M15 5l-7 7 7 7')}</button><button id="kanan-${u}" data-a="1" aria-label="Geser ke kanan">${panah('M9 5l7 7-7 7')}</button></div></div><ul aria-label="Game mulai usia ${u} tahun">${GAME.filter(g=>g.usia===u).map(g=>`<li><button class="g" id="${g.id}" style='${gaya(g)}'>${gbr(g)}<span>${benda(g.id)}<b>${E(g.nama)}</b><small>${g.jenis} · v${VERSI[g.id]}</small></span></button></li>`).join('')}${i===RAK.length-1?KADO:''}</ul></section>`).join('');
+
+/* kartu game */
+const KUNCI='rakGame_terakhir',kartu=$('#kartu');
+let akhir=null,lalu=null;
+try{akhir=localStorage.getItem(KUNCI)}catch{}
+const tanda=()=>{$$('.lagi').forEach(e=>e.remove());if(G[akhir])document.getElementById(akhir).insertAdjacentHTML('beforeend','<span class="lagi">Terakhir dimainkan</span>')};
 tanda();
-$$('.g').forEach(e => e.addEventListener('click', () => { akhir = e.id; try { localStorage.setItem(KUNCI, akhir) } catch {} tanda() }));
-const bersih = () => $$('.pilih').forEach(e => e.classList.remove('pilih'));
-$$('nav [data-j]').forEach(b => b.addEventListener('click', () => {
- bersih();
- $$('nav [data-j]').forEach(x => x.setAttribute('aria-pressed', x === b));
- $$('.g').forEach(e => e.hidden = !!b.dataset.j && e.dataset.j !== b.dataset.j);
- $('#rak').classList.toggle('saring', !!b.dataset.j);
-}));
-$('#acak').addEventListener('click', () => {
- const lama = $('.pilih'), ada = $$('.g').filter(e => !e.hidden && e !== lama);
- bersih();
- const e = ada[Math.floor(Math.random() * ada.length)];
- e.classList.add('pilih');
- e.focus({preventScroll: true});
- e.scrollIntoView({block: 'center', behavior: matchMedia('(prefers-reduced-motion:reduce)').matches ? 'auto' : 'smooth'});
-});
+const buka=g=>{
+ kartu.style.cssText=gaya(g);
+ kartu.innerHTML=`${gbr(g)}<section><h2 id="k-nama">${E(g.nama)}</h2><p>${g.isi}</p><small>${g.jenis} · usia ${g.usia}+ · versi ${VERSI[g.id]}</small><nav><a id="main" href="${DI_GITHUB?g.id+'/':A+g.a}">Main</a><button id="tutup">Tutup</button></nav></section>`;
+ $('#main').addEventListener('click',()=>{akhir=g.id;try{localStorage.setItem(KUNCI,akhir)}catch{}tanda()});
+ kartu.showModal();
+};
+kartu.addEventListener('click',e=>{if(e.target===kartu||e.target.id==='tutup')kartu.close()});
+$$('.g').forEach(e=>e.addEventListener('click',()=>buka(G[e.id])));
+$('#acak').addEventListener('click',()=>{const x=GAME.filter(g=>g.id!==lalu),g=x[Math.random()*x.length|0];lalu=g.id;buka(g)});
+
+/* geser rak */
+const halus=()=>matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth';
+const cek=()=>$$('.lapik').forEach(b=>{const j=$('ul',b),n=$('.geser',b),m=j.scrollWidth-j.clientWidth,[a,c]=$$('button',n);n.hidden=m<8;a.disabled=j.scrollLeft<8;c.disabled=j.scrollLeft>m-8});
+$$('.lapik').forEach(b=>{const j=$('ul',b);
+ j.addEventListener('scroll',cek,{passive:true});
+ $('.geser',b).addEventListener('click',e=>{const t=e.target.closest('button');if(t)j.scrollBy({left:t.dataset.a*(j.firstElementChild.offsetWidth+6),behavior:halus()})})});
+addEventListener('resize',cek);
+cek();
 }
 </script>
 </body>
