@@ -65,7 +65,7 @@ li{flex:1 0 170px;scroll-snap-align:start}
 #acak span{max-width:94%;margin-top:4px;padding:3px 10px 4px;border-radius:5px;background:#fffbe9;color:#3a1420;font-weight:800;line-height:1.15;box-shadow:0 2px 0 #0003}
 #acak small{font-weight:600}
 footer{margin-top:auto;padding-block:20px 26px;display:flex;flex-wrap:wrap;gap:4px 28px;color:#fff;font-size:15px}
-footer p{margin:0}footer a{color:inherit}
+footer p{margin:0}footer .priv{flex-basis:100%;box-sizing:border-box;padding-right:max(0px,100% - 75ch);margin-top:8px;line-height:1.45}footer a{color:inherit}
 dialog{width:min(560px,calc(100vw - 28px));max-height:calc(100dvh - 24px);padding:0;border:0;border-radius:20px;overflow:auto;background:var(--w);color:var(--t);box-shadow:0 24px 70px #0009}
 dialog::backdrop{background:#140a24b0}
 dialog img{display:block;width:100%;aspect-ratio:16/8.5;object-fit:cover;object-position:var(--s)}
@@ -93,16 +93,16 @@ dialog nav{display:flex;gap:10px;margin-top:14px}
 </style>
 </head>
 <body>
-<header><h1>Lemari mainan keluarga</h1><p>Cari rak sesuai usia, lalu sentuh sampul gamenya. Gratis, tanpa akun, tanpa iklan, tanpa pelacak. Progres hanya tersimpan di browser perangkatmu.</p></header>
+<header><h1>Lemari mainan keluarga</h1><p>Cari rak sesuai usia, lalu sentuh sampul gamenya. Gratis, tanpa akun, tanpa iklan. Kami menghitung kunjungan tanpa cookie. Progres hanya tersimpan di browser perangkatmu.</p></header>
 <main><div id="lg"></div><div class="kk"><i></i><i></i></div></main>
-<footer><p>© 2026 t-onluring. Hak cipta dilindungi. <a href="https://github.com/t-onluring/html-games/blob/main/BAHAN-PIHAK-LAIN.md">Bahan pihak lain</a></p><p><a href="https://github.com/t-onluring/html-games/blob/main/CHANGELOG.md">Riwayat versi</a></p><p>Angka usia adalah saran, bukan klasifikasi resmi.</p><p>Data peta Ojol Rush: © kontributor <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a></p></footer>
+<footer><p>© 2026 t-onluring. Hak cipta dilindungi. <a href="https://github.com/t-onluring/html-games/blob/main/BAHAN-PIHAK-LAIN.md">Bahan pihak lain</a></p><p><a href="https://github.com/t-onluring/html-games/blob/main/CHANGELOG.md">Riwayat versi</a></p><p>Angka usia adalah saran, bukan klasifikasi resmi.</p><p>Data peta Ojol Rush: © kontributor <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a></p><p class="priv"><b>Privasi.</b> Kami memakai GoatCounter untuk menghitung kunjungan, supaya tahu game mana yang disukai. Yang dicatat: halaman yang dibuka, asal tautan, jenis browser dan perangkat, bahasa, ukuran layar, dan perkiraan lokasi. Tanpa cookie, dan alamat IP tidak disimpan GoatCounter. Progres permainan tetap di browsermu. <a href="https://github.com/t-onluring/html-games#privasi">Selengkapnya</a></p></footer>
 <dialog id="kartu" aria-labelledby="k-nama"></dialog>
 <script>
 {
 // true: kartu membuka folder game di situs ini.
 const DI_GITHUB = true;
 // Nomor versi tiap game (semver). Diubah manual di 3 tempat yang harus sama: di sini, <small>vX.Y.Z</small> pada tombol "Semua game" di game itu, dan CHANGELOG.md.
-const VERSI = {"nanti-jadi-apa":"1.2.2","warkop-ngebul":"1.1.1","brew-and-bite":"1.1.1","ojol-rush":"1.1.0","i-become-the-queen":"1.1.0","misteri-vila-cemara":"1.0.2","detektif-senja":"1.0.3","lonceng-1313":"1.0.3"};
+const VERSI = {"nanti-jadi-apa":"1.2.3","warkop-ngebul":"1.1.1","brew-and-bite":"1.1.1","ojol-rush":"1.1.0","i-become-the-queen":"1.1.0","misteri-vila-cemara":"1.0.2","detektif-senja":"1.0.3","lonceng-1313":"1.0.3"};
 const A='https://claude.ai/artifact/';
 /* w,t = warna game; f = huruf judul; p = ukuran judul; s = bagian gambar yang tampak; d = warna lencana */
 const GAME=[
@@ -164,5 +164,6 @@ addEventListener('resize',cek);
 cek();
 }
 </script>
+<script data-goatcounter="https://t-onluring.goatcounter.com/count" data-goatcounter-settings='{"path": "/", "no_events": true}' async src="count.js"></script>
 </body>
 </html>

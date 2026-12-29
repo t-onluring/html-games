@@ -44,11 +44,12 @@ Bingung memilih? Sentuh kotak kado "Pilihkan untukku" di rak paling bawah.
 
 ## Privasi
 
-Pembuat game tidak menerima data apa pun tentang pemain.
+Pilihan, jawaban, dan hasil permainan tidak dikirim ke siapa pun. Yang dihitung hanya kunjungan.
 
-- **Tanpa akun, iklan, dan pelacak.** Tidak ada login, analitik, atau cookie dari game.
+- **Tanpa akun dan iklan.** Tidak ada login atau cookie dari game.
+- **Kunjungan dihitung dengan GoatCounter.** Saat halaman depan atau sebuah game dibuka, GoatCounter mencatat halaman yang dibuka, asal tautan, jenis browser dan perangkat, bahasa, ukuran layar, dan perkiraan lokasi. Tanpa cookie, dan alamat IP tidak disimpan GoatCounter. Lihat [kebijakan privasi GoatCounter](https://goatcounter.com/privacy).
 - **Progres tersimpan di browser perangkatmu.** Pilihan, hasil, dan nama panggilan di Ojol Rush tidak dikirim ke mana pun.
-- **Font dan mesin 3D disimpan di situs ini.** Saat bermain, browser tidak mengambil apa pun dari Google atau layanan lain.
+- **Font dan mesin 3D disimpan di situs ini.** Saat bermain, browser tidak mengambil apa pun dari Google atau layanan lain. Satu-satunya layanan luar yang dihubungi adalah GoatCounter, untuk menghitung kunjungan.
 
 Yang perlu diketahui:
 

@@ -10,6 +10,7 @@ Versi 1.0.0 adalah saat game pertama kali tayang di situs ini.
 
 ## Nanti Jadi Apa?
 
+- **1.2.3** (29 Desember 2026): penjelasan untuk orang tua menyebut penghitung kunjungan GoatCounter.
 - **1.2.2** (28 Desember 2026): petunjuk permainan, layar awal, dan layar hasil lebih singkat.
 - **1.2.1** (28 Desember 2026): penjelasan privasi untuk orang tua dibuat lebih tepat.
 - **1.2.0** (27 Desember 2026): quest berbeda di tiap kelas dan 22 permainan strategi.

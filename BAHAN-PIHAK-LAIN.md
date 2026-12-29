@@ -26,6 +26,7 @@ Bahan berikut bukan karya pemilik repositori ini dan tetap mengikuti lisensinya 
 | Font Yeseva One | Halaman depan, I Become the Queen | [SIL OFL 1.1](lisensi/yesevaone-OFL.txt) |
 | Font Special Elite, © 2010 Astigmatic | Halaman depan, Detektif Senja, Lonceng 13.13, Misteri Vila Cemara | [Apache 2.0](lisensi/specialelite-Apache-2.0.txt) |
 | [three.js](https://github.com/mrdoob/three.js) r128, `ojol-rush/three.min.js` | Ojol Rush | [MIT](lisensi/three-MIT.txt) |
+| [GoatCounter](https://www.goatcounter.com) `count.js` v5 | Semua halaman | [ISC](https://opensource.org/licenses/ISC) |
 
 O*NET® adalah merek dagang USDOL/ETA. USDOL/ETA tidak menyetujui, mendukung, atau menguji perubahan pada bahannya.
 
