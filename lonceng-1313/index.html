@@ -25,6 +25,21 @@ button{font:inherit;color:inherit;cursor:pointer}
 button:disabled{opacity:.4;cursor:not-allowed}
 :focus-visible{outline:2px solid var(--gold);outline-offset:2px}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+.ksuara{box-sizing:border-box;width:min(460px,calc(100% - 24px));max-height:calc(100% - 24px);overflow:auto;margin:auto;padding:18px;border:2px solid var(--line,#c9b88f);border-radius:18px;background:var(--panel);color:var(--ink);font-family:inherit;font-size:18px;line-height:1.4}
+.ksuara::backdrop{background:#0009}.ksuara h3{margin:0 0 10px;font-size:24px;line-height:1.2}.ksuara p{margin:8px 0}.ksuara ol{margin:8px 0;padding-left:26px}.ksuara li{margin:6px 0}.ksuara summary{min-height:48px;display:flex;align-items:center;cursor:pointer;text-decoration:underline}
+.ksb{display:flex;flex-wrap:wrap;gap:12px;justify-content:center;margin-top:14px}.ksb button{min-height:48px;min-width:120px}
+@media(orientation:landscape) and (max-height:500px){.ksuara{width:min(640px,calc(100% - 24px));padding:12px 16px;font-size:16px;line-height:1.3}.ksuara h3{font-size:20px;margin-bottom:4px}.ksuara p,.ksuara ol{margin:4px 0}.ksuara li{margin:2px 0}.ksb{margin-top:8px}}
+dialog.ksuara .ksb .ghost{background:none;border:2px solid currentColor;color:inherit}
+.ksuara a{color:inherit}.ksp{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:4px 0 12px}.ksp button,.kss{min-height:48px;padding:8px 12px;border:2px solid currentColor;border-radius:12px;background:none;color:inherit;font:inherit;text-align:center;cursor:pointer}.ksp [aria-pressed=true]{background:var(--ink);color:var(--panel);font-weight:700}.kss{width:100%}
+.ksuara button:focus-visible{outline:3px solid #1673ff;outline-offset:2px}
+.ksb button{justify-content:center;text-align:center}
+.bcr{float:right;position:relative;z-index:2;box-sizing:border-box;width:48px;height:48px;min-height:48px;margin:-4px -6px 4px 10px;padding:0;border:2px solid currentColor;border-radius:50%;background:none;color:inherit;font-size:20px;font-style:normal;line-height:1;text-align:center;cursor:pointer}
+.bcp{display:block;min-height:48px;margin:14px auto 0;padding:8px 14px;border:0;background:none;color:inherit;font:inherit;font-size:16px;text-decoration:underline;text-underline-offset:3px;cursor:pointer}
+.bcr:focus-visible,.bcp:focus-visible{outline:3px solid #1673ff;outline-offset:2px}
+@media (orientation:landscape) and (min-width:560px){.two .box>.bcr{position:absolute;top:12px;right:10px;margin:0;float:none}.two .box>.bcr~.say{padding-right:54px}}
+/* isi yang baru terlihat di akhir animasi harus tetap terlihat saat animasi dimatikan */
+@media(prefers-reduced-motion:reduce){.cards .paper,.truth{opacity:1!important}.ded::after{display:none!important}}
+.cards .paper>small{display:block}
 </style>
 </head>
 <body>
@@ -360,7 +375,7 @@ function addClue(id,text,mine){if(S.clues.some(x=>x.id===id))return;S.clues.push
 function go(id){S.node=id;S.msg="";S.fail="";if(BAB[id])S.bab=id;const nd=N[id];if(nd&&nd.clue)addClue(nd.clue[0],nd.clue[1]);if(nd&&nd.type==="tuduh"){S.who="";S.picks=[]}if(id==="twist")saveSeen();render();scrollTo({top:0})}
 
 let typing=null;
-function typeIn(el){const full=el.textContent;if(matchMedia("(prefers-reduced-motion: reduce)").matches)return;el.textContent="";let i=0;clearInterval(typing);
+function typeIn(el){el.dataset.full=el.textContent;const full=el.textContent;if(matchMedia("(prefers-reduced-motion: reduce)").matches)return;el.textContent="";let i=0;clearInterval(typing);
  typing=setInterval(()=>{i+=2;el.textContent=full.slice(0,i);if(i>=full.length){clearInterval(typing);typing=null}},16);typeIn.full=full;typeIn.el=el}
 function advance(){if(typing){clearInterval(typing);typing=null;typeIn.el.textContent=typeIn.full;return}const nd=N[S.node];if(nd&&nd.next&&!nd.ch&&nd.type!=="cari")go(nd.next)}
 
@@ -400,7 +415,7 @@ function render(){const nd=N[S.node];if(S.c&&nd)simpan();let h="";
   const mine=S.clues.filter(x=>x.mine);
   h=`<button class="rumah lepas" data-act="rumah" aria-label="Kembali ke layar awal" title="Layar awal">🏠</button><section class="twist"><p class="kicker">Plot twist</p><h2 class="title">Semua petunjuk mengarah padamu</h2>
   <div class="hero">${person(S.c)}<span class="stamp">${n()}</span></div>
-  <div class="cards">${mine.map((x,i)=>`<div class="paper" style="animation-delay:${.4+i*.6}s"><small>${x.bab}</small>${x.t}</div>`).join("")}</div>
+  <div class="cards">${mine.map((x,i)=>`<div class="paper" style="animation-delay:${.4+i*.6}s"><small>${x.bab}. </small>${x.t}</div>`).join("")}</div>
   <p class="truth" style="animation-delay:${.6+mine.length*.6}s">${c().truth}</p>
   <button class="primary" data-go="x5">Lanjut ▸</button></section>`;
  }else if(nd.type==="end"){
@@ -447,12 +462,86 @@ function judge(){
   :"Kamu menyebut namanya. Hanya angin yang menjawab. Lonceng tidak berbunyi. Sepertinya kamu keliru.";
  S.picks=[];keep()}
 
+const SUARA_ONLINE=false,JEDA_SUARA=()=>()=>{};
+/* ===== bacakan ===== suara dari perangkat selalu didahulukan; suara online hanya bila diizinkan, karena teksnya dikirim ke pembuat browser */
+let suaraId=null,bolehOnline=false,sudahTunggu=false,giliran=0;
+const adaTTS="speechSynthesis"in window&&"SpeechSynthesisUtterance"in window;
+/* kode bahasa bisa id, id-ID, id_ID (Android), in-ID (kode lama), atau ind */
+const cariSuara=()=>{try{const v=speechSynthesis.getVoices().filter(v=>/^(id|in|ind)([-_]|$)/i.test(v.lang));suaraId=v.find(x=>x.localService)||(SUARA_ONLINE&&v[0])||null}catch(e){suaraId=null}return suaraId};
+if(adaTTS){cariSuara();if(speechSynthesis.addEventListener)speechSynthesis.addEventListener("voiceschanged",cariSuara)}
+/* daftar suara sering baru terisi sesaat setelah halaman dibuka: tunggu sekali, paling lama 1,5 detik */
+function siapSuara(f){if(cariSuara()||sudahTunggu||!adaTTS)return f();const n=++giliran,t0=Date.now(),cek=()=>{if(n!==giliran)return;if(cariSuara()||Date.now()-t0>1500){sudahTunggu=true;f()}else setTimeout(cek,100)};cek()}
+const pakaiOnline=()=>!!suaraId&&!suaraId.localService;
+/* dipotong per kalimat karena suara online Chrome berhenti di teks panjang */
+function lafalkan(t){const n=++giliran;speechSynthesis.cancel();t.replace(/<br>/g,". ").replace(/<[^>]+>/g,"").replace(/[\p{Extended_Pictographic}\uFE0F]/gu,"").replace(/\s+/g," ").replace(/([.!?]) /g,"$1\n").split("\n").map(x=>x.trim()).filter(x=>/[\p{L}\p{N}]/u.test(x)).forEach(x=>{const u=new SpeechSynthesisUtterance(x);u.voice=suaraId;u.lang=suaraId.lang.replace("_","-");u.rate=.92;
+ u.onerror=e=>{if(n!==giliran||/^(canceled|interrupted|not-allowed)$/.test(e.error))return;giliran++;speechSynthesis.cancel();if(pakaiOnline())kotakSuara("Suara online sedang tidak bisa dipakai","<p>Cek internetnya, lalu coba lagi.</p>");else kotakPasang()};speechSynthesis.speak(u)})}
+function bacakanPerangkat(t){siapSuara(()=>{if(!suaraId)return kotakPasang();if(pakaiOnline()&&!bolehOnline)return kotakOnline(t);lafalkan(t)})}
+const diam=()=>{giliran++;try{speechSynthesis.cancel()}catch(e){}};
+function jenisPerangkat(){const u=navigator.userAgent;if(/Android/i.test(u))return"android";if(/iPhone|iPad|iPod/.test(u)||(/Macintosh/.test(u)&&navigator.maxTouchPoints>1))return"ios";if(/Windows/.test(u))return"windows";if(/Macintosh/.test(u))return"mac";return"lain"}
+const CARA_SUARA={
+ windows:["Buka <b>Pengaturan</b>, lalu <b>Waktu &amp; bahasa</b>, lalu <b>Ucapan</b>.","Di <b>Kelola suara</b>, pilih <b>Tambahkan suara</b>.","Pilih <b>Bahasa Indonesia</b>, lalu <b>Tambahkan</b>."],
+ mac:["Buka <b>Pengaturan Sistem</b>, lalu <b>Aksesibilitas</b>.","Pilih <b>Konten Lisan</b> (Spoken Content atau Read &amp; Speak).","Di <b>Suara sistem</b>, unduh suara <b>Indonesia</b>."],
+ android:["Buka <b>Setelan</b>, lalu <b>Aksesibilitas</b>.","Pilih <b>Output text-to-speech</b>, lalu buka setelannya.","Pilih <b>Instal data suara</b>, lalu <b>Indonesia</b>."],
+ ios:["Buka <b>Pengaturan</b>, lalu <b>Aksesibilitas</b>.","Pilih <b>Konten Lisan</b> (Spoken Content atau Read &amp; Speak), lalu <b>Suara</b>.","Pilih <b>Indonesia</b>, lalu unduh suaranya."],
+ lain:["Buka pengaturan suara di perangkat ini.","Tambahkan suara <b>Bahasa Indonesia</b>."]};
+const caraPasang=()=>`<ol>${CARA_SUARA[jenisPerangkat()].map(x=>`<li>${x}</li>`).join("")}</ol><p>Setelah itu, tutup browser dan buka lagi.</p>`;
+function kotakPasang(){const komputer=/^(windows|mac|lain)$/.test(jenisPerangkat()),chrome=/Chrome\//.test(navigator.userAgent);
+ if(!adaTTS)return kotakSuara("Browser ini belum bisa membacakan teks","<p>Coba buka game ini di Google Chrome atau Microsoft Edge.</p>");
+ kotakSuara("Perangkat ini belum punya suara Bahasa Indonesia",`<p>Minta bantuan orang dewasa, ya.</p>${caraPasang()}${SUARA_ONLINE&&komputer&&!chrome?"<p><b>Cara cepat:</b> buka game ini di Google Chrome atau Microsoft Edge.</p>":""}`)}
+function kotakOnline(t){const siapa=/^Google/.test(suaraId.name)?"Google":/^Microsoft/.test(suaraId.name)?"Microsoft":"pembuat browser ini";
+ kotakSuara("Pakai suara online?",`<p>Perangkat ini belum punya suara Bahasa Indonesia, tetapi browser ini punya suara online.</p><p>Tulisan yang dibacakan akan dikirim ke ${siapa}. Perlu internet.</p><details><summary>Atau pasang suara di perangkat</summary>${caraPasang()}</details>`,()=>{bolehOnline=true;lafalkan(t)})}
+/* kotak sendiri di atas layar, supaya buku resep atau pelajaran di bawahnya tidak tertutup */
+function kotakSuara(judul,isi,ya){document.querySelector(".ksuara")?.remove();const d=document.createElement("dialog"),lanjut=JEDA_SUARA();d.className="ksuara";d.setAttribute("aria-labelledby","ksuara-j");
+ d.innerHTML=`<h3 id="ksuara-j">${judul}</h3>${isi}<div class="ksb">${ya?'<button class="ghost" value="0">Tidak</button><button class="primary" value="1">Ya, pakai</button>':'<button class="primary" value="0">Oke</button>'}</div>`;
+ d.addEventListener("click",e=>{e.stopPropagation();const b=e.target.closest("button");if(!b)return;d.close();if(b.value==="1")ya()});
+ d.addEventListener("close",()=>{d.remove();lanjut()});document.body.append(d);d.showModal()}
+/* ===== rekaman ===== kalimat tetap dibacakan dari berkas suara yang dibuat lebih dulu (Supertonic 3, suara AI). Berkas baru diunduh saat dibacakan.
+   Kalimat yang belum direkam memakai suara perangkat. */
+const REKAMAN=new Set("00a7e03a 00cae11f 0101fbe4 01a6c79c 03788b55 03f6082d 044b9271 05477055 05916961 063e4822 0888672e 0893c7d1 0a9a9be6 0f620beb 104bb6e7 10e81eaf 119e7d08 12db92b7 148e1370 164b59f6 1693b6b9 178913b7 17e98a6c 197ef88a 1bcd2ec4 1cafdccc 1d3fe739 1ddcbf3e 1f56b39f 1f6c7f2a 21c0c57d 2316a8ac 23f2b475 26c1d316 275a5f61 2853706e 29358148 2a2a458c 2b16bae9 2bb2b5b1 2c77fa6e 2d046a4a 2d36ece8 2e7b4c18 2f8a7e71 310684aa 3232dcc1 340de010 357908e8 3b276b0d 3c865507 3d5737b1 3f41c8fc 429dfa47 44504093 457ea0bd 46d262aa 474120e9 475719de 486cb9d2 4a1b33e3 4aa07012 4b113d14 4b7e75c0 4bc4b834 4c90f028 4e4c1b72 4ee77136 4fbd0e37 51f2a2c5 52a1a1bb 53ef54b9 54184cb3 547560d2 5567fdc7 588b0ecb 5ba63e59 5d121396 6252ae6a 62cba2cc 647800b7 64908aa4 6499583f 6597d35c 66374769 6b6dbb69 6d8e9a9a 6e618f1e 6f0a66c0 6f9e8da5 717bc80d 71a1f25f 73f83edd 74265489 743ec3fb 777818a0 78a7849e 7c1da5d2 7ccb5fca 7e93690b 7ea402e7 80403019 82d4d279 86996917 869a4861 888d9071 8a2b17cf 8c516305 8c712a04 8d40bd49 8dd93a3c 8ee1845f 911d9e68 9241fc16 92dc5aad 962a2ad4 995c580f 9b7d8a38 9bf9b98b 9dd6ee7b 9f5bd42b 9fb1996c 9fe0fa53 a0fd7ed0 a2158777 a282c6f4 a3bfa0a2 a916f77c a922a100 a9f0c445 aa5690e6 ac1a5917 adacfa71 b01171ac b078a5f4 b1c4b683 b2c53e7b b62d0d54 b6ed4ccf b8c23b4a bba90daf bbff9370 bc004c59 bc060e3c bc28255e bc78f84b bcba15b3 bcdeca46 c0039b61 c188a3d1 c1b38062 c1e92a40 c32b55ce c5789bc6 c5809b87 c6aec138 c70c35e5 cb280ab4 cbea3141 ce3bebf1 d028e55f d0647654 d0b6bad6 d105cfc6 d1351599 d1c72859 d1cdcc57 d2f1bd99 d30e1a52 d4cc5c8c d506c74d d671eb9f d8b93d2e d8c99d1f d9bbfeaa dafa5dab daff2206 db7b934d dd33ffe2 ddba255f dee2c264 e1207119 e29cfc6a e30e146e e333c3b7 e539afd7 e60e8da4 e7591e2f e77dca43 e9e1660a eb82c757 eb96a695 ec90c53a ecf90fed ed36894e ed499e93 eede9377 ef36a445 f04fdfb3 f2d7619d f46f1b8c f61a7624 f7b26f9a f8ab54ea f91deb38 fa8bdc12 fc59d7a7 fc85e91a fcad0359 fcf778bf fe4fd1b6".split(" "));
+/* nomor folder rekaman dan namanya. Yang pertama dipakai kalau pemain belum memilih. Pilihan berlaku untuk semua game di situs ini. */
+const PITA=[["9","Suara lembut"],["2","Suara tenang"]],KUNCI_SUARA="bacaSuara";
+let aturSuara={};try{aturSuara=JSON.parse(localStorage.getItem(KUNCI_SUARA))||{}}catch(e){}
+const pitaKini=()=>PITA.some(p=>p[0]===aturSuara.pita)?aturSuara.pita:PITA[0][0];
+const alamatSuara=h=>`suara/${pitaKini()}/${h}.mp3`;
+const kodeSuara=t=>{let h=0x811c9dc5;for(const b of new TextEncoder().encode(t))h=Math.imul(h^b,0x01000193)>>>0;return h.toString(16).padStart(8,"0")};
+/* teks layar menjadi kalimat: tanpa tag, gambar, dan tanda kutip, lalu dipotong di akhir kalimat */
+const kalimatSuara=t=>t.replace(/<br>/g,". ").replace(/<[^>]+>/g,"").replace(/[\p{Extended_Pictographic}\uFE0F\u20E3✓✗✦▸▶★☆▢“”"«»‘’]/gu,"").replace(/(^|\s)'|'(?=[\s.,!?]|$)/g,"$1").replace(/([.!?]) [—·→] /g,"$1 ").replace(/ [—·→] /g,", ").replace(/\.\.(?!\.)(?<!\.\.\.)/g,".").replace(/\s+/g," ").replace(/ ([.,!?])/g,"$1").replace(/([.!?])(?<!\bDr\.) (?=[\p{Lu}\d])/gu,"$1\n").split("\n").map(x=>x.trim()).filter(x=>/[\p{L}\p{N}]/u.test(x));
+const pemutar=new Audio();pemutar.preload="none";
+function berhentiBaca(){diam();pemutar.onended=pemutar.onerror=null;pemutar.pause()}
+/* true bila semua kalimatnya punya rekaman; gagal() dipanggil bila berkasnya tidak bisa diputar */
+function putarRekaman(t,gagal){const k=kalimatSuara(t).map(kodeSuara);if(!k.length||!k.every(h=>REKAMAN.has(h)))return false;berhentiBaca();const n=giliran;let i=0,muat=null;
+ const batal=e=>{if(n!==giliran||(e&&e.name==="AbortError"))return;berhentiBaca();if(!e||e.name!=="NotAllowedError")gagal()};
+ const main=()=>{if(n!==giliran)return;pemutar.src=alamatSuara(k[i]);pemutar.onerror=()=>batal();pemutar.onended=()=>{if(++i<k.length)main()};const p=pemutar.play();if(p)p.catch(batal);if(i+1<k.length){muat=new Audio();muat.preload="auto";muat.src=alamatSuara(k[i+1])}};
+ main();return true}
+function bacakan(t){if(!putarRekaman(t,()=>bacakanPerangkat(t))){berhentiBaca();bacakanPerangkat(t)}}
+/* tanpa ditekan: hanya dari rekaman atau suara di perangkat, dan tidak pernah memunculkan kotak */
+function bacaSendiri(t){if(aturSuara.sendiri&&!putarRekaman(t,()=>{})&&adaTTS&&cariSuara()&&!pakaiOnline())lafalkan(t)}
+addEventListener("pagehide",berhentiBaca);
+function pilihSuara(){document.querySelector(".ksuara")?.remove();const d=document.createElement("dialog"),lanjut=JEDA_SUARA(),simpanAtur=()=>{try{localStorage.setItem(KUNCI_SUARA,JSON.stringify(aturSuara))}catch(e){}};d.className="ksuara";d.setAttribute("aria-labelledby","ksuara-j");
+ const isi=()=>{d.innerHTML=`<h3 id="ksuara-j">Suara Bacakan</h3><div class="ksp" role="group" aria-label="Pilih suara">${PITA.map(([n,nm])=>`<button type="button" data-pita="${n}" aria-pressed="${n===pitaKini()}">${nm}</button>`).join("")}</div><button type="button" class="kss" role="switch" aria-checked="${!!aturSuara.sendiri}">Bacakan sendiri tiap layar: <b>${aturSuara.sendiri?"ya":"tidak"}</b></button><p>Suaranya dibuat oleh komputer (AI) dengan <a href="https://huggingface.co/Supertone/supertonic-3" target="_blank" rel="noopener">Supertonic 3</a>, bukan rekaman orang sungguhan. Kalimat yang belum direkam memakai suara di perangkat ini.</p><div class="ksb"><button type="button" class="primary" value="0">Oke</button></div>`};isi();
+ d.addEventListener("click",e=>{e.stopPropagation();const b=e.target.closest("button");if(!b)return;
+  if(b.dataset.pita){aturSuara.pita=b.dataset.pita;simpanAtur();isi();d.querySelector(`[data-pita="${b.dataset.pita}"]`).focus();putarRekaman("Senin, pukul 13.13.",()=>{})}
+  else if(b.classList.contains("kss")){aturSuara.sendiri=!aturSuara.sendiri;simpanAtur();isi();d.querySelector(".kss").focus()}else d.close()});
+ d.addEventListener("close",()=>{berhentiBaca();d.remove();lanjut()});document.body.append(d);d.showModal()}
+const AKAR=app,SAMPUL='.cover',BACAAN=[["[data-v=cover]",".paper",".paper"],["[data-v=pilih]",".title,.muted,.char b,.char small,.char p",".muted"],["[data-v=bab]",".chap b,.chap i",".box"],["[data-v=tuduh]",".title,.paper",".title"],["[data-v=twist]",".title,.cards .paper,.truth",".truth"],["[data-v=end]",".title,.paper",".paper"],[".box",".say,.choices button",".box"]];
+/* ===== tombol Bacakan di tiap layar ===== BACAAN: [layar, teks yang dibacakan, tempat tombol]. Yang pertama cocok yang dipakai. */
+const teksBaca=e=>{if(e.dataset.full)return e.dataset.full;const c=e.cloneNode(true);c.querySelectorAll("br").forEach(b=>b.replaceWith("\n"));c.querySelectorAll(".words span").forEach(b=>b.append(" "));c.querySelectorAll("li>b").forEach(b=>b.append("\n"));c.querySelectorAll(".bcr,svg").forEach(b=>b.remove());return c.textContent.trim().replace(/([.!?:,][”"]?)?\s*\n\s*/g,(m,a)=>(a||".")+" ")};
+function bacaLayar(){for(const [syarat,pilih,tempat] of BACAAN){if(!AKAR.matches(syarat)&&!AKAR.querySelector(syarat))continue;
+  const el=[...AKAR.querySelectorAll(pilih)].filter(e=>!e.closest("details")),t=el.map(e=>teksBaca(e).trim()).filter(Boolean).map(x=>/[.!?][”"]?$/.test(x)?x:x.replace(/[:,]$/,"")+".").join(" ");
+  return{t,di:t&&(AKAR.querySelector(tempat)||el[0])}}return{t:"",di:null}}
+let bacaTerakhir="";
+function pasangBaca(){const{t,di}=bacaLayar(),ada=AKAR.querySelector(".bcr");
+ if(t!==bacaTerakhir){if(bacaTerakhir)berhentiBaca();bacaTerakhir=t;if(t)bacaSendiri(t)}
+ if(!t){ada?.remove();return}if(ada&&ada.parentNode===di&&di.firstChild===ada)return;ada?.remove();
+ const b=document.createElement("button");b.type="button";b.className="bcr";b.textContent="🔊";b.setAttribute("aria-label","Bacakan");b.title="Bacakan";b.onclick=e=>{e.stopPropagation();bacakan(bacaLayar().t)};di.prepend(b)}
+function pasangPilih(){const a=AKAR.querySelector(SAMPUL);if(!a||AKAR.querySelector(".bcp"))return;const b=document.createElement("button");b.type="button";b.className="bcp";b.textContent="🔊 Pilih suara Bacakan";b.onclick=e=>{e.stopPropagation();pilihSuara()};a.append(b)}
+new MutationObserver(()=>{pasangBaca();pasangPilih()}).observe(AKAR,{childList:true,subtree:true});
 const hot=window.claude?.hot;
 hot?.snapshot?.(()=>({...S}));
 function start(d){muat();if(d&&d.node&&(d.node==="cover"||d.node==="pilih"||(d.c&&CH[d.c]&&N[d.node])))S={...S,...d};render()}
 hot?.ready?hot.ready(start):start(hot?.data??{});
 </script>
-<style>#kembali{align-items:center;gap:4px;width:max-content;min-height:44px;padding:6px 14px 6px 8px;border-radius:12px;background:#ffcb2e;color:#2a1240;font:800 15px/1.2 Nunito,system-ui,sans-serif;text-decoration:none}#kembali small{margin-left:4px;font-size:13px;font-weight:600}#kembali:focus-visible{outline:4px solid #1673ff;outline-offset:2px}#kembali{display:none;position:absolute;z-index:40;top:max(8px,env(safe-area-inset-top));left:max(8px,env(safe-area-inset-left))}body:has(#app[data-v=cover]) #kembali{display:flex}</style><a id="kembali" href="../"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M14.5 5 7.5 12l7 7" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>Semua game<small>v1.0.3</small></a>
+<style>#kembali{align-items:center;gap:4px;width:max-content;min-height:44px;padding:6px 14px 6px 8px;border-radius:12px;background:#ffcb2e;color:#2a1240;font:800 15px/1.2 Nunito,system-ui,sans-serif;text-decoration:none}#kembali small{margin-left:4px;font-size:13px;font-weight:600}#kembali:focus-visible{outline:4px solid #1673ff;outline-offset:2px}#kembali{display:none;position:absolute;z-index:40;top:max(8px,env(safe-area-inset-top));left:max(8px,env(safe-area-inset-left))}body:has(#app[data-v=cover]) #kembali{display:flex}</style><a id="kembali" href="../"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M14.5 5 7.5 12l7 7" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>Semua game<small>v1.1.0</small></a>
 <script data-goatcounter="https://t-onluring.goatcounter.com/count" data-goatcounter-settings='{"path": "/lonceng-1313", "no_events": true}' async src="../count.js"></script>
 </body>
 </html>

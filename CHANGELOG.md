@@ -27,6 +27,7 @@ Versi 1.0.0 adalah saat game pertama kali tayang di situs ini.
 
 ## Brew & Bite
 
+- **1.3.0** (1 Januari 2027): tombol Bacakan memakai suara rekaman untuk pelajaran, cara main, dan resep. Suaranya buatan komputer (AI), dengan dua pilihan: Suara lembut dan Suara tenang. Kalimat lain tetap memakai suara perangkat atau suara online yang diizinkan.
 - **1.2.0** (1 Januari 2027): tombol Bacakan bisa memakai suara online browser, setelah pemain mengizinkan. Bila perangkat belum punya suara Bahasa Indonesia, ada petunjuk memasangnya.
 - **1.1.1** (28 Desember 2026): gambar tokoh diperbaiki: jilbab, headphone, dan leher kini tampil wajar.
 - **1.1.0** (28 Desember 2026): lebih ramah anak. Alat dan tombol jauh lebih besar, pelajaran pendek per alat baru, resep bergambar, tombol Bacakan, dan Mode santai. Salah bahan bisa dibatalkan satu per satu.
@@ -36,6 +37,7 @@ Versi 1.0.0 adalah saat game pertama kali tayang di situs ini.
 
 ## Warkop Ngebul
 
+- **1.3.0** (1 Januari 2027): tombol Bacakan memakai suara rekaman untuk pelajaran, cara main, dan resep. Suaranya buatan komputer (AI), dengan dua pilihan: Suara lembut dan Suara tenang. Kalimat lain tetap memakai suara perangkat atau suara online yang diizinkan.
 - **1.2.0** (1 Januari 2027): tombol Bacakan bisa memakai suara online browser, setelah pemain mengizinkan. Bila perangkat belum punya suara Bahasa Indonesia, ada petunjuk memasangnya.
 - **1.1.1** (28 Desember 2026): gambar tokoh diperbaiki: jilbab, headphone, dan leher kini tampil wajar.
 - **1.1.0** (28 Desember 2026): lebih ramah anak. Pelajaran pendek, resep bergambar, tombol Bacakan, dan Mode santai. Salah bahan bisa dibatalkan satu per satu.
@@ -44,18 +46,21 @@ Versi 1.0.0 adalah saat game pertama kali tayang di situs ini.
 
 ## I Become the Queen
 
+- **1.2.0** (1 Januari 2027): tombol Bacakan 🔊 di tiap layar cerita, dengan suara rekaman. Suaranya buatan komputer (AI), dengan dua pilihan: Suara lembut dan Suara tenang. Bisa juga dibacakan sendiri tiap layar.
 - **1.1.0** (28 Desember 2026): teks jauh lebih pendek. Cerita dan pilihan tampil di layar terpisah, dan tombol "Ke awal" di layar tamat berfungsi lagi.
 - **1.0.1** (28 Desember 2026): font disimpan di situs ini, tidak lagi diambil dari Google.
 - **1.0.0** (26 Desember 2026): tayang pertama kali.
 
 ## Misteri Vila Cemara
 
+- **1.1.0** (1 Januari 2027): tombol Bacakan 🔊 di tiap layar cerita, dengan suara rekaman. Suaranya buatan komputer (AI), dengan dua pilihan: Suara lembut dan Suara tenang. Bisa juga dibacakan sendiri tiap layar.
 - **1.0.2** (28 Desember 2026): pilihan bukti, tombol, dan huruf kecil dibesarkan.
 - **1.0.1** (28 Desember 2026): font disimpan di situs ini, tidak lagi diambil dari Google.
 - **1.0.0** (26 Desember 2026): tayang pertama kali.
 
 ## Detektif Senja
 
+- **1.1.0** (1 Januari 2027): tombol Bacakan 🔊 di tiap layar cerita, dengan suara rekaman. Suaranya buatan komputer (AI), dengan dua pilihan: Suara lembut dan Suara tenang. Bisa juga dibacakan sendiri tiap layar. Tombol efek suara kini bergambar 🎵.
 - **1.0.3** (28 Desember 2026): gambar tokoh diperbaiki: jilbab, headphone, dan leher kini tampil wajar.
 - **1.0.2** (28 Desember 2026): huruf kecil dan tombol dibesarkan.
 - **1.0.1** (28 Desember 2026): font disimpan di situs ini, tidak lagi diambil dari Google.
@@ -63,6 +68,7 @@ Versi 1.0.0 adalah saat game pertama kali tayang di situs ini.
 
 ## Lonceng 13.13
 
+- **1.1.0** (1 Januari 2027): tombol Bacakan 🔊 di tiap layar cerita, dengan suara rekaman. Suaranya buatan komputer (AI), dengan dua pilihan: Suara lembut dan Suara tenang. Bisa juga dibacakan sendiri tiap layar.
 - **1.0.3** (28 Desember 2026): gambar tokoh diperbaiki: jilbab, headphone, dan leher kini tampil wajar.
 - **1.0.2** (28 Desember 2026): tombol "Tutup" di buku catatan kini terbaca, tombol dan huruf kecil dibesarkan.
 - **1.0.1** (28 Desember 2026): font disimpan di situs ini, tidak lagi diambil dari Google.
