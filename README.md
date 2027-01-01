@@ -48,8 +48,10 @@ Pilihan, jawaban, dan hasil permainan tidak dikirim ke siapa pun. Yang dihitung 
 
 - **Tanpa akun dan iklan.** Tidak ada login atau cookie dari game.
 - **Kunjungan dihitung dengan GoatCounter.** Saat halaman depan atau sebuah game dibuka, GoatCounter mencatat halaman yang dibuka, asal tautan, jenis browser dan perangkat, bahasa, ukuran layar, dan perkiraan lokasi. Tanpa cookie, dan alamat IP tidak disimpan GoatCounter. Lihat [kebijakan privasi GoatCounter](https://goatcounter.com/privacy).
-- **Progres tersimpan di browser perangkatmu.** Pilihan, hasil, dan nama panggilan di Ojol Rush tidak dikirim ke mana pun.
-- **Font dan mesin 3D disimpan di situs ini.** Saat bermain, browser tidak mengambil apa pun dari Google atau layanan lain. Satu-satunya layanan luar yang dihubungi adalah GoatCounter, untuk menghitung kunjungan.
+- **Progres tersimpan di browser perangkatmu.** Pilihan, hasil, dan nama panggilan di Ojol Rush tidak dikirim ke mana pun. Halaman depan juga mengingat kabar yang sudah kamu lihat dan game yang sudah kamu buka.
+- **Font dan mesin 3D disimpan di situs ini.** Saat bermain, browser tidak mengambil apa pun dari Google atau layanan lain. Layanan luar yang dihubungi hanya GoatCounter, untuk menghitung kunjungan, dan suara online bila pemain mengizinkannya.
+- **Suara Nanti Jadi Apa direkam lebih dulu dan disimpan di situs ini.** Suaranya buatan komputer (AI), bukan rekaman orang. Kalimat yang belum direkam dan hasil minat dibacakan oleh suara di perangkat. Game ini tidak memakai suara online.
+- **Brew & Bite dan Warkop Ngebul memakai suara di perangkat.** Bila perangkat belum punya suara Bahasa Indonesia, kedua game bertanya dulu sebelum memakai suara online dari browser. Jika pemain setuju, tulisan yang dibacakan (petunjuk dan resep) dikirim ke pembuat browser, misalnya Google atau Microsoft. Izin itu berlaku sampai halaman ditutup.
 
 Yang perlu diketahui:
 
@@ -63,7 +65,7 @@ Yang perlu diketahui:
 - `index.html`: halaman depan.
 - Satu folder untuk setiap game.
 - [CHANGELOG.md](CHANGELOG.md): riwayat versi tiap game, dengan pola [semver](https://semver.org/lang/id/).
-- [BAHAN-PIHAK-LAIN.md](BAHAN-PIHAK-LAIN.md): font, data, dan pustaka milik pihak lain beserta lisensinya.
+- [BAHAN-PIHAK-LAIN.md](BAHAN-PIHAK-LAIN.md): font, data, suara, dan pustaka milik pihak lain beserta lisensinya.
 
 ## Hak cipta
 

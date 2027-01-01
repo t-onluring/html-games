@@ -10,6 +10,7 @@ Versi 1.0.0 adalah saat game pertama kali tayang di situs ini.
 
 ## Nanti Jadi Apa?
 
+- **1.3.0** (1 Januari 2027): tombol Bacakan memakai suara rekaman yang lebih enak didengar, dengan dua pilihan di halaman orang tua: Suara lembut dan Suara tenang. Suaranya buatan komputer (AI). Kalimat yang belum direkam dan hasil minat tetap dibacakan suara perangkat, dan ada petunjuk bila perangkat belum punya suara Bahasa Indonesia. Petunjuk "Cari bentuk yang sama" diperbaiki.
 - **1.2.3** (29 Desember 2026): penjelasan untuk orang tua menyebut penghitung kunjungan GoatCounter.
 - **1.2.2** (28 Desember 2026): petunjuk permainan, layar awal, dan layar hasil lebih singkat.
 - **1.2.1** (28 Desember 2026): penjelasan privasi untuk orang tua dibuat lebih tepat.
@@ -26,6 +27,7 @@ Versi 1.0.0 adalah saat game pertama kali tayang di situs ini.
 
 ## Brew & Bite
 
+- **1.2.0** (1 Januari 2027): tombol Bacakan bisa memakai suara online browser, setelah pemain mengizinkan. Bila perangkat belum punya suara Bahasa Indonesia, ada petunjuk memasangnya.
 - **1.1.1** (28 Desember 2026): gambar tokoh diperbaiki: jilbab, headphone, dan leher kini tampil wajar.
 - **1.1.0** (28 Desember 2026): lebih ramah anak. Alat dan tombol jauh lebih besar, pelajaran pendek per alat baru, resep bergambar, tombol Bacakan, dan Mode santai. Salah bahan bisa dibatalkan satu per satu.
 - **1.0.2** (28 Desember 2026): font disimpan di situs ini, tidak lagi diambil dari Google.
@@ -34,6 +36,7 @@ Versi 1.0.0 adalah saat game pertama kali tayang di situs ini.
 
 ## Warkop Ngebul
 
+- **1.2.0** (1 Januari 2027): tombol Bacakan bisa memakai suara online browser, setelah pemain mengizinkan. Bila perangkat belum punya suara Bahasa Indonesia, ada petunjuk memasangnya.
 - **1.1.1** (28 Desember 2026): gambar tokoh diperbaiki: jilbab, headphone, dan leher kini tampil wajar.
 - **1.1.0** (28 Desember 2026): lebih ramah anak. Pelajaran pendek, resep bergambar, tombol Bacakan, dan Mode santai. Salah bahan bisa dibatalkan satu per satu.
 - **1.0.1** (28 Desember 2026): font disimpan di situs ini, tidak lagi diambil dari Google.

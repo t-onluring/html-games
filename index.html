@@ -26,8 +26,7 @@
 <style>
 :root{color-scheme:light}
 *{box-sizing:border-box;min-width:0}
-html{height:100%}
-body{margin:0;min-height:100%;display:flex;flex-direction:column;background:#a94f3d linear-gradient(#ffb8a3,#ffb8a3) 0 0/100% calc(100% - 190px) no-repeat;color:#24163a;font:600 16px/1.45 Nunito,system-ui,sans-serif;overflow-x:clip}
+body{margin:0;min-height:100dvh;display:flex;flex-direction:column;background:#ffb8a3;color:#24163a;font:600 16px/1.45 Nunito,system-ui,sans-serif;overflow-x:clip}
 button{font:inherit;color:inherit;border:0;background:none;padding:0;cursor:pointer}
 :focus-visible{outline:4px solid #1673ff;outline-offset:3px}
 [hidden]{display:none!important}
@@ -35,6 +34,19 @@ header,main,footer{width:100%;max-width:1264px;margin-inline:auto;padding-inline
 header{padding-block:clamp(16px,2.4vw,30px) clamp(12px,1.8vw,20px);color:#4b1424}
 h1{margin:0;font:900 clamp(32px,4vw,48px)/1.05 Grandstander,sans-serif}
 header p{margin:4px 0 0;font-size:17px;max-width:70ch;text-wrap:pretty}
+header{position:relative;padding-right:calc(max(3vw,16px) + 62px)}
+#lonceng{position:absolute;top:clamp(12px,2vw,26px);right:max(3vw,16px);width:48px;height:48px;border-radius:50%;background:#4b1424;color:#fff;display:grid;place-items:center}
+#lonceng:hover{background:#6a2036}
+#lonceng svg{width:26px}
+#lonceng i{position:absolute;top:-1px;right:-1px;width:17px;height:17px;border-radius:50%;background:#ffd23c;border:3px solid #4b1424}
+#pita{background:#4b1424;color:#fff}
+#pita>div{max-width:1264px;margin-inline:auto;padding-inline:max(3vw,16px);display:flex;align-items:center;gap:8px}
+#pita-isi{flex:1;min-height:52px;padding:7px 0;text-align:left;line-height:1.35}
+#pita-isi b{color:#ffd23c;font-weight:800}
+#pita-isi u{font-weight:800;white-space:nowrap;text-underline-offset:3px}
+#pita-tutup{flex:none;width:48px;height:48px;margin-right:-12px;display:grid;place-items:center}
+#pita svg{width:22px;fill:none;stroke:currentColor;stroke-width:3;stroke-linecap:round}
+#pita :focus-visible{outline-color:#ffd23c;outline-offset:-3px}
 #lg{--T:clamp(196px,calc((100dvh - 330px)/3),270px);padding:clamp(18px,2vw,28px) clamp(10px,1.3vw,18px) clamp(10px,1.3vw,18px);display:grid;gap:clamp(8px,1vw,14px);background:#157a78;border-radius:26px 26px 8px 8px;box-shadow:inset 0 6px 0 #37a3a0,inset -10px 0 0 #0f605f,0 14px 0 -2px #0b4746}
 .kk{display:flex;justify-content:space-between;padding:12px 7% 0}
 .kk i{width:44px;height:30px;background:#0b4746;clip-path:polygon(0 0,100% 0,74% 100%,26% 100%)}
@@ -53,18 +65,23 @@ li{flex:1 0 170px;scroll-snap-align:start}
 .g:focus-visible,#acak:focus-visible{outline-offset:-4px}
 .g img{display:block;width:100%;flex:1 1 0;min-height:0;object-fit:cover;object-position:var(--s);transition:scale .25s}
 .g:hover img{scale:1.05}
-.g>span:not(.lagi){position:relative;padding:8px 10px 9px;background:var(--w)}
+.g>span:not(.lagi,.baru){position:relative;padding:8px 10px 9px;background:var(--w)}
 .g b{display:block;font:var(--f);font-size:calc(var(--p)*1.05);line-height:1.1}
 .g small,#acak small{display:block;font-size:13px;line-height:1.3}
 .g svg{position:absolute;right:8px;bottom:calc(100% - 2px);width:54px;height:54px;padding:7px;border-radius:50%;background:var(--d);border:3px solid #fff;transition:transform .2s}
 .g:hover svg{transform:rotate(-8deg) scale(1.1)}
 .lagi{position:absolute;top:8px;left:8px;padding:3px 9px;border-radius:8px;background:#fff;color:#2a1240;font-size:13px;font-weight:800}
+.baru{position:absolute;top:8px;left:8px;padding:3px 10px;border-radius:8px;background:#d92b4b;color:#fff;font-size:14px;font-weight:800;letter-spacing:.04em;box-shadow:0 0 0 2px #fff}
+.baru.up{background:#1d4fd8}
+.g:has(.baru) .lagi{top:42px}
 #acak{align-items:center;justify-content:flex-end;padding-bottom:9px;background:linear-gradient(#0a3f42 0 14%,#fff1c4 14% 78%,#e7b072 78% 81%,#c98a4b 81%)}
 #acak svg{flex:1 1 0;min-height:0;width:86%;margin-top:24px;overflow:visible;transition:transform .2s;transform-origin:50% 100%}
 #acak:hover svg{transform:rotate(-4deg) scale(1.06)}
 #acak span{max-width:94%;margin-top:4px;padding:3px 10px 4px;border-radius:5px;background:#fffbe9;color:#3a1420;font-weight:800;line-height:1.15;box-shadow:0 2px 0 #0003}
 #acak small{font-weight:600}
-footer{margin-top:auto;padding-block:20px 26px;display:flex;flex-wrap:wrap;gap:4px 28px;color:#fff;font-size:15px}
+main{position:relative;z-index:1}
+/* lantai cokelat selebar layar, naik 60px sampai ke balik kaki lemari */
+footer{flex:1;align-content:flex-start;background:#a94f3d;box-shadow:0 0 0 100vmax #a94f3d;clip-path:inset(-60px -100vmax -200px);padding-block:20px 26px;display:flex;flex-wrap:wrap;gap:4px 28px;color:#fff;font-size:15px}
 footer p{margin:0}footer .priv{flex-basis:100%;box-sizing:border-box;padding-right:max(0px,100% - 75ch);margin-top:8px;line-height:1.45}footer a{color:inherit}
 dialog{width:min(560px,calc(100vw - 28px));max-height:calc(100dvh - 24px);padding:0;border:0;border-radius:20px;overflow:auto;background:var(--w);color:var(--t);box-shadow:0 24px 70px #0009}
 dialog::backdrop{background:#140a24b0}
@@ -74,6 +91,20 @@ dialog h2{margin:0;font:var(--f);font-size:calc(var(--p)*1.9);line-height:1.1}
 dialog p{margin:7px 0 4px;font-size:17px}
 dialog small{font-size:15px;font-weight:800}
 dialog nav{display:flex;gap:10px;margin-top:14px}
+#kartu .kbr{font-size:15px;padding-left:10px;border-left:4px solid var(--d)}
+#kabar{--w:#fffbe9;--t:#3a1420}
+#kabar h2{font:900 28px/1.1 Grandstander,sans-serif}
+#kabar ul{display:block;padding:0;margin:10px 0 0;overflow:visible}
+#kabar li+li{border-top:1px solid #3a142030}
+#kabar li button{display:grid;grid-template-columns:72px minmax(0,1fr);gap:12px;align-items:center;width:100%;min-height:64px;padding:10px 0;text-align:left}
+#kabar li img{width:72px;height:54px;aspect-ratio:auto;border-radius:8px}
+#kabar li b{font-weight:800}
+#kabar li button:hover b{text-decoration:underline}
+#kabar li span span{display:block;font-size:15px;line-height:1.35}
+#kabar li small{display:block;font-size:13px;font-weight:600}
+#kabar .bawah{position:sticky;bottom:0;padding:10px 20px 16px;background:var(--w)}
+#kabar section{padding-bottom:0}
+#kabar-tutup{width:100%;min-height:48px;border:2px solid;border-radius:12px;font-weight:800}
 #main,#tutup{min-height:44px;padding:6px 18px;border-radius:12px;font-weight:800}
 #main{flex:1;display:flex;align-items:center;justify-content:center;background:#d92b4b;color:#fff;text-decoration:none}
 #main:hover{background:#b91d3b}
@@ -83,26 +114,42 @@ dialog nav{display:flex;gap:10px;margin-top:14px}
  .plat{flex-direction:row;align-items:center;justify-content:flex-start;gap:10px;padding:8px 10px 2px 14px;min-height:56px}.plat h2{font-size:42px}.plat p{margin:0;flex:1}.geser{margin:0}
  li{flex-basis:60%}
 }
+@media(max-width:440px){header{padding-right:max(3vw,16px)}h1{padding-right:62px}}
 @media(max-height:520px) and (min-width:560px){
+ #lonceng{top:4px;width:44px;height:44px}#pita-isi{min-height:44px;padding:4px 0;font-size:15px}#pita-tutup{height:44px}
  header{display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 16px;padding-block:10px 8px}h1{font-size:28px}header p{margin:0;font-size:15px;max-width:none}
- #lg{--T:158px}.lapik{grid-template-columns:112px minmax(0,1fr)}.plat h2{font-size:44px}.plat p{font-size:13px}li{flex-basis:140px}
+ #lg{--T:158px}.lapik{grid-template-columns:112px minmax(0,1fr)}.plat{flex-direction:column;align-items:flex-start;justify-content:center;gap:4px;padding:6px 4px 6px 10px}.plat h2{font-size:44px}.plat p{flex:none;font-size:13px}li{flex-basis:140px}
  .g b{font-size:calc(var(--p)*.9)}.g svg{width:44px;height:44px;padding:5px}
- dialog[open]{display:flex;width:min(680px,calc(100vw - 28px))}dialog img{width:42%;aspect-ratio:auto}dialog section{flex:1}dialog p{font-size:15px}dialog h2{font-size:calc(var(--p)*1.5)}
+ #kartu[open]{display:flex;width:min(680px,calc(100vw - 28px))}#kabar{width:min(680px,calc(100vw - 28px))}#kartu img{width:42%;aspect-ratio:auto}#kartu section{flex:1}dialog p{font-size:15px}dialog h2{font-size:calc(var(--p)*1.5)}
 }
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
 </head>
 <body>
-<header><h1>Lemari mainan keluarga</h1><p>Cari rak sesuai usia, lalu sentuh sampul gamenya. Gratis, tanpa akun, tanpa iklan. Kami menghitung kunjungan tanpa cookie. Progres hanya tersimpan di browser perangkatmu.</p></header>
+<section id="pita" aria-label="Kabar terbaru" hidden><div><button id="pita-isi"></button><button id="pita-tutup" aria-label="Tutup kabar"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5l14 14M19 5 5 19"/></svg></button></div></section>
+<header><h1>Lemari mainan keluarga</h1><button id="lonceng" aria-label="Kabar terbaru"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.500a1.800 1.800 0 0 1 1.800 1.800A6.500 6.500 0 0 1 18.500 10.500c0 4 1 5.300 2 6.500H3.500c1-1.200 2-2.500 2-6.500a6.500 6.500 0 0 1 4.700-6.200A1.800 1.800 0 0 1 12 2.500ZM9.500 18.800h5a2.500 2.500 0 0 1-5 0Z" fill="currentColor"/></svg><i hidden></i></button><p>Cari rak sesuai usia, lalu sentuh sampul gamenya. Gratis, tanpa akun, tanpa iklan. Kami menghitung kunjungan tanpa cookie. Progres hanya tersimpan di browser perangkatmu.</p></header>
 <main><div id="lg"></div><div class="kk"><i></i><i></i></div></main>
-<footer><p>© 2026 t-onluring. Hak cipta dilindungi. <a href="https://github.com/t-onluring/html-games/blob/main/BAHAN-PIHAK-LAIN.md">Bahan pihak lain</a></p><p><a href="https://github.com/t-onluring/html-games/blob/main/CHANGELOG.md">Riwayat versi</a></p><p>Angka usia adalah saran, bukan klasifikasi resmi.</p><p>Data peta Ojol Rush: © kontributor <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a></p><p class="priv"><b>Privasi.</b> Kami memakai GoatCounter untuk menghitung kunjungan, supaya tahu game mana yang disukai. Yang dicatat: halaman yang dibuka, asal tautan, jenis browser dan perangkat, bahasa, ukuran layar, dan perkiraan lokasi. Tanpa cookie, dan alamat IP tidak disimpan GoatCounter. Progres permainan tetap di browsermu. <a href="https://github.com/t-onluring/html-games#privasi">Selengkapnya</a></p></footer>
+<footer><p>© 2026 t-onluring. Hak cipta dilindungi. <a href="https://github.com/t-onluring/html-games/blob/main/BAHAN-PIHAK-LAIN.md">Bahan pihak lain</a></p><p><a href="https://github.com/t-onluring/html-games/blob/main/CHANGELOG.md">Riwayat versi</a></p><p>Angka usia adalah saran, bukan klasifikasi resmi.</p><p>Data peta Ojol Rush: © kontributor <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a></p><p class="priv"><b>Privasi.</b> Kami memakai GoatCounter untuk menghitung kunjungan, supaya tahu game mana yang disukai. Yang dicatat: halaman yang dibuka, asal tautan, jenis browser dan perangkat, bahasa, ukuran layar, dan perkiraan lokasi. Tanpa cookie, dan alamat IP tidak disimpan GoatCounter. Progres permainan dan catatan kabar yang sudah kamu lihat tetap di browsermu. <a href="https://github.com/t-onluring/html-games#privasi">Selengkapnya</a></p></footer>
 <dialog id="kartu" aria-labelledby="k-nama"></dialog>
+<dialog id="kabar" aria-labelledby="kabar-judul"></dialog>
 <script>
 {
 // true: kartu membuka folder game di situs ini.
 const DI_GITHUB = true;
 // Nomor versi tiap game (semver). Diubah manual di 3 tempat yang harus sama: di sini, <small>vX.Y.Z</small> pada tombol "Semua game" di game itu, dan CHANGELOG.md.
-const VERSI = {"nanti-jadi-apa":"1.2.3","warkop-ngebul":"1.1.1","brew-and-bite":"1.1.1","ojol-rush":"1.1.0","i-become-the-queen":"1.1.0","misteri-vila-cemara":"1.0.2","detektif-senja":"1.0.3","lonceng-1313":"1.0.3"};
+const VERSI = {"nanti-jadi-apa":"1.3.0","warkop-ngebul":"1.2.0","brew-and-bite":"1.2.0","ojol-rush":"1.1.0","i-become-the-queen":"1.1.0","misteri-vila-cemara":"1.0.2","detektif-senja":"1.0.3","lonceng-1313":"1.0.3"};
+// Kabar untuk pemain, terbaru di atas. Hanya isi atau fitur baru (versi X.Y.0) dan game baru; perbaikan kecil cukup di CHANGELOG.md. pasang.py mencocokkan versi dan tanggalnya dengan CHANGELOG.md.
+const KABAR = [
+{"id":"nanti-jadi-apa","v":"1.3.0","tgl":"2027-01-01","isi":"Suara Bacakan lebih enak didengar, ada dua pilihan."},
+{"id":"brew-and-bite","v":"1.2.0","tgl":"2027-01-01","isi":"Tombol Bacakan bisa memakai suara online browser."},
+{"id":"warkop-ngebul","v":"1.2.0","tgl":"2027-01-01","isi":"Tombol Bacakan bisa memakai suara online browser."},
+{"id":"brew-and-bite","v":"1.1.0","tgl":"2026-12-28","isi":"Alat lebih besar, resep bergambar, dan Mode santai."},
+{"id":"warkop-ngebul","v":"1.1.0","tgl":"2026-12-28","isi":"Resep bergambar, tombol Bacakan, dan Mode santai."},
+{"id":"ojol-rush","v":"1.1.0","tgl":"2026-12-28","isi":"Layar awal lebih ringkas."},
+{"id":"i-become-the-queen","v":"1.1.0","tgl":"2026-12-28","isi":"Teks lebih pendek dan lebih mudah dibaca."},
+{"id":"nanti-jadi-apa","v":"1.2.0","tgl":"2026-12-27","isi":"Quest berbeda di tiap kelas dan 22 permainan strategi."},
+{"id":"nanti-jadi-apa","v":"1.1.0","tgl":"2026-12-27","isi":"Tes minat lengkap berisi 60 pernyataan."}
+];
 const A='https://claude.ai/artifact/';
 /* w,t = warna game; f = huruf judul; p = ukuran judul; s = bagian gambar yang tampak; d = warna lencana */
 const GAME=[
@@ -138,6 +185,44 @@ const panah=d=>`<svg viewBox="0 0 24 24" aria-hidden="true"><path d="${d}"/></sv
 const KADO=`<li><button id="acak">${benda('acak')}<span>Pilihkan untukku<small>Semua usia</small></span></button></li>`;
 $('#lg').innerHTML=RAK.map(([u,b,c],i)=>`<section class="lapik" style="--b:${b};--c:${c}"><div class="plat"><h2>${u}+</h2><p>Mulai usia ${u} tahun</p><div class="geser"><button id="kiri-${u}" data-a="-1" aria-label="Geser ke kiri">${panah('M15 5l-7 7 7 7')}</button><button id="kanan-${u}" data-a="1" aria-label="Geser ke kanan">${panah('M9 5l7 7-7 7')}</button></div></div><ul aria-label="Game mulai usia ${u} tahun">${GAME.filter(g=>g.usia===u).map(g=>`<li><button class="g" id="${g.id}" style='${gaya(g)}'>${gbr(g)}<span>${benda(g.id)}<b>${E(g.nama)}</b><small>${g.jenis} · v${VERSI[g.id]}</small></span></button></li>`).join('')}${i===RAK.length-1?KADO:''}</ul></section>`).join('');
 
+/* kabar terbaru. Ingatan di localStorage perangkat: lihat = kabar yang sudah tampil, main = versi kabar saat game terakhir dibuka */
+const KUNCI_KABAR='rakGame_kabar',HARI_BARU=7;
+let ingat=null;
+try{ingat=JSON.parse(localStorage.getItem(KUNCI_KABAR))}catch{}
+const pertama=!Array.isArray(ingat?.lihat);
+ingat={lihat:pertama?[]:ingat.lihat,main:ingat?.main||{}};
+const simpan=()=>{try{localStorage.setItem(KUNCI_KABAR,JSON.stringify(ingat))}catch{}};
+const kode=k=>k.id+'@'+k.v;
+const segar=k=>Date.now()-Date.parse(k.tgl+'T00:00+07:00')<HARI_BARU*864e5;
+/* kabar terbaru sebuah game, selama masih berlabel */
+const kabarBaru=id=>{const k=KABAR.find(k=>k.id===id);return k&&segar(k)&&ingat.main[id]!==k.v?k:null};
+/* BARU = game yang baru rilis (1.0.0) dan belum pernah dibuka; selain itu UPDATE */
+const rilis=k=>k.v==='1.0.0';
+const gameBaru=id=>!ingat.main[id]&&KABAR.some(k=>k.id===id&&rilis(k)&&segar(k));
+const label=()=>{$$('.baru').forEach(e=>e.remove());GAME.forEach(g=>{if(kabarBaru(g.id))document.getElementById(g.id).insertAdjacentHTML('beforeend',gameBaru(g.id)?'<span class="baru">BARU</span>':'<span class="baru up">UPDATE</span>')})};
+label();
+const pita=$('#pita'),titik=$('#lonceng i'),kabar=$('#kabar');
+/* pemain lama melihat semua kabar yang terlewat; pemain baru hanya kabar 7 hari terakhir */
+const belum=KABAR.filter(k=>pertama?segar(k):!ingat.lihat.includes(kode(k)));
+const tutupPita=()=>{pita.hidden=titik.hidden=true;$('#lonceng').setAttribute('aria-label','Kabar terbaru')};
+const bukaKabar=()=>{
+ const tgl=t=>new Date(t+'T12:00+07:00').toLocaleDateString('id-ID',{day:'numeric',month:'long',year:'numeric'});
+ kabar.innerHTML=`<section><h2 id="kabar-judul">Kabar terbaru</h2><ul>${KABAR.map(k=>`<li><button data-id="${k.id}" style="--s:${G[k.id].s}">${gbr(G[k.id])}<span><b>${rilis(k)?'Game baru: ':''}${E(G[k.id].nama)}</b><span>${E(k.isi)}</span><small>${tgl(k.tgl)}</small></span></button></li>`).join('')}</ul></section><div class="bawah"><button id="kabar-tutup">Tutup</button></div>`;
+ tutupPita();kabar.showModal();kabar.scrollTop=0;
+};
+if(belum.length){
+ const k=belum[0];
+ $('#pita-isi').innerHTML=`<b>${rilis(k)?'Game baru':'Update'} ${E(G[k.id].nama)}:</b> ${E(k.isi)} <u>${belum.length>1?'Lihat semua':'Lihat'}</u>`;
+ pita.hidden=titik.hidden=false;$('#lonceng').setAttribute('aria-label','Kabar terbaru, ada yang belum dilihat');
+}
+/* dicatat "sudah dilihat" saat halaman benar-benar tampak, bukan saat dibuka di tab latar */
+const catat=()=>{if(document.visibilityState!=='visible')return;document.removeEventListener('visibilitychange',catat);ingat.lihat=KABAR.map(kode);simpan()};
+document.addEventListener('visibilitychange',catat);catat();
+$('#pita-tutup').addEventListener('click',()=>{tutupPita();$('#lonceng').focus({preventScroll:true})});
+$('#pita-isi').addEventListener('click',bukaKabar);
+$('#lonceng').addEventListener('click',bukaKabar);
+kabar.addEventListener('click',e=>{const b=e.target.closest('[data-id]');if(b){kabar.close();buka(G[b.dataset.id])}else if(e.target===kabar||e.target.id==='kabar-tutup')kabar.close()});
+
 /* kartu game */
 const KUNCI='rakGame_terakhir',kartu=$('#kartu');
 let akhir=null,lalu=null;
@@ -146,8 +231,8 @@ const tanda=()=>{$$('.lagi').forEach(e=>e.remove());if(G[akhir])document.getElem
 tanda();
 const buka=g=>{
  kartu.style.cssText=gaya(g);
- kartu.innerHTML=`${gbr(g)}<section><h2 id="k-nama">${E(g.nama)}</h2><p>${g.isi}</p><small>${g.jenis} · usia ${g.usia}+ · versi ${VERSI[g.id]}</small><nav><a id="main" href="${DI_GITHUB?g.id+'/':A+g.a}">Main</a><button id="tutup">Tutup</button></nav></section>`;
- $('#main').addEventListener('click',()=>{akhir=g.id;try{localStorage.setItem(KUNCI,akhir)}catch{}tanda()});
+ kartu.innerHTML=`${gbr(g)}<section><h2 id="k-nama">${E(g.nama)}</h2><p>${g.isi}</p><small>${g.jenis} · usia ${g.usia}+ · versi ${VERSI[g.id]}</small>${kabarBaru(g.id)?`<p class="kbr"><b>${gameBaru(g.id)?'Game baru':'Update'}:</b> ${E(kabarBaru(g.id).isi)}</p>`:''}<nav><a id="main" href="${DI_GITHUB?g.id+'/':A+g.a}">Main</a><button id="tutup">Tutup</button></nav></section>`;
+ $('#main').addEventListener('click',()=>{akhir=g.id;try{localStorage.setItem(KUNCI,akhir)}catch{}tanda();const k=kabarBaru(g.id);if(k){ingat.main[g.id]=k.v;simpan();label()}});
  kartu.showModal();
 };
 kartu.addEventListener('click',e=>{if(e.target===kartu||e.target.id==='tutup')kartu.close()});
