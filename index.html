@@ -106,8 +106,8 @@ dialog nav{display:flex;gap:10px;margin-top:14px}
 #kabar section{padding-bottom:0}
 #kabar-tutup{width:100%;min-height:48px;border:2px solid;border-radius:12px;font-weight:800}
 #main,#tutup{min-height:44px;padding:6px 18px;border-radius:12px;font-weight:800}
-#main{flex:1;display:flex;align-items:center;justify-content:center;background:#d92b4b;color:#fff;text-decoration:none}
-#main:hover{background:#b91d3b}
+#main{flex:1;display:flex;align-items:center;justify-content:center;background:var(--m,var(--d));color:var(--mt,#24163a);text-decoration:none}
+#main:hover{box-shadow:0 0 0 3px var(--t)}
 #tutup{border:2px solid}
 @media(max-width:639px){
  #lg{--T:182px}.lapik{grid-template-columns:minmax(0,1fr)}
@@ -157,7 +157,7 @@ const KABAR = [
 {"id":"nanti-jadi-apa","v":"1.1.0","tgl":"2026-12-27","isi":"Tes minat lengkap berisi 60 pernyataan."}
 ];
 const A='https://claude.ai/artifact/';
-/* w,t = warna game; f = huruf judul; p = ukuran judul; s = bagian gambar yang tampak; d = warna lencana */
+/* w,t = warna game; f = huruf judul; p = ukuran judul; s = bagian gambar yang tampak; d = warna lencana dan tombol Main; m = warna tombol Main bila d terlalu pucat di atas w */
 const GAME=[
 {id:'ojol-rush',nama:'Ojol Rush',a:'DSpb4Ew4dZWNg2qCzweikq',jenis:'Simulasi',usia:10,isi:'Antar penumpang dan makanan menembus macetnya Bintaro. Nyelip, klakson, lalu cari jalan pintas lewat gang.',w:'#04663a',t:'#fff',f:'900 20px Rubik,sans-serif',p:20,s:'50% 60%',d:'#ffd23c'},
 {id:'nanti-jadi-apa',nama:'Nanti Jadi Apa?',a:'LDAwxddcxzbZtZctAAidae',jenis:'Cerita',usia:7,isi:'Jelajahi sekolah dari TK sampai kuliah, temukan hal yang kamu suka, lalu lihat profesi yang mungkin cocok.',w:'#17605e',t:'#fff',f:'900 20px Grandstander,sans-serif',p:19,s:'50% 40%',d:'#9fdcf2'},
@@ -166,7 +166,7 @@ const GAME=[
 {id:'detektif-senja',nama:'Detektif Senja',a:'Qp1uNDuLB1jKKAEVqRTXyU',jenis:'Misteri',usia:13,isi:'Empat detektif muda, 35 episode kasus, dan seorang sahabat yang hilang.',w:'#16255c',t:'#fff',f:'400 20px "Bebas Neue",sans-serif',p:25,s:'18% 30%',d:'#f4a261'},
 {id:'lonceng-1313',nama:'Lonceng 13.13',a:'PZ9SUGdjnZaprbXa8oKf2W',jenis:'Misteri',usia:13,isi:'Lonceng tua sekolah berdentang lagi. Pilih satu dari tiga murid dan cari tahu sebabnya.',w:'#4c2a6b',t:'#fff',f:'400 20px "Special Elite",monospace',p:20,s:'50% 40%',d:'#d58bd0'},
 {id:'misteri-vila-cemara',nama:'Misteri Vila Cemara',a:'Q3whNbx5yX44KPqiZUZjVQ',jenis:'Misteri',usia:10,isi:'Kotak musik perak lenyap saat listrik padam. Ada lima tersangka.',w:'#1b2a4a',t:'#fff',f:'400 20px "Special Elite",monospace',p:16,s:'68% 88%',d:'#8fb0e8'},
-{id:'brew-and-bite',nama:'Brew & Bite',a:'VBRREg3FTrkrVLyYK91ic8',jenis:'Simulasi',usia:7,isi:'Kelola kafe mungil, masak, rawat kucing, lalu beli rumah impian.',w:'#f6efe4',t:'#4a2413',f:'400 20px Pacifico,cursive',p:20,s:'42% 50%',d:'#f7c59f'}
+{id:'brew-and-bite',nama:'Brew & Bite',a:'VBRREg3FTrkrVLyYK91ic8',jenis:'Simulasi',usia:7,isi:'Kelola kafe mungil, masak, rawat kucing, lalu beli rumah impian.',w:'#f6efe4',t:'#4a2413',f:'400 20px Pacifico,cursive',p:20,s:'42% 50%',d:'#f7c59f',m:'#a8481c'}
 ];
 const G=Object.fromEntries(GAME.map(g=>[g.id,g]));
 const RAK=[[7,'#ffd23c','#24163a'],[10,'#f0563d','#1f0a10'],[13,'#3b1d6e','#fff']];
@@ -185,7 +185,7 @@ acak:`<path d="M20 58h80v55H20z" fill="#d92b4b"/><path d="M76 58h24v55H76z" fill
 const benda=id=>`<svg viewBox="0 0 120 118" aria-hidden="true">${B[id]}</svg>`;
 const $=(q,e=document)=>e.querySelector(q),$$=(q,e=document)=>[...e.querySelectorAll(q)];
 const E=s=>s.replace(/&/g,'&amp;');
-const gaya=g=>`--w:${g.w};--t:${g.t};--f:${g.f};--p:${g.p}px;--s:${g.s};--d:${g.d}`;
+const gaya=g=>`--w:${g.w};--t:${g.t};--f:${g.f};--p:${g.p}px;--s:${g.s};--d:${g.d}${g.m?`;--m:${g.m};--mt:#fff`:``}`;
 const gbr=g=>`<img src="img/${g.id}.jpg" alt="">`;
 const panah=d=>`<svg viewBox="0 0 24 24" aria-hidden="true"><path d="${d}"/></svg>`;
 const KADO=`<li><button id="acak">${benda('acak')}<span>Pilihkan untukku<small>Semua usia</small></span></button></li>`;
